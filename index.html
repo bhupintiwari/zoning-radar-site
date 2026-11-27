@@ -1,2 +1,684 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zoning Radar</title><p style="font:16px system-ui;margin:40px">The first issue publishes on December 1.</p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fox Cities · Zoning Radar</title>
+<meta name="description" content="Development and zoning updates from Fox Cities public meetings, Oct 27–Dec 28, 2026.">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('zr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script defer src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+:root {
+  --bg:#F7F8F6; --surface:#FFFFFF; --raise:#EEF1EE; --ink:#0D1112; --ink-2:#2B3134; --muted:#5D666B; --hair:#E2E6E3;
+  --rule:#C9D0CC; --accent:#0E7A57; --accent-ink:#0B5E44; --pill:#D3F4E5; --pill-ink:#0B5A41; --hold:#F3E6CF;
+  --hold-ink:#7A4E0B; --open:#E4EEF9; --open-ink:#1D4E89; --contour:#0E7A57; --shadow:0 1px 2px rgb(16 24 20/.05),0 8px 24px -12px rgb(16 24 20/.12);
+  --font:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0A0C0D; --surface:#111416; --raise:#171B1E; --ink:#F1F4F2; --ink-2:#D5DBD8; --muted:#97A1A6; --hair:#22282B;
+  --rule:#343C40; --accent:#6EE7B7; --accent-ink:#7FEBC2; --pill:#7EF0C4; --pill-ink:#05261A; --hold:#3B2F18;
+  --hold-ink:#F5C46B; --open:#16283A; --open-ink:#9CC8F5; --contour:#6EE7B7; --shadow:0 1px 2px rgb(0 0 0/.4),0 12px 32px -16px rgb(0 0 0/.6);
+} }
+:root[data-theme="dark"] {
+  --bg:#0A0C0D; --surface:#111416; --raise:#171B1E; --ink:#F1F4F2; --ink-2:#D5DBD8; --muted:#97A1A6; --hair:#22282B;
+  --rule:#343C40; --accent:#6EE7B7; --accent-ink:#7FEBC2; --pill:#7EF0C4; --pill-ink:#05261A; --hold:#3B2F18;
+  --hold-ink:#F5C46B; --open:#16283A; --open-ink:#9CC8F5; --contour:#6EE7B7; --shadow:0 1px 2px rgb(0 0 0/.4),0 12px 32px -16px rgb(0 0 0/.6);
+}
+* { box-sizing:border-box }
+html { scrollbar-color:var(--rule) var(--bg); -webkit-text-size-adjust:100% }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 var(--font); font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased; transition:background-color .35s ease, color .35s ease }
+::selection { background:color-mix(in srgb, var(--accent) 30%, transparent) }
+a { color:var(--accent-ink) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px }
+button, select { font:inherit; color:inherit }
+.wrap { max-width:1240px; margin:0 auto; padding:0 28px }
+
+/* top bar */
+.bar { position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  background:color-mix(in srgb, var(--bg) 78%, transparent); border-bottom:1px solid var(--hair) }
+.bar .wrap { display:flex; align-items:center; gap:16px; height:60px }
+.brand { display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:-.01em; font-size:17px }
+.brand .mark { color:var(--accent) }
+.bar .period { margin-left:auto; color:var(--muted); font-size:14px }
+.theme { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; border:1px solid var(--hair);
+  background:var(--surface); cursor:pointer; transition:border-color .2s, transform .2s }
+.theme:hover { border-color:var(--rule) }
+.theme:active { transform:scale(.94) }
+.theme .ic { width:18px; height:18px }
+.theme .sun { display:none }
+:root[data-theme="dark"] .theme .sun { display:block } :root[data-theme="dark"] .theme .moon { display:none }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme .sun { display:block }
+  :root:not([data-theme="light"]) .theme .moon { display:none } }
+
+/* layout */
+.page { display:grid; grid-template-columns:minmax(0,1fr) 340px; grid-template-areas:"head side" "list side"; column-gap:56px }
+.head { grid-area:head; position:relative; padding:64px 0 8px }
+.contours { position:absolute; z-index:-1; inset:-24px -40px auto -200px; height:420px; width:calc(100% + 240px); color:var(--contour);
+  opacity:.16; -webkit-mask-image:radial-gradient(70% 90% at 70% 30%, #000 30%, transparent 75%);
+  mask-image:radial-gradient(70% 90% at 70% 30%, #000 30%, transparent 75%); pointer-events:none }
+.contours path, .contours ellipse { stroke-dasharray:1600; stroke-dashoffset:1600; animation:draw 2.4s cubic-bezier(.16,1,.3,1) forwards }
+.contours path:nth-child(2n) { animation-delay:.12s } .contours ellipse { animation-delay:.3s }
+@keyframes draw { to { stroke-dashoffset:0 } }
+h1 { font-size:clamp(2.6rem, 6vw, 4.4rem); line-height:1; letter-spacing:-.045em; font-weight:700; margin:0 0 14px }
+.lede { margin:0; color:var(--muted); font-size:clamp(1.05rem, 1.6vw, 1.25rem); max-width:46ch }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); margin:32px 0 28px; border:1px solid var(--hair); border-radius:16px;
+  background:var(--surface); box-shadow:var(--shadow) }
+.stat { display:flex; align-items:baseline; gap:12px; padding:18px 24px }
+.stat + .stat { border-left:1px solid var(--hair) }
+.stat b { font-size:30px; font-weight:600; letter-spacing:-.03em }
+.stat span { color:var(--muted); font-size:15px }
+.controls { display:none; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap }
+.js .controls { display:flex }
+.seg { display:inline-flex; padding:4px; border:1px solid var(--hair); border-radius:12px; background:var(--surface) }
+.seg button { border:0; background:none; padding:8px 16px; border-radius:9px; cursor:pointer; font-size:15px; color:var(--muted);
+  transition:background-color .2s, color .2s }
+.seg button[aria-pressed="true"] { background:var(--raise); color:var(--ink); box-shadow:inset 0 0 0 1px var(--accent) }
+.select { position:relative }
+.select select { appearance:none; min-width:220px; padding:10px 40px 10px 14px; border:1px solid var(--hair); border-radius:12px;
+  background:var(--surface); cursor:pointer; font-size:15px }
+.select .ic { position:absolute; right:13px; top:50%; width:16px; height:16px; translate:0 -50%; pointer-events:none; color:var(--muted) }
+
+.list { grid-area:list; min-height:40vh }
+.group { margin-top:44px }
+.gh { display:flex; align-items:baseline; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--rule) }
+.gh h2 { margin:0; font-size:26px; letter-spacing:-.03em; font-weight:600 }
+.gc { color:var(--muted); font-size:15px }
+.item { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto 190px; align-items:center; gap:24px;
+  padding:20px 12px; margin:0 -12px; border-radius:12px; transition:background-color .2s }
+.item::after { content:""; position:absolute; left:12px; right:12px; bottom:0; height:1px; background:var(--hair) }
+.item:hover { background:color-mix(in srgb, var(--raise) 70%, transparent) }
+.item h3 { position:relative; margin:0; padding-left:20px; font-size:19px; line-height:1.32; letter-spacing:-.02em; font-weight:600;
+  text-wrap:pretty; overflow-wrap:anywhere }
+.item h3 .sw { position:absolute; left:0; top:.42em }
+.sw { flex:none; width:10px; height:10px; border-radius:3px; background:var(--sw); box-shadow:inset 0 0 0 1px rgb(0 0 0/.12) }
+.new { display:inline-block; vertical-align:3px; margin-left:8px; font-size:11.5px; line-height:1.5; font-weight:600; letter-spacing:.02em; color:var(--accent-ink); border:1px solid
+  color-mix(in srgb, var(--accent) 45%, transparent); border-radius:999px; padding:1px 8px }
+.sub, .why { margin:4px 0 0 20px; color:var(--ink-2); font-size:15.5px }
+.facts { margin:6px 0 0 20px; font-size:15.5px; font-weight:500 }
+.meta { margin:6px 0 0 20px; color:var(--muted); font-size:14px }
+.facts span, .meta span { color:var(--rule); padding:0 2px }
+.pill { display:inline-block; white-space:nowrap; font-size:13.5px; font-weight:600; padding:6px 14px; border-radius:999px }
+.pill.done { background:var(--pill); color:var(--pill-ink) }
+.pill.open { background:var(--open); color:var(--open-ink) }
+.pill.hold { background:var(--hold); color:var(--hold-ink) }
+.it-links { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding-left:24px; border-left:1px solid var(--hair);
+  font-size:15px }
+.lk { display:inline-flex; align-items:center; gap:4px; text-decoration:underline; text-decoration-thickness:1px;
+  text-underline-offset:4px; text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent) }
+.lk .ic, summary .ic { width:15px; height:15px; transition:transform .25s cubic-bezier(.16,1,.3,1) }
+.lk:hover { text-decoration-color:currentColor } .lk:hover .ic { transform:translate(2px,-2px) }
+details { color:var(--accent-ink) }
+summary { list-style:none; display:inline-flex; align-items:center; gap:4px; cursor:pointer }
+summary::-webkit-details-marker { display:none }
+details[open] summary .chev { transform:rotate(180deg) }
+html:not(.js) details[open] .legal { display:block; margin-top:8px; color:var(--ink-2); font-size:14.5px }
+.legal { display:none }
+.item.expanded { grid-template-areas:"main status links" "legal legal legal" }
+.legal-row { grid-column:1 / -1; margin:2px 0 0 20px; padding:14px 16px; border-radius:12px; background:var(--raise);
+  color:var(--ink-2); font-size:14.5px; line-height:1.6; max-width:80ch; animation:rise .35s cubic-bezier(.16,1,.3,1) }
+@keyframes rise { from { opacity:0; transform:translateY(-4px) } }
+.mapcard { display:none; margin-top:40px }
+.js .mapcard { display:block }
+.map { height:420px; margin-top:16px; border:1px solid var(--hair); border-radius:18px; overflow:hidden; background:var(--raise);
+  box-shadow:var(--shadow) }
+.mapnote { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:12px 2px 0; color:var(--muted); font-size:13.5px }
+.mapnote .key { display:inline-flex; align-items:center; gap:7px; margin-right:10px }
+.mapnote .dot { flex:none; width:11px; height:11px; border-radius:50% }
+.dot.solid { background:var(--accent) } .dot.ring { border:2.5px solid var(--accent) }
+.mapcredit { margin-left:auto; font-size:12.5px }
+.pin { width:16px; height:16px; padding:0; border-radius:50%; background:var(--sw); border:2.5px solid var(--surface); cursor:pointer;
+  box-shadow:0 0 0 1px rgb(0 0 0/.25), 0 6px 14px -4px rgb(0 0 0/.45); transition:transform .25s cubic-bezier(.16,1,.3,1) }
+.pin.major { width:20px; height:20px }
+.pin.approx { background:var(--surface); border:4px solid var(--sw) }
+.pin:hover, .pin.active { transform:scale(1.3) }
+.pin.active { box-shadow:0 0 0 4px color-mix(in srgb, var(--sw) 35%, transparent), 0 6px 14px -4px rgb(0 0 0/.45) }
+.maplibregl-popup-content { background:var(--surface); color:var(--ink); border:1px solid var(--hair); border-radius:14px; padding:14px 16px;
+  box-shadow:var(--shadow); font:14px/1.45 var(--font); min-width:220px; max-width:280px }
+.maplibregl-popup-tip { display:none }
+.maplibregl-popup-close-button { color:var(--muted); font-size:18px; right:6px; top:4px }
+.pop-cat { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:12.5px; margin-bottom:4px }
+.pop-cat i { width:9px; height:9px; border-radius:3px; background:var(--sw) }
+.pop-t { font-weight:600; font-size:15px; letter-spacing:-.01em; margin:0 0 4px }
+.pop-m { color:var(--muted); font-size:13px; margin:0 0 10px }
+.pop-f { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.pop-f .pill { font-size:12px; padding:4px 10px }
+.pop-f a { font-size:13.5px }
+.maplibregl-ctrl-group { background:var(--surface) !important; border:1px solid var(--hair); box-shadow:none !important; border-radius:10px !important }
+.maplibregl-ctrl-group button + button { border-top:1px solid var(--hair) !important }
+:root[data-theme="dark"] .maplibregl-ctrl-icon { filter:invert(1) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .maplibregl-ctrl-icon { filter:invert(1) } }
+.maplibregl-ctrl-attrib { background:color-mix(in srgb, var(--surface) 85%, transparent) !important; color:var(--muted) }
+.maplibregl-ctrl-attrib a { color:var(--muted) }
+.onmap { border:0; background:none; padding:0; cursor:pointer; color:var(--accent-ink); font-size:15px }
+.item.flash { animation:flash 1.8s cubic-bezier(.16,1,.3,1) }
+@keyframes flash { 0%,30% { background:color-mix(in srgb, var(--accent) 16%, transparent) } }
+.empty { display:none; margin-top:44px; padding:32px; border:1px dashed var(--rule); border-radius:16px; color:var(--muted); text-align:center }
+.empty button { margin-top:10px; border:1px solid var(--hair); background:var(--surface); padding:8px 14px; border-radius:10px; cursor:pointer }
+
+/* sidebar */
+.side { grid-area:side; padding-top:76px }
+.side-inner { position:sticky; top:88px; padding-left:40px; border-left:1px solid var(--hair) }
+.side-block h2 { margin:0 0 14px; font-size:22px; letter-spacing:-.025em; font-weight:600 }
+.side-block + .side-block { margin-top:36px; padding-top:32px; border-top:1px solid var(--rule) }
+.topics { list-style:none; margin:0; padding:0 }
+.topic { display:flex; align-items:center; gap:12px; width:100%; padding:10px 8px; margin:0 -8px; width:calc(100% + 16px);
+  background:none; border:0; border-bottom:1px solid var(--hair); border-radius:0; cursor:pointer; text-align:left; font-size:16px;
+  transition:background-color .2s, opacity .2s }
+.topic:hover { background:var(--raise) }
+.topic .sw { width:14px; height:14px; border-radius:4px }
+.topic .tc { margin-left:auto; color:var(--muted) }
+.topics.filtering .topic[aria-pressed="false"] { opacity:.45 }
+.topic[aria-pressed="true"] { background:var(--raise); box-shadow:inset 2px 0 0 0 transparent }
+.topic[aria-pressed="true"] .tl { font-weight:600 }
+.coverage table { width:100%; border-collapse:collapse; font-size:16px }
+.coverage th { text-align:left; font-weight:400; padding:9px 0; border-bottom:1px solid var(--hair) }
+.coverage td { text-align:right; padding:9px 0; border-bottom:1px solid var(--hair) }
+.coverage tr.na td { color:var(--muted); font-size:14px }
+.method { margin:18px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5 }
+
+footer { margin-top:80px; border-top:1px solid var(--hair); color:var(--muted); font-size:14px }
+footer .wrap { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; padding-top:24px; padding-bottom:48px }
+
+.item.hide { display:none } .group.hide { display:none }
+
+@media (max-width: 1080px) {
+  .page { grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "topics" "list" "coverage" }
+  .side { display:contents }
+  .side-inner { display:contents }
+  .side-block.topics-block { grid-area:topics; margin-top:28px }
+  .side-block.coverage { grid-area:coverage; margin-top:56px; padding-top:0; border-top:0 }
+  .topics { display:flex; flex-wrap:wrap; gap:8px }
+  .topic { width:auto; margin:0; padding:7px 12px; border:1px solid var(--hair); border-radius:999px; font-size:14.5px; gap:8px }
+  .topic .sw { width:10px; height:10px }
+  .topic .tc { margin-left:2px }
+  .side-block.topics-block h2 { font-size:15px; color:var(--muted); font-weight:500; letter-spacing:0; margin-bottom:10px }
+}
+@media (max-width: 720px) {
+  .wrap { padding:0 18px }
+  .bar .period { display:none } .theme { margin-left:auto }
+  .head { padding-top:40px }
+  .stats { grid-template-columns:repeat(3,1fr); border-radius:14px }
+  .stat { flex-direction:column; gap:2px; padding:14px 14px }
+  .stat b { font-size:24px } .stat span { font-size:13px }
+  .controls { align-items:stretch } .seg { flex:1 } .seg button { flex:1 }
+  .select, .select select { width:100% }
+  .item { grid-template-columns:minmax(0,1fr); gap:10px; padding:18px 4px; margin:0 }
+  .it-status { margin-left:20px }
+  .it-links { flex-direction:row; flex-wrap:wrap; gap:6px 18px; border-left:0; padding-left:20px }
+  .gh h2 { font-size:22px }
+  .map { height:320px; border-radius:14px }
+  .mapcard .gh { flex-wrap:wrap; row-gap:4px } .mapcard .gc { flex-basis:100% }
+  .mapcredit { margin-left:0; flex-basis:100% }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important }
+  .contours path, .contours ellipse { stroke-dashoffset:0 }
+}
+</style></head>
+<body>
+<header class="bar"><div class="wrap">
+  <span class="brand"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+ stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/>
+ <path d="M3 12h18M12 3v18" opacity=".35"/><path d="M12 12 L19.5 7.5"/><path d="M7 7.6a6.5 6.5 0 0 1 10.6 0"/></svg>Zoning Radar</span>
+  <span class="period">Oct 27–Dec 28, 2026</span>
+  <button class="theme" type="button" aria-label="Toggle light and dark theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+</div></header>
+
+<main class="wrap page">
+  <div class="head">
+    <svg class="contours" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-40 300 C 160 170.0, 360 339.0, 620 225.0 S 980 132.0, 1300 170"/><path d="M-40 294 C 156 153.0, 366 327.1, 625 216.5 S 974 138.8, 1300 161"/><path d="M-40 288 C 152 136.0, 372 315.2, 630 208.0 S 968 145.6, 1300 152"/><path d="M-40 282 C 148 119.0, 378 303.3, 635 199.5 S 962 152.4, 1300 143"/><path d="M-40 276 C 144 102.0, 384 291.4, 640 191.0 S 956 159.2, 1300 134"/><path d="M-40 270 C 140 85.0, 390 279.5, 645 182.5 S 950 166.0, 1300 125"/><path d="M-40 264 C 136 68.0, 396 267.6, 650 174.0 S 944 172.8, 1300 116"/><path d="M-40 258 C 132 51.0, 402 255.7, 655 165.5 S 938 179.6, 1300 107"/><path d="M-40 252 C 128 34.0, 408 243.8, 660 157.0 S 932 186.4, 1300 98"/><ellipse cx="1010" cy="120" rx="39" ry="26" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="72" ry="48" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="105" ry="70" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="138" ry="92" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="171" ry="114" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="204" ry="136" transform="rotate(-14 1010 120)"/></g></svg>
+    <h1>Fox Cities</h1>
+    <p class="lede">Development and zoning updates from public meetings.</p>
+    <div class="stats">
+      <div class="stat"><b>24</b><span>Development items</span></div>
+      <div class="stat"><b>9</b><span>Major items</span></div>
+      <div class="stat"><b>1</b><span>Rezonings</span></div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" data-mode="major" aria-pressed="false">Major moves</button>
+        <button type="button" data-mode="all" aria-pressed="true">All items</button>
+      </div>
+      <label class="select"><span class="sr" hidden>Municipality</span>
+        <select id="town" aria-label="Municipality"><option value="">All municipalities</option><option value="Appleton">Appleton</option><option value="Fox Crossing">Fox Crossing</option><option value="Grand Chute">Grand Chute</option><option value="Menasha">Menasha</option></select><svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </label>
+    </div>
+  </div>
+
+  <aside class="side"><div class="side-inner">
+    <section class="side-block topics-block"><h2>Browse by topic</h2><ul class="topics"><li><button type="button" class="topic" data-cat="moratorium" aria-pressed="false"><span class="sw" style="--sw:#B42318"></span><span class="tl">Moratorium</span><span class="tc">1</span></button></li><li><button type="button" class="topic" data-cat="rezoning" aria-pressed="false"><span class="sw" style="--sw:#E0A82E"></span><span class="tl">Rezoning</span><span class="tc">1</span></button></li><li><button type="button" class="topic" data-cat="annexation" aria-pressed="false"><span class="sw" style="--sw:#6E56CF"></span><span class="tl">Annexation</span><span class="tc">1</span></button></li><li><button type="button" class="topic" data-cat="land-deals-development-agreements" aria-pressed="false"><span class="sw" style="--sw:#1F6FB2"></span><span class="tl">Land deal</span><span class="tc">4</span></button></li><li><button type="button" class="topic" data-cat="permits-site-plans" aria-pressed="false"><span class="sw" style="--sw:#1D8A7A"></span><span class="tl">Permit &amp; site plan</span><span class="tc">5</span></button></li><li><button type="button" class="topic" data-cat="zoning-code-change" aria-pressed="false"><span class="sw" style="--sw:#475467"></span><span class="tl">Code change</span><span class="tc">3</span></button></li><li><button type="button" class="topic" data-cat="subdivision" aria-pressed="false"><span class="sw" style="--sw:#6E8B3D"></span><span class="tl">Subdivision</span><span class="tc">4</span></button></li><li><button type="button" class="topic" data-cat="other-development" aria-pressed="false"><span class="sw" style="--sw:#A3A09A"></span><span class="tl">Other</span><span class="tc">5</span></button></li></ul></section>
+    <section class="side-block coverage"><h2>Municipal coverage</h2><table><tr><th scope='row'>Appleton</th><td>13</td></tr><tr><th scope='row'>Grand Chute</th><td>9</td></tr><tr><th scope='row'>Menasha</th><td>9</td></tr><tr><th scope='row'>Kaukauna</th><td>0</td></tr><tr><th scope='row'>Fox Crossing</th><td>1</td></tr></table></section>
+  </div></aside>
+
+  <div class="list" id="list">
+    
+    <section class="mapcard" aria-label="Map of agenda items">
+      <div class="gh"><h2>Where it's happening</h2><span class="gc">11 of 24 items have a location</span></div>
+      <div id="map" class="map" role="region" aria-label="Interactive map"></div>
+      <p class="mapnote"><span class="key"><span class="dot solid"></span>Exact address</span><span class="key"><span class="dot ring"></span>Approximate (street or named place)</span>
+        <span class="mapcredit">Map data © OpenStreetMap contributors · geocoding by the U.S. Census Bureau</span></p>
+    </section>
+    <script type="application/json" id="zr-pins">[{"id": "it-MEN-5867", "lat": 44.204615, "lon": -88.435365, "color": "#475467", "cat": "Code change", "title": "Rezoning Ordinance: 829 Third Street R-1 Single Family Residence District to R-2 Two-Family Res\u2026", "where": "Menasha \u00b7 Nov 10", "pill": "On agenda", "tone": "open", "exact": true, "major": true, "place": "829 Third Street"}, {"id": "it-26-1489", "lat": 44.236061, "lon": -88.350577, "color": "#1F6FB2", "cat": "Land deal", "title": "Offer to Purchase from BLD Acquisitions, LLC, or assigns, for Lots 43, 44, 45, 46\u2026", "where": "Appleton \u00b7 Nov 18", "pill": "Passed", "tone": "done", "exact": false, "major": true, "place": "Southpoint Commerce Park"}, {"id": "it-MEN-5865", "lat": 44.220721, "lon": -88.42877, "color": "#6E8B3D", "cat": "Subdivision", "title": "Certified survey map: Lot Consolidation", "where": "Menasha \u00b7 Nov 10", "pill": "On agenda", "tone": "open", "exact": true, "major": false, "place": "1145 Appleton Road"}, {"id": "it-MEN-5877", "lat": 44.203734, "lon": -88.439, "color": "#6E8B3D", "cat": "Subdivision", "title": "Certified survey map: Lot Consolidation", "where": "Menasha \u00b7 Nov 10", "pill": "On agenda", "tone": "open", "exact": true, "major": false, "place": "737 Second Street"}, {"id": "it-26-1441", "lat": 44.26157, "lon": -88.425842, "color": "#E0A82E", "cat": "Rezoning", "title": "109 and 109 1/2 South Mason Street", "where": "Appleton \u00b7 Nov 18", "pill": "Passed", "tone": "done", "exact": true, "major": false, "place": "109 South Mason Street"}, {"id": "it-SE-09-2026", "lat": 44.316668, "lon": -88.425935, "color": "#1D8A7A", "cat": "Permit & site plan", "title": "Special Exception Permit SE-09-2026 requested by Steve Zitzelsberger, dba ZScapes\u2026", "where": "Grand Chute \u00b7 Dec 1", "pill": "On agenda", "tone": "open", "exact": false, "major": false, "place": "1321 W. Edgewood Drive"}, {"id": "it-MEN-5654", "lat": 44.21886, "lon": -88.400998, "color": "#1D8A7A", "cat": "Permit & site plan", "title": "Special Use Permit for the electronic message center as part of a monument sign", "where": "Menasha \u00b7 Nov 2", "pill": "On agenda", "tone": "open", "exact": true, "major": false, "place": "1133 Province Terrace"}, {"id": "it-SE-08-2026", "lat": 44.295145, "lon": -88.459547, "color": "#1D8A7A", "cat": "Permit & site plan", "title": "Plan Commission recommendation: a. Special Exception Permit SE-08-2026 requested by\u2026", "where": "Grand Chute \u00b7 Nov 5", "pill": "On agenda", "tone": "open", "exact": true, "major": false, "place": "3580 W Capitol Drive"}, {"id": "it-MEN-5876", "lat": 44.210855, "lon": -88.422458, "color": "#1D8A7A", "cat": "Permit & site plan", "title": "Special use permit: Electronic Message Center on Monument Sign", "where": "Menasha \u00b7 Nov 10", "pill": "On agenda", "tone": "open", "exact": true, "major": false, "place": "1230 Plank Road"}, {"id": "it-MEN-5973", "lat": 44.201181, "lon": -88.448321, "color": "#A3A09A", "cat": "Other", "title": "200 Main Street Historic District Renovation Application", "where": "Menasha \u00b7 Nov 18", "pill": "On agenda", "tone": "open", "exact": true, "major": false, "place": "200 Main Street"}, {"id": "it-SE-10-2026", "lat": 44.293189, "lon": -88.353423, "color": "#1D8A7A", "cat": "Permit & site plan", "title": "Special Exception Permit SE-10-2026 requested by Jones Sign Company, Inc., 3255 N.\u2026", "where": "Grand Chute \u00b7 Dec 1", "pill": "On agenda", "tone": "open", "exact": true, "major": false, "place": "3255 N. French Road"}]</script>
+    <section class="group" data-group="major"><div class="gh"><h2>Major moves</h2><span class="gc">8</span></div>
+<article class="item" id="it-MEN-5867" data-town="Menasha" data-cat="zoning-code-change" data-major="1">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#475467" title="Code change"></span>Rezoning Ordinance: 829 Third Street R-1 Single Family Residence District to R-2 Two-Family Res…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Menasha <span>·</span> Nov 10 <span>·</span> General <span>·</span> 1 related entry merged</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-MEN-5867">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://menashawi.portal.civicclerk.com/event/377/overview" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Rezoning Ordinance - 829 Third Street (Parcel No. 5-00265-00) R-1 Single Family Residence District to R-2 Two-Family Residence District</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-26-1328" data-town="Appleton" data-cat="zoning-code-change" data-major="1">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#475467" title="Code change"></span>Repeal and recreate Chapter 17 Subdivisions of the Municipal Code<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Appleton <span>·</span> Nov 18 <span>·</span> Common Council <span>·</span> 1 related entry merged</p>
+  </div>
+  <div class="it-status"><span class="pill done">Passed</span></div>
+  <div class="it-links"><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28231&amp;GUID=138F61E7-1BBB-4DD6-8A0F-1BEC0F2E22A8" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6498&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Request to repeal and recreate Chapter 17 Subdivisions of the Municipal Code as identified in the attached documents</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-26-1443" data-town="Appleton" data-cat="moratorium" data-major="1">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#B42318" title="Moratorium"></span>Data center moratorium<span class="new">New</span></h3>
+    <p class="sub">Temporary, 12 months</p>
+    
+    
+    <p class="meta">Appleton <span>·</span> Nov 18 <span>·</span> Common Council <span>·</span> 2 related entries merged</p>
+  </div>
+  <div class="it-status"><span class="pill done">Passed</span></div>
+  <div class="it-links"><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28345&amp;GUID=8E6AD88A-3D83-4C82-B7C4-0B7D1B3CC73E" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6498&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Request to approve Resolution #2026-10 and Development Moratorium Ordinance for a temporary 12 month development moratorium on data centers (Associated with Action Item #26-1096)</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-FOX-261118-1" data-town="Fox Crossing" data-cat="zoning-code-change" data-major="1">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#475467" title="Code change"></span>Zoning Ordinance Update<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Fox Crossing <span>·</span> Nov 18 <span>·</span> Planning Commission</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><a class="lk" href="https://foxcrossingwi.gov/wp-content/uploads/2026/11/261118-pc-agenda.pdf" target="_blank" rel="noopener">Agenda PDF<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Zoning Ordinance Update</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-GRA-261117-8" data-town="Grand Chute" data-cat="land-deals-development-agreements" data-major="1">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1F6FB2" title="Land deal"></span>An amendment to the Offer to Purchase from FORE Real Estate Holdings, LLC,…<span class="new">New</span></h3>
+    
+    
+    <p class="facts">3.2 ac</p>
+    <p class="meta">Grand Chute <span>·</span> Nov 17 <span>·</span> Town Board</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><a class="lk" href="https://www.grandchutewi.gov/i/agendas/town-board/agenda_tb_11-17-26.pdf" target="_blank" rel="noopener">Agenda PDF<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Consideration of an amendment to the Offer to Purchase from FORE Real Estate Holdings, LLC, for approximately 3.2 acres of Town-owned property located at the northeast corner of W. Evergreen Drive and N. Clarity Court.</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-GRA-261105-6" data-town="Grand Chute" data-cat="land-deals-development-agreements" data-major="1">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1F6FB2" title="Land deal"></span>Third Amendment to the Real Estate Purchase and Sale Agreement from Evergreen…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Grand Chute <span>·</span> Nov 5 <span>·</span> Town Board</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><a class="lk" href="https://www.grandchutewi.gov/i/agendas/town-board/agenda_tb_11-5-26.pdf" target="_blank" rel="noopener">Agenda PDF<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Consideration of the Third Amendment to the Real Estate Purchase and Sale Agreement from Evergreen Clarity Properties, LLC and an Amendment to the Offer to Purchase from Fore Real Estate Holdings, LLC related to a land transfer associated with the Clarity Ridge Subdivision Plat.</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-26-1489" data-town="Appleton" data-cat="land-deals-development-agreements" data-major="1">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1F6FB2" title="Land deal"></span>Offer to Purchase from BLD Acquisitions, LLC, or assigns, for Lots 43, 44, 45, 46…<span class="new">New</span></h3>
+    
+    
+    <p class="facts">$43,000/ac</p>
+    <p class="meta">Appleton <span>·</span> Nov 18 <span>·</span> Community Development Committee</p>
+  </div>
+  <div class="it-status"><span class="pill done">Passed</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-26-1489">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28391&amp;GUID=20DFDFF3-1C97-46E6-B90F-2CF5A87C1967" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6530&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Request to approve the Offer to Purchase from BLD Acquisitions, LLC, or assigns, for Lots 43, 44, 45, 46, 47 and 48 in Southpoint Commerce Park Plat No. 4 and land within East Vantage Drive to be vacated at a purchase price of $43,000 per acre, including $575,515, which was the cost the City incurred to build the section of East Vantage Drive proposed to be vacated</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-GRA-261201-8" data-town="Grand Chute" data-cat="annexation" data-major="1">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#6E56CF" title="Annexation"></span>A Town-initiated annexation into the City of Appleton for of a portion of Pioneer…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Grand Chute <span>·</span> Dec 1 <span>·</span> Town Board</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><a class="lk" href="https://www.grandchutewi.gov/i/agendas/town-board/agenda_tb_12-1-26.pdf" target="_blank" rel="noopener">Agenda PDF<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Consideration of a Town-initiated annexation into the City of Appleton for of a portion of Pioneer Cemetery associated with a pending Offer to Purchase from FORE Real Estate Holdings, LLC.</p></div></details>
+  </div>
+</article></section><section class="group" data-group="rezoning"><div class="gh"><h2>Rezoning</h2><span class="gc">1</span></div>
+<article class="item" id="it-26-1441" data-town="Appleton" data-cat="rezoning" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#E0A82E" title="Rezoning"></span>109 and 109 1/2 South Mason Street<span class="new">New</span></h3>
+    
+    
+    <p class="facts">PD/P-I → R-2</p>
+    <p class="meta">Appleton <span>·</span> Nov 18 <span>·</span> Common Council</p>
+  </div>
+  <div class="it-status"><span class="pill done">Passed</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-26-1441">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28343&amp;GUID=B9B65EF1-AE8D-48B8-826E-B62744CEFF3D" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6498&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Request to approve Rezoning #6-26 for the subject parcel located at 109 and 109 1/2 South Mason Street (Portion of Tax Id #31-3-1220-00), including to the centerline of the adjacent street right-of-way, as shown on the attached maps, from PD/P-I Planned Development/Public Institutional District #02-09 to R-2 Two-Family District</p></div></details>
+  </div>
+</article></section><section class="group" data-group="land-deals-development-agreements"><div class="gh"><h2>Land deal</h2><span class="gc">1</span></div>
+<article class="item" id="it-26-1510" data-town="Appleton" data-cat="land-deals-development-agreements" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1F6FB2" title="Land deal"></span>Development Agreement with Canyon Ridge, LLC.<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Appleton <span>·</span> Dec 2 <span>·</span> Common Council</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28412&amp;GUID=94E123E5-12C3-4B96-A2CD-55533D2D767D" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6541&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Request to approve Development Agreement with Canyon Ridge, LLC.</p></div></details>
+  </div>
+</article></section><section class="group" data-group="permits-site-plans"><div class="gh"><h2>Permit &amp; site plan</h2><span class="gc">5</span></div>
+<article class="item" id="it-SE-09-2026" data-town="Grand Chute" data-cat="permits-site-plans" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1D8A7A" title="Permit &amp; site plan"></span>Special Exception Permit SE-09-2026 requested by Steve Zitzelsberger, dba ZScapes…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Grand Chute <span>·</span> Dec 1 <span>·</span> Town Board <span>·</span> 1 related entry merged</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-SE-09-2026">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://www.grandchutewi.gov/i/agendas/town-board/agenda_tb_12-1-26.pdf" target="_blank" rel="noopener">Agenda PDF<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Special Exception Permit SE-09-2026 requested by Steve Zitzelsberger, dba ZScapes, LLC, 1321 W. Edgewood Drive, for operation of a contractor’s storage yard. Plan Commission recommends approval.</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-MEN-5654" data-town="Menasha" data-cat="permits-site-plans" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1D8A7A" title="Permit &amp; site plan"></span>Special Use Permit for the electronic message center as part of a monument sign<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Menasha <span>·</span> Nov 2 <span>·</span> Common Council <span>·</span> 1 related entry merged</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-MEN-5654">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://menashawi.portal.civicclerk.com/event/240/overview" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Special Use Permit for the electronic message center as part of a monument sign as presented for Unison Credit Union, located at 1133 Province Terrace, Parcel No. 7-00001-11, noting that it meets the five criteria outlined in Section 13-1-11(b).</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-SE-08-2026" data-town="Grand Chute" data-cat="permits-site-plans" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1D8A7A" title="Permit &amp; site plan"></span>Plan Commission recommendation: a. Special Exception Permit SE-08-2026 requested by…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Grand Chute <span>·</span> Nov 5 <span>·</span> Town Board</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-SE-08-2026">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://www.grandchutewi.gov/i/agendas/town-board/agenda_tb_11-5-26.pdf" target="_blank" rel="noopener">Agenda PDF<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Plan Commission recommendation: a. Special Exception Permit SE-08-2026 requested by Jason Lind, 3580 W Capitol Drive, for construction of a detached garage greater than 1,000 square feet in size.</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-MEN-5876" data-town="Menasha" data-cat="permits-site-plans" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1D8A7A" title="Permit &amp; site plan"></span>Special use permit: Electronic Message Center on Monument Sign<span class="new">New</span></h3>
+    <p class="sub">Gills Bar and Grill · 1230 Plank Road (Parcel No. 5-00…</p>
+    
+    
+    <p class="meta">Menasha <span>·</span> Nov 10 <span>·</span> General <span>·</span> 1 related entry merged</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-MEN-5876">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://menashawi.portal.civicclerk.com/event/377/overview" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Special Use Permit - Electronic Message Center on Monument Sign - Gills Bar and Grill - 1230 Plank Road (Parcel No. 5-00907-00)</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-SE-10-2026" data-town="Grand Chute" data-cat="permits-site-plans" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#1D8A7A" title="Permit &amp; site plan"></span>Special Exception Permit SE-10-2026 requested by Jones Sign Company, Inc., 3255 N.…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Grand Chute <span>·</span> Dec 1 <span>·</span> Town Board <span>·</span> 1 related entry merged</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-SE-10-2026">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://www.grandchutewi.gov/i/agendas/town-board/agenda_tb_12-1-26.pdf" target="_blank" rel="noopener">Agenda PDF<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Special Exception Permit SE-10-2026 requested by Jones Sign Company, Inc., 3255 N. French Road, for relocation of an existing off-premises billboard. Plan Commission recommends approval.</p></div></details>
+  </div>
+</article></section><section class="group" data-group="subdivision"><div class="gh"><h2>Subdivision</h2><span class="gc">4</span></div>
+<article class="item" id="it-MEN-5865" data-town="Menasha" data-cat="subdivision" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#6E8B3D" title="Subdivision"></span>Certified survey map: Lot Consolidation<span class="new">New</span></h3>
+    <p class="sub">1145 Appleton Road and 1165 Appleton Road (Parcel No.…</p>
+    
+    
+    <p class="meta">Menasha <span>·</span> Nov 10 <span>·</span> General</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-MEN-5865">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://menashawi.portal.civicclerk.com/event/377/overview" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Certified Survey Map - Lot Consolidation - 1145 Appleton Road (Parcel No. 6-00637-03) and 1165 Appleton Road (Parcel No. 6-00637-00)</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-MEN-5877" data-town="Menasha" data-cat="subdivision" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#6E8B3D" title="Subdivision"></span>Certified survey map: Lot Consolidation<span class="new">New</span></h3>
+    <p class="sub">737 Second Street and 741 Second Street (Parcel No. 5…</p>
+    
+    
+    <p class="meta">Menasha <span>·</span> Nov 10 <span>·</span> General</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-MEN-5877">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://menashawi.portal.civicclerk.com/event/377/overview" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Certified Survey Map - Lot Consolidation - 737 Second Street (Parcel No. 5-00160-00) and 741 Second Street (Parcel No. 5-00159-01)</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-26-1444" data-town="Appleton" data-cat="subdivision" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#6E8B3D" title="Subdivision"></span>Canyon Ridge Final Plat<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Appleton <span>·</span> Nov 18 <span>·</span> Common Council</p>
+  </div>
+  <div class="it-status"><span class="pill done">Passed</span></div>
+  <div class="it-links"><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28346&amp;GUID=8937AC43-545A-43F5-A9C2-B1A2A6E2075E" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6498&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Request to approve the Canyon Ridge Final Plat as shown on the attached maps, subject to the conditions in the attached staff memo, and per the attached street name affidavit of correction</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-GRA-261201-9" data-town="Grand Chute" data-cat="subdivision" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#6E8B3D" title="Subdivision"></span>Acceptance of the public improvements associated with the Clarity Ridge Subdivision.<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Grand Chute <span>·</span> Dec 1 <span>·</span> Town Board</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><a class="lk" href="https://www.grandchutewi.gov/i/agendas/town-board/agenda_tb_12-1-26.pdf" target="_blank" rel="noopener">Agenda PDF<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Acceptance of the public improvements associated with the Clarity Ridge Subdivision.</p></div></details>
+  </div>
+</article></section><section class="group" data-group="other-development"><div class="gh"><h2>Other</h2><span class="gc">5</span></div>
+<article class="item" id="it-26-1334" data-town="Appleton" data-cat="other-development" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#A3A09A" title="Other"></span>Preliminary 2027PY (Program Year) Community Development Block Grant (CDBG) Core…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Appleton <span>·</span> Nov 4 <span>·</span> Common Council</p>
+  </div>
+  <div class="it-status"><span class="pill done">Passed</span></div>
+  <div class="it-links"><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28237&amp;GUID=76842308-B59B-465D-972E-DE0B51BA395F" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6495&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Request to approve Preliminary 2027PY (Program Year) Community Development Block Grant (CDBG) Core and City Department Program Funding as specified in the attached documents</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-26-1335" data-town="Appleton" data-cat="other-development" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#A3A09A" title="Other"></span>Proposed amendments to the Community Development Block Grant (CDBG) Policy<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Appleton <span>·</span> Nov 4 <span>·</span> Common Council</p>
+  </div>
+  <div class="it-status"><span class="pill done">Passed</span></div>
+  <div class="it-links"><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28238&amp;GUID=4997BFDA-594F-4869-A236-6BFFA1F864CF" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6495&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Request to approve proposed amendments to the Community Development Block Grant (CDBG) Policy as outlined in the attached documents</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-26-1478" data-town="Appleton" data-cat="other-development" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#A3A09A" title="Other"></span>Status update by the consultant, ABT Global, on the Appleton Redevelopment…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Appleton <span>·</span> Nov 18 <span>·</span> Appleton Redevelopment Authority</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28380&amp;GUID=B1C2B402-AA53-4BA4-8656-0E90275130EB" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6485&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Status update by the consultant, ABT Global, on the Appleton Redevelopment Readiness Initiative (ARRI)</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-26-1479" data-town="Appleton" data-cat="other-development" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#A3A09A" title="Other"></span>Recent updates approved to the Community Development Block Grant (CDBG) Policy (to…<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Appleton <span>·</span> Nov 18 <span>·</span> Appleton Redevelopment Authority</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><a class="lk" href="https://cityofappleton.legistar.com/LegislationDetail.aspx?ID=28381&amp;GUID=B596B3EB-606B-48B9-8511-296DF28C89D2" target="_blank" rel="noopener">Official record<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lk" href="https://cityofappleton.legistar.com/MeetingDetail.aspx?LEGID=6485&amp;GID=309&amp;G=010F2A34-3652-4DBE-891C-302174A6DBB5" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>Recent updates approved to the Community Development Block Grant (CDBG) Policy (to include ARA as an entity that can pursue funding)</p></div></details>
+  </div>
+</article>
+<article class="item" id="it-MEN-5973" data-town="Menasha" data-cat="other-development" data-major="0">
+  <div class="it-main">
+    <h3><span class="sw" style="--sw:#A3A09A" title="Other"></span>200 Main Street Historic District Renovation Application<span class="new">New</span></h3>
+    
+    
+    
+    <p class="meta">Menasha <span>·</span> Nov 18 <span>·</span> Landmarks Commission</p>
+  </div>
+  <div class="it-status"><span class="pill open">On agenda</span></div>
+  <div class="it-links"><button type="button" class="lk onmap" data-pin="it-MEN-5973">Show on map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.4" r="1.6" fill="currentColor"/></svg></button><a class="lk" href="https://menashawi.portal.civicclerk.com/event/382/overview" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details><summary>Official text<svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="legal"><p>200 Main Street Historic District Renovation Application</p></div></details>
+  </div>
+</article></section>
+    <div class="empty" id="empty">No items match these filters.<br><button type="button" id="clear">Clear filters</button></div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>Compiled from official public meeting agendas of Appleton, Grand Chute, Menasha, Kaukauna, Fox Crossing. Titles extracted from the agenda text; always check the official record before acting.</span>
+  <span>Generated November 27, 2026 · Not legal or investment advice</span>
+</div></footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.querySelector('.theme').addEventListener('click', () => {
+    const next = dark() ? 'light' : 'dark';
+    const apply = () => { root.dataset.theme = next; try { localStorage.setItem('zr-theme', next) } catch (e) {} };
+    document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(apply) : apply();
+  });
+
+  // "Official text" opens a full-width row under the item instead of squeezing the link column.
+  document.querySelectorAll('.item details').forEach(d => d.addEventListener('toggle', () => {
+    const item = d.closest('.item'); let row = item.querySelector('.legal-row');
+    if (d.open && !row) { row = document.createElement('div'); row.className = 'legal-row';
+      row.textContent = d.querySelector('.legal p').textContent; item.appendChild(row); }
+    else if (!d.open && row) row.remove();
+  }));
+
+  // ---- map
+  const pins = JSON.parse(document.getElementById('zr-pins')?.textContent || '[]');
+  const markers = {}; let map = null, openPopup = null;
+  const styleUrl = () => 'https://tiles.openfreemap.org/styles/' + (dark() ? 'dark' : 'positron');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const popupHtml = p => `<div class="pop-cat" style="--sw:${p.color}"><i></i>${esc(p.cat)}</div>
+    <p class="pop-t">${esc(p.title)}</p><p class="pop-m">${esc(p.where)}${p.exact ? '' : ' · approximate location'}</p>
+    <div class="pop-f"><span class="pill ${p.tone}">${esc(p.pill)}</span><a href="#${p.id}" data-goto="${p.id}">View details</a></div>`;
+  const visiblePins = () => pins.filter(p => !document.getElementById(p.id)?.classList.contains('hide'));
+  const fit = (animate) => {
+    const v = visiblePins(); if (!map || !v.length) return;
+    const b = new maplibregl.LngLatBounds(); v.forEach(p => b.extend([p.lon, p.lat]));
+    map.fitBounds(b, { padding: 64, maxZoom: 14, duration: animate ? 900 : 0 });
+  };
+  const focusPin = (id) => {
+    const p = pins.find(x => x.id === id); if (!map || !p) return;
+    Object.values(markers).forEach(m => m.getElement().classList.remove('active'));
+    markers[id].getElement().classList.add('active');
+    map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 14), duration: 1100, essential: true });
+    if (openPopup) openPopup.remove();
+    openPopup = new maplibregl.Popup({ offset: 14, closeButton: true }).setLngLat([p.lon, p.lat]).setHTML(popupHtml(p)).addTo(map);
+  };
+  const initMap = () => {
+    if (!pins.length || !window.maplibregl || map) return;
+    map = new maplibregl.Map({ container: 'map', style: styleUrl(), center: [pins[0].lon, pins[0].lat], zoom: 11,
+      cooperativeGestures: true, attributionControl: { compact: true } });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    pins.forEach(p => {
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'pin' + (p.major ? ' major' : '') + (p.exact ? '' : ' approx');
+      el.style.setProperty('--sw', p.color); el.setAttribute('aria-label', p.title);
+      el.addEventListener('click', e => { e.stopPropagation(); focusPin(p.id); });
+      markers[p.id] = new maplibregl.Marker({ element: el }).setLngLat([p.lon, p.lat]).addTo(map);
+    });
+    map.once('load', () => fit(false));
+    fit(false);
+  };
+  window.addEventListener('load', initMap);
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-goto]');
+    if (go) { e.preventDefault(); const it = document.getElementById(go.dataset.goto);
+      it.scrollIntoView({ behavior: 'smooth', block: 'center' }); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); }
+    const om = e.target.closest('.onmap');
+    if (om) { document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => focusPin(om.dataset.pin), 350); }
+  });
+  document.querySelector('.theme').addEventListener('click', () => setTimeout(() => map && map.setStyle(styleUrl()), 50));
+
+  const state = { mode: 'all', town: '', cat: '' };
+  const items = [...document.querySelectorAll('.item')], groups = [...document.querySelectorAll('.group')];
+  const topicBtns = [...document.querySelectorAll('.topic')], topicList = document.querySelector('.topics');
+  const update = () => {
+    let shown = 0;
+    items.forEach(el => {
+      const ok = (state.mode === 'all' || el.dataset.major === '1') && (!state.town || el.dataset.town === state.town)
+        && (!state.cat || el.dataset.cat === state.cat);
+      el.classList.toggle('hide', !ok); if (ok) shown++;
+    });
+    groups.forEach(g => {
+      const n = g.querySelectorAll('.item:not(.hide)').length;
+      g.classList.toggle('hide', n === 0 || (state.mode === 'major' && g.dataset.group !== 'major'));
+      const c = g.querySelector('.gc'); if (c) c.textContent = n;
+    });
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === state.mode));
+    topicBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === state.cat));
+    topicList.classList.toggle('filtering', !!state.cat);
+    pins.forEach(p => { const m = markers[p.id]; if (m) m.getElement().style.display =
+      document.getElementById(p.id)?.classList.contains('hide') ? 'none' : ''; });
+    if (openPopup) { openPopup.remove(); openPopup = null; }
+    fit(true);
+  };
+  const go = fn => () => {
+    const run = () => { fn(); update(); };
+    document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(run) : run();
+  };
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', go(() => state.mode = b.dataset.mode)));
+  document.getElementById('town').addEventListener('change', e => go(() => state.town = e.target.value)());
+  topicBtns.forEach(b => b.addEventListener('click', go(() => { state.cat = state.cat === b.dataset.cat ? '' : b.dataset.cat; state.mode = 'all'; })));
+  document.getElementById('clear').addEventListener('click', go(() => { Object.assign(state, { mode: 'all', town: '', cat: '' }); document.getElementById('town').value = ''; }));
+})();
+</script>
+</body></html>
