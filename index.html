@@ -10,23 +10,30 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' aria-hidden='true'%3E%3Cdefs%3E%3ClinearGradient id='zrg' gradientUnits='userSpaceOnUse' x1='6' y1='0' x2='42' y2='0'%3E%3Cstop offset='0' stop-color='%233B6FB6'/%3E%3Cstop offset='1' stop-color='%234A8C6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='7' width='36' height='9' rx='2.5' fill='url(%23zrg)'/%3E%3Crect x='6' y='32' width='36' height='9' rx='2.5' fill='url(%23zrg)'/%3E%3Cpath d='M36 16 12 32' stroke='url(%23zrg)' stroke-width='3.5' stroke-linecap='round'/%3E%3Crect x='13' y='19' width='10' height='10' rx='2' fill='%2350687A'/%3E%3Crect x='26' y='19' width='10' height='10' rx='2' fill='%234A8C6B'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <script>try{var t=localStorage.getItem('zr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "1028a4dc4cef4010a9b74e161b878649"}'></script>
 <style>:root {
-  --bg:#F7F8F6; --surface:#FFFFFF; --raise:#EEF1EE; --ink:#0D1112; --ink-2:#2B3134; --muted:#5D666B; --hair:#E2E6E3;
-  --rule:#C9D0CC; --accent:#4A8C6B; --accent-ink:#2F6B53; --pill:#DAEDE3; --pill-ink:#245541; --hold:#F3E6CF;
-  --hold-ink:#7A4E0B; --open:#E4EEF9; --open-ink:#1D4E89; --contour:#4A8C6B; --brand-a:#3B6FB6; --brand-b:#4A8C6B; --brand-lot:#50687A; --shadow:0 1px 2px rgb(16 24 20/.05),0 8px 24px -12px rgb(16 24 20/.12);
-  --font:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg:#FCFCFD; --surface:#FFFFFF; --raise:#F3F3F5; --ink:#0F1011; --ink-2:#3C4048; --muted:#6B6F76; --hair:#E8E8EC;
+  --rule:#D5D6DB; --accent:#3F8A66; --accent-ink:#2E6E50; --pill:#DAEDE3; --pill-ink:#245541; --hold:#F3E6CF;
+  --hold-ink:#7A4E0B; --open:#E4EEF9; --open-ink:#1D4E89; --contour:#4A8C6B; --brand-a:#3B6FB6; --brand-b:#4A8C6B; --brand-lot:#50687A;
+  --shadow:0 1px 2px rgb(15 16 17/.04); --btn-bg:#0F1011; --btn-ink:#FFFFFF; --btn-hover:#2A2B2F; --tint:rgb(15 16 17/.035);
+  --ok:#2E9E62; --info:#2F7FE0; --warn:#C98B00; --lift:#FFFFFF; --pop-shadow:0 12px 40px -8px rgb(15 16 17/.18), 0 2px 6px rgb(15 16 17/.06);
+  --font:"Inter", "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg:#0A0C0D; --surface:#111416; --raise:#171B1E; --ink:#F1F4F2; --ink-2:#D5DBD8; --muted:#97A1A6; --hair:#22282B;
-  --rule:#343C40; --accent:#74C9A0; --accent-ink:#8AD6B1; --pill:#86D8B0; --pill-ink:#0B2A1D; --hold:#3B2F18;
-  --hold-ink:#F5C46B; --open:#16283A; --open-ink:#9CC8F5; --contour:#74C9A0; --brand-a:#7BA4E8; --brand-b:#74C9A0; --brand-lot:#93A9BA; --shadow:0 1px 2px rgb(0 0 0/.4),0 12px 32px -16px rgb(0 0 0/.6);
+  --bg:#08090A; --surface:#0F1011; --raise:#18191B; --ink:#F7F8F8; --ink-2:#D0D6E0; --muted:#8A8F98; --hair:#1F2023;
+  --rule:#2C2D31; --accent:#74C9A0; --accent-ink:#8AD6B1; --pill:#86D8B0; --pill-ink:#0B2A1D; --hold:#3B2F18;
+  --hold-ink:#F5C46B; --open:#16283A; --open-ink:#9CC8F5; --contour:#74C9A0; --brand-a:#7BA4E8; --brand-b:#74C9A0; --brand-lot:#93A9BA;
+  --shadow:inset 0 1px 0 rgb(255 255 255/.03); --btn-bg:#E6E6E7; --btn-ink:#08090A; --btn-hover:#FFFFFF; --tint:rgb(255 255 255/.03);
+  --ok:#4CB782; --info:#4EA7FC; --warn:#F0BF00; --lift:#25262A; --pop-shadow:0 20px 56px -12px rgb(0 0 0/.75), 0 0 0 1px rgb(255 255 255/.03);
 } }
 :root[data-theme="dark"] {
-  --bg:#0A0C0D; --surface:#111416; --raise:#171B1E; --ink:#F1F4F2; --ink-2:#D5DBD8; --muted:#97A1A6; --hair:#22282B;
-  --rule:#343C40; --accent:#74C9A0; --accent-ink:#8AD6B1; --pill:#86D8B0; --pill-ink:#0B2A1D; --hold:#3B2F18;
-  --hold-ink:#F5C46B; --open:#16283A; --open-ink:#9CC8F5; --contour:#74C9A0; --brand-a:#7BA4E8; --brand-b:#74C9A0; --brand-lot:#93A9BA; --shadow:0 1px 2px rgb(0 0 0/.4),0 12px 32px -16px rgb(0 0 0/.6);
+  --bg:#08090A; --surface:#0F1011; --raise:#18191B; --ink:#F7F8F8; --ink-2:#D0D6E0; --muted:#8A8F98; --hair:#1F2023;
+  --rule:#2C2D31; --accent:#74C9A0; --accent-ink:#8AD6B1; --pill:#86D8B0; --pill-ink:#0B2A1D; --hold:#3B2F18;
+  --hold-ink:#F5C46B; --open:#16283A; --open-ink:#9CC8F5; --contour:#74C9A0; --brand-a:#7BA4E8; --brand-b:#74C9A0; --brand-lot:#93A9BA;
+  --shadow:inset 0 1px 0 rgb(255 255 255/.03); --btn-bg:#E6E6E7; --btn-ink:#08090A; --btn-hover:#FFFFFF; --tint:rgb(255 255 255/.03);
+  --ok:#4CB782; --info:#4EA7FC; --warn:#F0BF00; --lift:#25262A; --pop-shadow:0 20px 56px -12px rgb(0 0 0/.75), 0 0 0 1px rgb(255 255 255/.03);
 }
 * { box-sizing:border-box }
 html { scrollbar-color:var(--rule) var(--bg); -webkit-text-size-adjust:100% }
@@ -619,22 +626,388 @@ main:has(.home) + .foot { margin-top:0 }
   .sweep, .scope .pulse { display:none } .marquee .track { animation:none } .callout { opacity:1; translate:0 0 }
   .marquee { overflow-x:auto }
 }
+
+/* ---------- home page: full-width sections in the manner of apple.com ---------- */
+.ap { --tile:color-mix(in srgb, var(--ink) 4%, var(--bg)); --gut:12px; overflow-x:clip }
+.ap h1, .ap h2 { text-wrap:balance }
+.ap-k { margin:0 0 12px; font-size:clamp(1rem, 1.4vw, 1.2rem); font-weight:590; letter-spacing:-.01em; color:var(--accent-ink) }
+.ap-link { display:inline-flex; align-items:center; gap:2px; color:var(--ink); font-weight:510; font-size:16px; text-decoration:none }
+.ap-link:hover { text-decoration:underline; text-underline-offset:4px }
+.ap-link::after { content:"›"; font-size:1.25em; line-height:1; translate:0 -1px; transition:translate .25s cubic-bezier(.16,1,.3,1) }
+.ap-link:hover::after { translate:3px -1px }
+.ap-ctas { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 26px; margin-top:26px }
+.ap .btn { padding:12px 22px; font-size:15px }
+
+/* hero: the whole first screen */
+.ap-hero { position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; padding:clamp(56px, 11vh, 120px) 20px 0;
+  text-align:center; overflow:hidden; border-bottom:1px solid var(--hair) }
+.ap-hero::before { content:""; position:absolute; inset:0; z-index:-2;
+  background-image:linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px); background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 30%, #000 10%, transparent 75%); mask-image:radial-gradient(70% 60% at 50% 30%, #000 10%, transparent 75%); opacity:.5 }
+.ap-hero::after { content:""; position:absolute; z-index:-1; left:50%; top:-30%; width:min(1400px, 140vw); aspect-ratio:1; translate:-50% 0; border-radius:50%;
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--brand-a) 16%, transparent), color-mix(in srgb, var(--brand-b) 8%, transparent) 55%, transparent);
+  pointer-events:none }
+.ap-hero .contours { inset:0; height:100%; width:100%; opacity:.07 }
+.ap-hero-copy { position:relative; max-width:1100px }
+.ap-hero h1 { margin:0 auto 22px; font-size:clamp(2.9rem, 8.2vw, 7.4rem); line-height:.98; letter-spacing:-.045em; font-weight:620 }
+.ap-hero .lede { margin:0 auto; max-width:40ch; font-size:clamp(1.1rem, 1.9vw, 1.5rem); line-height:1.4; color:var(--muted) }
+.ap-hero .sf { margin:34px auto 0; text-align:left } .ap-hero .signup { margin:0 0 10px }
+.ap-hero .trust { justify-content:center }
+.ap-hero .eyebrow { margin-bottom:26px }
+.ap-stage { position:relative; width:min(1080px, 100%); margin-top:clamp(40px, 7vh, 80px) }
+.ap-stage .scope, .ap-stage .livemap { max-width:none; width:100%; justify-self:center; margin:0 auto }
+.ap-stage .livemap { aspect-ratio:16/9; max-height:72vh }
+.ap-stage .scope { max-width:920px }
+@media (prefers-reduced-motion: no-preference) {
+  .ap-hero-copy { opacity:calc(1 - var(--o, 0) * 2.2); translate:0 calc(var(--o, 0) * -90px); scale:calc(1 - var(--o, 0) * .06) }
+  .ap-stage { scale:min(1, calc(.84 + var(--p, 0) * .34)); translate:0 calc((1 - min(1, var(--p, 0) * 1.6)) * 40px); transform-origin:50% 0 }
+}
+
+/* the statement, lit word by word as you scroll */
+.ap-scene { position:relative; height:240vh }
+.ap-sticky { position:sticky; top:0; height:100svh; display:grid; place-items:center; padding:0 24px; overflow:hidden }
+.ap-words { margin:0; max-width:24ch; font-size:clamp(2rem, 4.6vw, 4.4rem); line-height:1.1; letter-spacing:-.035em; font-weight:620; text-align:center;
+  text-wrap:balance }
+.rw { opacity:clamp(.13, calc((var(--s, 0) * 1.2 - var(--k)) * 14), 1) }
+.rw.em { color:var(--accent-ink) }
+
+/* numbers */
+.ap-nums { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border-top:1px solid var(--hair); border-bottom:1px solid var(--hair) }
+.ap-num { padding:clamp(40px, 7vw, 88px) 24px; text-align:center }
+.ap-num + .ap-num { border-left:1px solid var(--hair) }
+.ap-num b { display:block; font-size:clamp(3.4rem, 9vw, 8rem); line-height:.95; font-weight:620; letter-spacing:-.05em; font-variant-numeric:tabular-nums }
+.ap-num span { display:block; margin-top:14px; color:var(--muted); font-size:clamp(.95rem, 1.3vw, 1.15rem) }
+
+/* edge-to-edge tiles */
+.ap-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--gut); padding:var(--gut) }
+.ap-tile { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; align-items:center; min-height:min(760px, 96svh);
+  padding:clamp(48px, 7vw, 88px) clamp(22px, 4vw, 56px) 0; background:var(--tile); color:var(--ink); text-align:center }
+.ap-full { grid-column:1 / -1 }
+.ap-tile h2 { margin:0 0 14px; font-size:clamp(2.1rem, 4.6vw, 4rem); line-height:1.04; letter-spacing:-.04em; font-weight:620 }
+.ap-tile .ap-full-h { font-size:clamp(2.4rem, 6vw, 5rem) }
+.ap-tile > .ap-copy > p:not(.ap-k) { margin:0 auto; max-width:34ch; font-size:clamp(1.05rem, 1.6vw, 1.35rem); line-height:1.45; color:var(--muted) }
+.ap-art { position:relative; flex:1; width:100%; display:grid; place-items:center; padding:48px 0 56px }
+.ap-dark { --tile:#050607; color:#F5F5F7; background:radial-gradient(90% 60% at 50% 110%, rgb(59 111 182/.42), transparent 70%), #050607 }
+.ap-dark .ap-k { color:#8FD3B0 } .ap-dark > .ap-copy > p:not(.ap-k) { color:#A1A1A6 } .ap-dark .ap-link { color:#F5F5F7 }
+.ap-dark .btn.primary { background:#F5F5F7; color:#050607 } .ap-dark .btn.primary:hover { background:#fff }
+
+/* how it works: agendas → sorted → email */
+.ap-flow { grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(16px, 3vw, 40px); max-width:1120px; align-items:end; padding-bottom:72px }
+.ap-flow > div { display:flex; flex-direction:column; align-items:center; gap:22px }
+.ap-flow h3 { margin:0; font-size:17px; font-weight:590; letter-spacing:-.015em }
+.ap-flow h3 small { display:block; margin-top:4px; font-size:14px; font-weight:400; color:var(--muted); letter-spacing:0 }
+.ap-docs { position:relative; width:min(250px, 100%); height:240px }
+.ap-doc { position:absolute; left:50%; bottom:0; width:170px; height:210px; margin-left:-85px; padding:16px 14px; border-radius:14px; text-align:left;
+  background:var(--surface); border:1px solid var(--hair); box-shadow:0 16px 40px -18px rgb(0 0 0/.35); transform-origin:50% 100%;
+  rotate:calc(var(--r) * (.25 + var(--p, 1) * .9)); translate:calc(var(--x) * (.2 + var(--p, 1) * .9)) 0 }
+.ap-doc b { display:block; font-size:12.5px; font-weight:590 } .ap-doc small { display:block; font-family:var(--mono); font-size:10px; color:var(--muted); margin:2px 0 12px }
+.ap-doc i { display:block; height:7px; margin:0 0 8px; border-radius:4px; background:var(--raise) } .ap-doc i:nth-of-type(2n) { width:72% } .ap-doc i:nth-of-type(3n) { width:86% }
+.ap-sort { display:flex; flex-direction:column; align-items:center; gap:9px; height:240px; justify-content:flex-end }
+.ap-sort span { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:var(--surface); border:1px solid var(--hair);
+  font-size:13.5px; font-weight:510; box-shadow:0 10px 24px -16px rgb(0 0 0/.4);
+  translate:calc((1 - min(1, var(--p, 1) * 1.7)) * var(--x) * 1px) 0; opacity:min(1, calc(var(--p, 1) * 2.4 - .3)) }
+.ap-sort i { width:8px; height:8px; border-radius:50%; background:var(--c) }
+.ap-mail { width:min(260px, 100%); height:240px; padding:16px; border-radius:16px; text-align:left; background:var(--surface); border:1px solid var(--hair);
+  box-shadow:0 24px 50px -24px rgb(0 0 0/.45) }
+.ap-mail .hd { display:flex; align-items:center; gap:8px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--hair); font-size:13px; font-weight:590 }
+.ap-mail .hd svg { width:20px; height:20px }
+.ap-mail p { display:flex; align-items:flex-start; gap:9px; margin:0 0 12px; font-size:12.5px; line-height:1.35; font-weight:510 }
+.ap-mail p i { flex:none; width:8px; height:8px; margin-top:4px; border-radius:50%; background:var(--c) }
+.ap-mail p small { display:block; font-weight:400; color:var(--muted); font-size:11px }
+
+/* who it's for */
+.ap-who { display:flex; flex-direction:column; gap:12px; width:min(460px, 100%); align-self:center }
+.ap-who div { display:flex; align-items:center; gap:16px; padding:18px 20px; border-radius:18px; background:var(--surface); border:1px solid var(--hair); text-align:left;
+  box-shadow:0 16px 40px -28px rgb(0 0 0/.4); transition:translate .5s cubic-bezier(.16,1,.3,1) }
+.ap-tile:hover .ap-who div:nth-child(2) { translate:10px 0 } .ap-tile:hover .ap-who div:nth-child(3) { translate:20px 0 }
+.ap-who .ic2 { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:var(--raise); color:var(--ink-2) }
+.ap-who .ic2 svg { width:22px; height:22px }
+.ap-who b { display:block; font-size:15.5px; font-weight:590 } .ap-who span { display:block; color:var(--muted); font-size:13.5px; line-height:1.4 }
+
+/* pro: a stack of live alerts */
+.ap-alerts { display:flex; flex-direction:column; gap:12px; width:min(440px, 100%) }
+.ap-alert { display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; padding:16px 18px; border-radius:18px; text-align:left;
+  background:rgb(255 255 255/.06); border:1px solid rgb(255 255 255/.1); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px) }
+.ap-alert .ico { display:grid; place-items:center; width:38px; height:38px; border-radius:11px; background:var(--c); color:#fff }
+.ap-alert .ico svg { width:18px; height:18px }
+.ap-alert small { display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; color:#8E8E93 }
+.ap-alert b { display:block; margin-top:2px; font-size:14.5px; font-weight:560; line-height:1.3; color:#F5F5F7; overflow:hidden; display:-webkit-box;
+  -webkit-line-clamp:2; -webkit-box-orient:vertical }
+@media (prefers-reduced-motion: no-preference) {
+  .ap-alert { animation:ap-bob 6s ease-in-out infinite } .ap-alert:nth-child(2) { animation-delay:-2s; margin-left:28px } .ap-alert:nth-child(3) { animation-delay:-4s; margin-left:56px }
+}
+@keyframes ap-bob { 50% { translate:0 -8px } }
+.ap-live { display:inline-flex; align-items:center; gap:8px; margin-bottom:4px; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#8E8E93 }
+.ap-live::before { content:""; width:7px; height:7px; border-radius:50%; background:#4CB782; box-shadow:0 0 0 0 #4CB782; animation:beat 2s infinite }
+
+/* browse by town and by topic */
+.ap-cloud { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:560px; align-self:center }
+.ap-cloud a { display:inline-flex; align-items:center; gap:9px; padding:11px 18px; border-radius:999px; background:var(--surface); border:1px solid var(--hair);
+  color:var(--ink); text-decoration:none; font-size:15px; font-weight:510; transition:border-color .2s, translate .3s cubic-bezier(.16,1,.3,1), box-shadow .3s }
+.ap-cloud a:hover { border-color:var(--muted); translate:0 -3px; box-shadow:0 14px 30px -18px rgb(0 0 0/.5) }
+.ap-cloud a small { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+.ap-cloud a.zero { opacity:.5 }
+.ap-cloud i { width:9px; height:9px; border-radius:50%; background:var(--c) }
+
+/* latest items: a gallery that scrolls sideways */
+.ap-gal-sec { padding:clamp(72px, 10vw, 128px) 0 clamp(40px, 6vw, 72px) }
+.ap-gal-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:28px }
+.ap-gal-head h2 { margin:0; font-size:clamp(2rem, 4vw, 3.4rem); line-height:1.05; letter-spacing:-.04em; font-weight:620 }
+.ap-gal-nav { display:flex; gap:10px }
+.ap-gal-nav button { display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; background:var(--raise); color:var(--ink);
+  cursor:pointer; transition:background-color .2s, opacity .2s, scale .15s }
+.ap-gal-nav button:hover:not(:disabled) { background:color-mix(in srgb, var(--ink) 12%, var(--raise)) } .ap-gal-nav button:active { scale:.94 }
+.ap-gal-nav button:disabled { opacity:.35; cursor:default } .ap-gal-nav svg { width:16px; height:16px }
+.ap-gal { --edge:max(20px, calc((100vw - 1240px) / 2 + 28px)); display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding:6px var(--edge) 24px; scroll-padding-inline:var(--edge); scrollbar-width:none; overscroll-behavior-x:contain }
+.ap-gal::-webkit-scrollbar { display:none }
+.ap-card { flex:none; width:min(330px, 78vw); min-height:380px; scroll-snap-align:start; display:flex; flex-direction:column; gap:12px; padding:26px;
+  border-radius:24px; background:var(--tile); color:var(--ink); text-decoration:none; transition:scale .5s cubic-bezier(.16,1,.3,1), box-shadow .5s }
+.ap-card:hover { scale:1.02; box-shadow:0 30px 60px -30px rgb(0 0 0/.45) }
+.ap-card .cat { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:590; color:var(--c) }
+.ap-card .cat i { width:9px; height:9px; border-radius:50%; background:var(--c) }
+.ap-card h3 { margin:0; font-size:22px; line-height:1.2; letter-spacing:-.025em; font-weight:600; overflow:hidden; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical }
+.ap-card p { margin:0; color:var(--muted); font-size:14.5px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical }
+.ap-card .ft { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font-size:13px }
+.ap-card.more { justify-content:center; align-items:center; text-align:center; gap:16px }
+.ap-card.more b { font-size:24px; letter-spacing:-.03em; font-weight:600 } .ap-card.more .go { font-size:44px; line-height:1; color:var(--muted) }
+
+/* the closing call to action */
+.ap-cta { position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:min(88svh, 860px);
+  padding:96px 20px; text-align:center; overflow:hidden; border-top:1px solid var(--hair) }
+.ap-cta::after { content:""; position:absolute; z-index:-1; left:50%; bottom:-60%; width:min(1300px, 160vw); aspect-ratio:1; border-radius:50%; translate:-50% 0;
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--brand-b) 18%, transparent), color-mix(in srgb, var(--brand-a) 8%, transparent) 60%, transparent) }
+.ap-cta .contours { inset:0; height:100%; width:100%; opacity:.07 }
+.ap-cta h2 { margin:0 0 18px; max-width:16ch; font-size:clamp(2.6rem, 7vw, 6rem); line-height:1; letter-spacing:-.045em; font-weight:620 }
+.ap-cta .lede { margin:0 auto; font-size:clamp(1.05rem, 1.7vw, 1.4rem) }
+.ap-cta .sf { width:100%; margin:34px auto 0; text-align:left } .ap-cta .signup { margin:0 0 10px }
+.ap-cta .sponsor { margin-top:48px; color:var(--muted); font-size:14px } .ap-cta .sponsor a { color:var(--ink) }
+@media (prefers-reduced-motion: no-preference) { .ap-cta h2, .ap-cta .lede { scale:calc(.92 + min(1, var(--p, 1) * 1.4) * .08) } }
+.ap-latest { width:min(900px, 100%); align-self:center; text-align:left; padding-bottom:56px }
+
+@media (max-width: 900px) {
+  .ap-grid { grid-template-columns:minmax(0,1fr) } .ap-flow { grid-template-columns:minmax(0,1fr); gap:56px }
+  .ap-tile { min-height:0 } .ap-nums { grid-template-columns:minmax(0,1fr) } .ap-num + .ap-num { border-left:0; border-top:1px solid var(--hair) }
+}
+@media (max-width: 720px) {
+  .ap { --gut:8px } .ap-scene { height:200vh } .ap-hero { padding-top:48px }
+  .ap-stage .livemap { aspect-ratio:4/4.4 } .ap-alert:nth-child(2) { margin-left:14px } .ap-alert:nth-child(3) { margin-left:28px }
+  .ap-gal-nav { display:none }
+}
+
+/* ---------- type ---------- */
+body { font-size:15px; line-height:1.6; letter-spacing:-.011em; font-feature-settings:"cv01","ss03"; font-optical-sizing:auto }
+h1, h2, h3 { font-weight:560 }
+h1 { letter-spacing:-.032em }
+.hero2 h1 { font-size:clamp(2.6rem, 5vw, 4.25rem); line-height:1.04; letter-spacing:-.034em; font-weight:560 }
+.phero h1, .pro-hero h1, .page-h h1, .head h1 { line-height:1.06; letter-spacing:-.032em; font-weight:560 }
+.detail-hero h1, .detail-h h1 { letter-spacing:-.028em; line-height:1.12 }
+.statement h2, .cta-band h2, .shead h2, .split h2, .pro-sec h2 { font-weight:560; letter-spacing:-.03em; line-height:1.1 }
+.statement h2 { font-size:clamp(1.9rem, 3.6vw, 2.9rem); max-width:24ch }
+.lede, .shead p, .statement p, .split > div > p, .pro-sec .head p { color:var(--muted); letter-spacing:-.011em }
+/* the second half of a headline in grey, not a colour gradient */
+.hl, .grad, .pro-hero .grad { background:none; -webkit-background-clip:initial; background-clip:initial; color:var(--muted) }
+/* small labels: mono, grey */
+.kicker, .it-when, .issue-k, .step .num, .tile .num, .pro-sec .head .kicker, .cover .lbl, .alerts .label, .next-mtg .k,
+.mock-sponsor .k, .callout .k, .alert .k, .compare thead th, .livemap .maplibregl-popup-content .k {
+  font-family:var(--mono); font-size:11.5px; font-weight:400; letter-spacing:.04em; text-transform:uppercase; color:var(--muted) }
+.compare thead th.p { color:var(--ink) }
+/* the hero's eyebrow becomes a quiet badge */
+.eyebrow { gap:8px; padding:4px 12px 4px 10px; border:1px solid var(--hair); border-radius:999px; background:var(--tint);
+  color:var(--ink-2); font-size:13px; font-weight:450 }
+.eyebrow::before { width:6px; height:6px; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent) }
+
+/* ---------- top bar ---------- */
+.bar { background:color-mix(in srgb, var(--bg) 82%, transparent); border-bottom-color:var(--hair) }
+.bar .wrap { height:56px }
+.brand { font-size:15.5px; font-weight:590; letter-spacing:-.02em }
+.nav { gap:2px }
+.nav a { font-size:13.5px; padding:6px 10px; border-radius:8px; color:var(--muted) }
+.nav a:hover, .nav a[aria-current="page"] { color:var(--ink); background:transparent }
+.nav a.cta, .menu-panel a.cta { color:var(--btn-ink); background:var(--btn-bg); font-weight:510; font-size:13px; padding:6px 14px; border-radius:999px; margin-left:10px }
+.nav a.cta:hover { color:var(--btn-ink); background:var(--btn-hover) }
+.theme, .menu summary { width:32px; height:32px; border-radius:8px; background:transparent }
+.theme .ic { width:16px; height:16px }
+.theme:hover, .menu[open] summary { background:var(--raise); border-color:var(--hair) }
+.menu-panel { top:42px; border-radius:12px; padding:6px; box-shadow:0 16px 40px -12px rgb(0 0 0/.45) }
+.menu-panel a { padding:9px 12px; border-radius:8px; font-size:14px; font-weight:450 }
+.menu-panel a.cta { margin:6px 0 0; text-align:center; border-radius:999px }
+
+/* ---------- buttons, links, inputs ---------- */
+.btn, .foot-cta, .plan .book.lead { padding:9px 18px; border-radius:999px; font-size:14px; font-weight:510; letter-spacing:-.01em }
+.btn.primary, .foot-cta, .plan .book.lead { background:var(--btn-bg); color:var(--btn-ink) }
+.btn.primary:hover, .foot-cta:hover, .plan .book.lead:hover { background:var(--btn-hover); color:var(--btn-ink) }
+.btn.ghost { background:var(--tint); border-color:var(--hair) } .btn.ghost:hover { border-color:var(--rule); background:var(--raise) }
+.more, .go, .tile .go, .it-card .go, .issue-card .go, .pro-teaser .go, .plan .book, .links a, .lm-open, .next-mtg .cal, .clear, .towns summary, .onmap {
+  color:var(--ink-2); font-weight:510 }
+.more:hover, .plan .book:hover, .links a:hover, .next-mtg .cal:hover, .clear:hover, .onmap:hover { color:var(--ink) }
+.lk { color:var(--ink-2); text-decoration-color:var(--rule) } .lk:hover { color:var(--ink) }
+details { color:var(--ink-2) }
+.prose a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:3px }
+.prose a:hover { text-decoration-color:currentColor }
+.crumbs a:hover, .crumbs-h a:hover { color:var(--ink) }
+.signup { padding:5px; border-radius:12px; box-shadow:none; background:var(--surface) }
+.signup:focus-within { border-color:var(--rule); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 7%, transparent) }
+.signup input { font-size:15px; padding:9px 12px }
+.signup input::placeholder { color:var(--muted) }
+.signup button { border-radius:8px; background:var(--btn-bg); color:var(--btn-ink); font-size:14px; font-weight:510; padding:0 16px }
+.signup button:hover { background:var(--btn-hover) }
+@media (max-width: 720px) { .signup button { padding:11px 16px } }
+.signup.sent { border-color:color-mix(in srgb, var(--accent) 50%, var(--hair)) }
+.fine { font-size:13px }
+.chip span { font-size:13px; padding:5px 11px; background:var(--tint) }
+.chip input:checked + span { background:var(--raise); border-color:var(--rule); color:var(--ink) }
+.find input, .find select, .select select { font-size:14.5px; border-radius:10px; background:var(--surface) }
+.find select { padding-right:36px; text-overflow:ellipsis }
+.find input:focus, .find select:focus, .select select:focus { border-color:var(--rule); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 7%, transparent) }
+.showmore, .share, .act, .empty button { border-radius:999px; font-size:13.5px; font-weight:510; background:var(--tint) }
+.showmore:hover, .share:hover, .act:hover { border-color:var(--rule) }
+:focus-visible { outline-color:color-mix(in srgb, var(--ink) 55%, transparent) }
+::selection { background:color-mix(in srgb, var(--info) 30%, transparent) }
+
+/* ---------- status chips: grey text, colour in the dot ---------- */
+.pill, .pill.done, .pill.open, .pill.hold { display:inline-flex; align-items:center; gap:7px; padding:3px 10px 3px 9px; border:1px solid var(--hair);
+  background:var(--tint); color:var(--ink-2); font-size:12.5px; font-weight:510; letter-spacing:-.005em }
+.pill::before { content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--tone, var(--muted)) }
+.pill.done { --tone:var(--ok) } .pill.open { --tone:var(--info) } .pill.hold { --tone:var(--warn) }
+.new, .tag { font-family:var(--mono); font-size:10.5px; font-weight:400; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2);
+  border-color:var(--rule); background:var(--tint) }
+.sw { border-radius:50% }
+
+/* ---------- surfaces: flat, hairline, no lift ---------- */
+.tile, .step, .who, .issue-card, .it-card, .plan, .box, .stats, .statrow, .done-steps, .mock, .compare, .alert, .cta-card, .inline-sub,
+.pro-teaser, .browse .find, .bento .tile {
+  background:var(--surface); border-color:var(--hair); box-shadow:var(--shadow) }
+.tile, .step, .who, .issue-card, .it-card, .plan, .cta-card, .inline-sub, .compare, .bento .tile { border-radius:14px }
+.tile:hover, .step:hover, .who:hover, .issue-card:hover, a.it-card:hover, .bento .tile:hover { translate:none; border-color:var(--rule); background:var(--surface) }
+.tile.next-issue, .it-entry.upcoming .it-card { background:var(--surface) }
+.it-entry.feature .it-card, .plan.lead { border-color:var(--rule) }
+.pro-teaser:hover { border-color:var(--rule) }
+.tile .chip-ic, .step .icon, .who .icon { width:36px; height:36px; border-radius:9px; color:var(--ink-2); background:var(--raise);
+  box-shadow:inset 0 0 0 1px var(--hair) }
+.tile .chip-ic svg, .step .icon svg, .who .icon svg { width:18px; height:18px }
+.tile h3, .step h3, .who h3 { font-size:17px; letter-spacing:-.018em; font-weight:560 }
+.tile p, .step p, .who p { font-size:14.5px }
+.it-card h3, .issue-card h3 { font-weight:560; letter-spacing:-.022em }
+.it-stats b, .tile .foot-l b { font-weight:560 }
+.statrow b, .stat b, .bignums b, .plan .price { font-weight:560; letter-spacing:-.03em }
+.bignums b { background:none; -webkit-background-clip:initial; background-clip:initial; color:var(--ink) }
+.next-mtg { background:var(--surface); border-color:var(--hair) }
+.detail-hero .next-mtg { background:var(--surface) }
+.legal, .legal-row { background:var(--tint); box-shadow:inset 0 0 0 1px var(--hair) }
+.mock-sponsor { border-color:var(--rule); background:var(--tint) }
+.alert .ico { border-radius:9px }
+.names span.hit { border-color:var(--rule); background:var(--raise) }
+.steps-o div::before { background:var(--ok) }
+.compare td.y { color:var(--ink); font-weight:560 }
+
+/* ---------- lists ---------- */
+.sec-h, .gh { border-bottom-color:var(--hair) }
+.sec-h h2, .gh h2 { font-size:20px; font-weight:560; letter-spacing:-.022em }
+.row h3 { font-size:16px; font-weight:510; letter-spacing:-.014em }
+.item h3 { font-size:17px; font-weight:510; letter-spacing:-.016em }
+.row:hover, .item:hover { background:var(--tint) }
+.row .sub, .sub, .why { font-size:14.5px }
+.facts { font-size:14.5px; font-weight:450 }
+.row .meta, .meta { font-size:13px }
+.tally a { font-size:14.5px; color:var(--ink-2) }
+.tally a:hover { padding-left:0; color:var(--ink); background:var(--tint) }
+.facts-t { font-size:15px }
+.facts-t th { font-weight:450 }
+.detail h2, .box h2 { font-size:15px; font-weight:560; letter-spacing:-.012em }
+.timeline { border-left-color:var(--hair) }
+.timeline li::before { border-color:var(--muted); background:var(--bg) }
+.timeline li:last-child::before { border-color:var(--accent) }
+/* issue page: filters and sidebar */
+.seg { padding:3px; border-radius:10px }
+.seg button { font-size:13.5px; padding:6px 14px; border-radius:7px }
+.seg button[aria-pressed="true"] { background:var(--raise); box-shadow:inset 0 0 0 1px var(--rule) }
+.side-block h2 { font-size:12.5px; font-weight:510; color:var(--muted); letter-spacing:0 }
+.side-block + .side-block { border-top-color:var(--hair) }
+.topic { font-size:14.5px; border-radius:8px; border-bottom:0; padding:7px 8px }
+.topic:hover, .topic[aria-pressed="true"] { background:var(--tint) }
+.topic .sw { width:10px; height:10px }
+.coverage table { font-size:14.5px }
+.stats { border-radius:14px }
+.stat b { font-size:26px }
+.stat span { font-size:13.5px }
+
+/* ---------- backdrops: neutral light instead of green glows ---------- */
+.hero2::before, .pro-hero::before { opacity:.35 }
+.hero2::after, .pro-hero::after { background:radial-gradient(closest-side, color-mix(in srgb, var(--ink) 6%, transparent), transparent) }
+.phero { background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 3%, var(--bg)), var(--bg) 70%) }
+.phero::after { background:radial-gradient(closest-side, color-mix(in srgb, var(--ink) 5%, transparent), transparent) }
+.contours, .hero2 .contours, .cta-band .contours { opacity:.08 }
+.cta-band { background:radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--ink) 5%, var(--bg)), var(--bg)) }
+.cover { background:var(--bg) }
+.marquee li { font-size:clamp(1.05rem, 1.6vw, 1.3rem); font-weight:510; color:var(--muted) }
+.marquee li::before { background:var(--rule); opacity:1 }
+.bignums, .bignums div + div { border-color:var(--hair) }
+.itl::before { background:var(--hair) }
+.itl::after { background:linear-gradient(180deg, var(--ink-2), var(--rule)) }
+.it-node { border-color:var(--rule) }
+.it-entry.feature .it-node { border-color:var(--ink-2); background:radial-gradient(circle, var(--ink-2) 0 5px, var(--bg) 6px);
+  box-shadow:0 0 0 6px var(--tint) }
+.it-entry.upcoming .it-node { border-color:var(--muted) }
+.tl::after { background:linear-gradient(90deg, var(--ink-2), var(--rule)) }
+
+/* ---------- map panels ---------- */
+.scope .panel { stroke:var(--hair); filter:none }
+.callout { border-color:var(--hair); box-shadow:0 12px 32px -16px rgb(0 0 0/.5); border-radius:10px }
+a.callout:hover { border-color:var(--rule) }
+.livemap { border-color:var(--hair); border-radius:16px; box-shadow:0 30px 80px -40px rgb(0 0 0/.6) }
+.lm-head, .lm-open { font-size:12.5px; font-weight:510; box-shadow:none }
+.lm-open:hover { border-color:var(--rule) }
+.map, .minimap { border-radius:14px; box-shadow:none }
+.maplibregl-popup-content, .livemap .maplibregl-popup-content { border-radius:10px; box-shadow:0 16px 40px -12px rgb(0 0 0/.45) }
+.pop-t { font-weight:560 }
+.livemap .maplibregl-popup-content a { color:var(--ink) }
+
+/* ---------- footer ---------- */
+.foot { background:var(--bg); font-size:13.5px; margin-top:96px }
+.foot .wm-bg { opacity:.03 }
+.foot h2 { font-family:var(--font); font-size:13px; font-weight:510; letter-spacing:-.01em; text-transform:none; color:var(--ink); margin-bottom:16px }
+.foot ul { gap:10px }
+.foot ul a, .foot-bottom a { color:var(--muted); font-size:13.5px }
+.foot ul a:hover, .foot-bottom a:hover { color:var(--ink); text-decoration:none }
+.foot-brand p { color:var(--muted); font-size:14px }
+.foot-brand .brand { font-size:19px }
+.foot-legal p { font-size:12.5px }
+.foot-bottom { font-size:13px }
+footer:not(.foot) { font-size:13px }
+
+@view-transition { navigation:auto; types:zr-page }
+html:active-view-transition-type(zr-page)::view-transition-old(root) { animation:zr-vt-out .25s cubic-bezier(.4,0,1,1) both }
+html:active-view-transition-type(zr-page)::view-transition-new(root) { animation:zr-vt-in .55s cubic-bezier(.16,1,.3,1) both }
+@keyframes zr-vt-out { to { opacity:0; translate:0 -10px } }
+@keyframes zr-vt-in { from { opacity:0; translate:0 18px } }
+.bar { view-transition-name:zr-bar }
+html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { animation:none }
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv { opacity:0; translate:0 44px; scale:.985;
+    transition:opacity 1s cubic-bezier(.16,1,.3,1) var(--d, 0s), translate 1.2s cubic-bezier(.16,1,.3,1) var(--d, 0s), scale 1.2s cubic-bezier(.16,1,.3,1) var(--d, 0s) }
+  .js .rv.in { opacity:1; translate:0 0; scale:1 }
+  /* headlines: each word rises out of its own line box */
+  .zr-split { animation:none !important }
+  .zr-split .wd { display:inline-block; overflow:hidden; vertical-align:top; padding:0 .02em .12em; margin:0 -.02em -.12em }
+  .zr-split .wi { display:inline-block; translate:0 108%; animation:zr-word 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay:calc(var(--i) * 42ms + .08s) }
+  @keyframes zr-word { to { translate:0 0 } }
+}
+.rw { transition:opacity .15s linear }
 </style></head>
 <body>
 <header class="bar"><div class="wrap"><a class="brand" href="./" aria-label="Zoning Radar home"><svg class="mark" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="zrg" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="42" y2="0"><stop offset="0" stop-color="var(--brand-a)"/><stop offset="1" stop-color="var(--brand-b)"/></linearGradient></defs><rect x="6" y="7" width="36" height="9" rx="2.5" fill="url(#zrg)"/><rect x="6" y="32" width="36" height="9" rx="2.5" fill="url(#zrg)"/><path d="M36 16 12 32" stroke="url(#zrg)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="19" width="10" height="10" rx="2" fill="var(--brand-lot)"/><rect x="26" y="19" width="10" height="10" rx="2" fill="var(--brand-b)"/></svg><span class="wm">Zoning <span class="wm-a">Radar</span></span></a><nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="issues/">Issues</a><a href="items/">Browse items</a><a href="about/">About</a><a href="sponsor/">Sponsor</a><a class="cta" href="./#subscribe">Subscribe</a></nav><details class="menu"><summary aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><nav class="menu-panel" aria-label="Site menu"><a href="./" aria-current="page">Home</a><a href="issues/">Issues</a><a href="items/">Browse items</a><a href="about/">About</a><a href="sponsor/">Sponsor</a><a class="cta" href="./#subscribe">Subscribe, free</a></nav></details><button class="theme" type="button" aria-label="Toggle light and dark theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></div></header><script>(()=>{const m=document.querySelector("details.menu");if(!m)return;document.addEventListener("click",e=>{if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&m.open){m.open=false;m.querySelector("summary").focus()}})})()</script>
-<main><div class="home">
-<section class="band hero2" id="subscribe">
+<main><div class="home ap">
+<section class="ap-hero" id="subscribe" data-m>
   <svg class="contours" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-40 300 C 160 170.0, 360 339.0, 620 225.0 S 980 132.0, 1300 170"/><path d="M-40 294 C 156 153.0, 366 327.1, 625 216.5 S 974 138.8, 1300 161"/><path d="M-40 288 C 152 136.0, 372 315.2, 630 208.0 S 968 145.6, 1300 152"/><path d="M-40 282 C 148 119.0, 378 303.3, 635 199.5 S 962 152.4, 1300 143"/><path d="M-40 276 C 144 102.0, 384 291.4, 640 191.0 S 956 159.2, 1300 134"/><path d="M-40 270 C 140 85.0, 390 279.5, 645 182.5 S 950 166.0, 1300 125"/><path d="M-40 264 C 136 68.0, 396 267.6, 650 174.0 S 944 172.8, 1300 116"/><path d="M-40 258 C 132 51.0, 402 255.7, 655 165.5 S 938 179.6, 1300 107"/><path d="M-40 252 C 128 34.0, 408 243.8, 660 157.0 S 932 186.4, 1300 98"/><ellipse cx="1010" cy="120" rx="39" ry="26" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="72" ry="48" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="105" ry="70" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="138" ry="92" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="171" ry="114" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="204" ry="136" transform="rotate(-14 1010 120)"/></g></svg>
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Fox Cities, Wisconsin · free monthly email</p>
-      <h1>Know what's getting built <span class="hl">before it's built.</span></h1>
-      <p class="lede">Every rezoning, subdivision, annexation and land deal on 10 Fox Cities municipal agendas,
-        pulled out, sorted and linked to the official record. One email a month.</p>
-      <form class="sf" action="https://buttondown.com/api/emails/embed-subscribe/zoningradar" method="post" onsubmit="this.querySelector('button').textContent='Sending…'"><div class="signup"><label class="sr" for="email">Email address</label><input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></div><details class="towns"><summary>Personalize <span>(optional)</span><svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="pk">Put your towns first</p><div class="chips"><label class="chip"><input type="checkbox" name="tag" value="Appleton"><span>Appleton</span></label><label class="chip"><input type="checkbox" name="tag" value="Grand Chute"><span>Grand Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Menasha"><span>Menasha</span></label><label class="chip"><input type="checkbox" name="tag" value="Kaukauna"><span>Kaukauna</span></label><label class="chip"><input type="checkbox" name="tag" value="Fox Crossing"><span>Fox Crossing</span></label><label class="chip"><input type="checkbox" name="tag" value="Little Chute"><span>Little Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Kimberly"><span>Kimberly</span></label><label class="chip"><input type="checkbox" name="tag" value="Harrison"><span>Harrison</span></label><label class="chip"><input type="checkbox" name="tag" value="Combined Locks"><span>Combined Locks</span></label><label class="chip"><input type="checkbox" name="tag" value="Calumet County"><span>Calumet County</span></label></div><p class="pk">I'm a…</p><div class="chips" role="radiogroup"><label class="chip"><input type="radio" name="tag" value="Role: Builder or developer"><span>Builder or developer</span></label><label class="chip"><input type="radio" name="tag" value="Role: Realtor or broker"><span>Realtor or broker</span></label><label class="chip"><input type="radio" name="tag" value="Role: Lender or title"><span>Lender or title</span></label><label class="chip"><input type="radio" name="tag" value="Role: Architect, engineer or surveyor"><span>Architect, engineer or surveyor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Neighbor"><span>Neighbor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Other"><span>Other</span></label></div><p class="fine">Your towns lead each email; you still get everything else.</p></details></form><p class="fine"></p>
-      <ul class="trust"><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Once a month</li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unsubscribe anytime</li></ul>
-    </div>
-    <div class="scope" aria-hidden="true">
+  <div class="ap-hero-copy">
+    <p class="eyebrow">Fox Cities, Wisconsin · free monthly email</p>
+    <h1>Know what's getting built <span class="hl">before it's built.</span></h1>
+    <p class="lede">Every rezoning, subdivision, annexation and land deal on 10 Fox Cities municipal agendas. One email a month.</p>
+    <form class="sf" action="https://buttondown.com/api/emails/embed-subscribe/zoningradar" method="post" onsubmit="this.querySelector('button').textContent='Sending…'"><div class="signup"><label class="sr" for="email">Email address</label><input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></div><details class="towns"><summary>Personalize <span>(optional)</span><svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="pk">Put your towns first</p><div class="chips"><label class="chip"><input type="checkbox" name="tag" value="Appleton"><span>Appleton</span></label><label class="chip"><input type="checkbox" name="tag" value="Grand Chute"><span>Grand Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Menasha"><span>Menasha</span></label><label class="chip"><input type="checkbox" name="tag" value="Kaukauna"><span>Kaukauna</span></label><label class="chip"><input type="checkbox" name="tag" value="Fox Crossing"><span>Fox Crossing</span></label><label class="chip"><input type="checkbox" name="tag" value="Little Chute"><span>Little Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Kimberly"><span>Kimberly</span></label><label class="chip"><input type="checkbox" name="tag" value="Harrison"><span>Harrison</span></label><label class="chip"><input type="checkbox" name="tag" value="Combined Locks"><span>Combined Locks</span></label><label class="chip"><input type="checkbox" name="tag" value="Calumet County"><span>Calumet County</span></label></div><p class="pk">I'm a…</p><div class="chips" role="radiogroup"><label class="chip"><input type="radio" name="tag" value="Role: Builder or developer"><span>Builder or developer</span></label><label class="chip"><input type="radio" name="tag" value="Role: Realtor or broker"><span>Realtor or broker</span></label><label class="chip"><input type="radio" name="tag" value="Role: Lender or title"><span>Lender or title</span></label><label class="chip"><input type="radio" name="tag" value="Role: Architect, engineer or surveyor"><span>Architect, engineer or surveyor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Neighbor"><span>Neighbor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Other"><span>Other</span></label></div><p class="fine">Your towns lead each email; you still get everything else.</p></details></form><p class="fine"></p>
+    <ul class="trust"><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Once a month</li><li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unsubscribe anytime</li></ul>
+  </div>
+  <div class="ap-stage" data-m><div class="scope" aria-hidden="true">
   <svg class="map" viewBox="0 0 520 470" aria-hidden="true"><defs><clipPath id="pnl"><rect x="60" y="40" width="400" height="390" rx="22"/></clipPath></defs>
     <rect class="panel" x="60" y="40" width="400" height="390" rx="22"/>
     <g clip-path="url(#pnl)"><line class="street" x1="60" y1="64" x2="460" y2="82"/><line class="street" x1="60" y1="98" x2="460" y2="116"/><line class="street" x1="60" y1="132" x2="460" y2="150"/><line class="street" x1="60" y1="166" x2="460" y2="184"/><line class="street" x1="60" y1="200" x2="460" y2="218"/><line class="street" x1="60" y1="234" x2="460" y2="252"/><line class="street" x1="60" y1="268" x2="460" y2="286"/><line class="street" x1="60" y1="302" x2="460" y2="320"/><line class="street" x1="60" y1="336" x2="460" y2="354"/><line class="street" x1="60" y1="370" x2="460" y2="388"/><line class="street" x1="60" y1="404" x2="460" y2="422"/><line class="street" x1="96" y1="40" x2="70" y2="430"/><line class="street" x1="134" y1="40" x2="108" y2="430"/><line class="street" x1="172" y1="40" x2="146" y2="430"/><line class="street" x1="210" y1="40" x2="184" y2="430"/><line class="street" x1="248" y1="40" x2="222" y2="430"/><line class="street" x1="286" y1="40" x2="260" y2="430"/><line class="street" x1="324" y1="40" x2="298" y2="430"/><line class="street" x1="362" y1="40" x2="336" y2="430"/><line class="street" x1="400" y1="40" x2="374" y2="430"/><line class="street" x1="438" y1="40" x2="412" y2="430"/><path class="street major" d="M60 250 C 180 236, 300 270, 460 228"/><path class="street major" d="M250 40 C 236 160, 272 300, 236 430"/><path class="river" d="M40 140 C 140 120, 170 210, 250 200 S 380 120, 480 170"/><rect class="parcel" x="176" y="126" width="52" height="40" rx="3" fill="#E0A82E"/><rect class="parcel" x="322" y="152" width="46" height="44" rx="3" fill="#6E8B3D"/><rect class="parcel" x="282" y="290" width="56" height="42" rx="3" fill="#1F6FB2"/><rect class="parcel" x="146" y="272" width="48" height="46" rx="3" fill="#6E56CF"/>
@@ -642,8 +1015,7 @@ main:has(.home) + .foot { margin-top:0 }
     <line class="lead" x1="196" y1="150" x2="150" y2="70"/><circle class="pulse d1" cx="196" cy="150" r="8" stroke="#E0A82E"/><circle class="pin" cx="196" cy="150" r="8" fill="#E0A82E"/><line class="lead" x1="342" y1="176" x2="420" y2="120"/><circle class="pulse d2" cx="342" cy="176" r="8" stroke="#6E8B3D"/><circle class="pin" cx="342" cy="176" r="8" fill="#6E8B3D"/><line class="lead" x1="306" y1="312" x2="400" y2="405"/><circle class="pulse d3" cx="306" cy="312" r="8" stroke="#1F6FB2"/><circle class="pin" cx="306" cy="312" r="8" fill="#1F6FB2"/><line class="lead" x1="168" y1="296" x2="110" y2="350"/><circle class="pulse d4" cx="168" cy="296" r="8" stroke="#6E56CF"/><circle class="pin" cx="168" cy="296" r="8" fill="#6E56CF"/></svg>
   <div class="sweep"></div>
   <div class="callout c1"><span class="k"><span class="sw" style="--sw:#E0A82E"></span>Rezoning</span><b>Zoning district changes</b><span class="t">Parcel by parcel</span></div><div class="callout c2"><span class="k"><span class="sw" style="--sw:#6E8B3D"></span>Subdivision</span><b>New plats and lots</b><span class="t">Plans and final plats</span></div><div class="callout c3"><span class="k"><span class="sw" style="--sw:#1F6FB2"></span>Land deal</span><b>Land sales and deals</b><span class="t">Development agreements</span></div><div class="callout c4"><span class="k"><span class="sw" style="--sw:#6E56CF"></span>Annexation</span><b>Land joining a city</b><span class="t">Boundary changes</span></div>
-</div>
-  </div>
+</div></div>
 </section>
 
 <section class="band cover" aria-label="Municipalities covered">
@@ -651,58 +1023,90 @@ main:has(.home) + .foot { margin-top:0 }
     <div class="marquee"><div class="track"><ul><li>Appleton</li><li>Grand Chute</li><li>Menasha</li><li>Kaukauna</li><li>Fox Crossing</li><li>Little Chute</li><li>Kimberly</li><li>Harrison</li><li>Combined Locks</li><li>Calumet County</li></ul><ul aria-hidden="true"><li>Appleton</li><li>Grand Chute</li><li>Menasha</li><li>Kaukauna</li><li>Fox Crossing</li><li>Little Chute</li><li>Kimberly</li><li>Harrison</li><li>Combined Locks</li><li>Calumet County</li></ul></div></div></div>
 </section>
 
+<section class="ap-scene" data-m aria-label="Why Zoning Radar"><div class="ap-sticky"><p class="ap-words"><span class="rw" style="--k:0.000">Land</span> <span class="rw" style="--k:0.030">decisions</span> <span class="rw" style="--k:0.061">are</span> <span class="rw" style="--k:0.091">made</span> <span class="rw" style="--k:0.121">in</span> <span class="rw" style="--k:0.152">public.</span> <span class="rw" style="--k:0.182">Almost</span> <span class="rw" style="--k:0.212">nobody</span> <span class="rw" style="--k:0.242">reads</span> <span class="rw" style="--k:0.273">the</span> <span class="rw" style="--k:0.303">agendas.</span> <span class="rw" style="--k:0.333">They&#x27;re</span> <span class="rw" style="--k:0.364">spread</span> <span class="rw" style="--k:0.394">across</span> <span class="rw" style="--k:0.424">10</span> <span class="rw" style="--k:0.455">websites,</span> <span class="rw" style="--k:0.485">posted</span> <span class="rw" style="--k:0.515">days</span> <span class="rw" style="--k:0.545">before</span> <span class="rw" style="--k:0.576">each</span> <span class="rw" style="--k:0.606">meeting,</span> <span class="rw" style="--k:0.636">in</span> <span class="rw" style="--k:0.667">legal</span> <span class="rw" style="--k:0.697">language.</span> <span class="rw em" style="--k:0.727">Zoning</span> <span class="rw em" style="--k:0.758">Radar</span> <span class="rw em" style="--k:0.788">reads</span> <span class="rw em" style="--k:0.818">every</span> <span class="rw em" style="--k:0.848">one</span> <span class="rw em" style="--k:0.879">of</span> <span class="rw em" style="--k:0.909">them</span> <span class="rw em" style="--k:0.939">for</span> <span class="rw em" style="--k:0.970">you.</span></p></div></section>
 
+<section class="ap-nums" aria-label="Zoning Radar in numbers"><div class="ap-num rv"><b data-count="435">435</b><span>land-use items on the record</span></div><div class="ap-num rv"><b data-count="10">10</b><span>municipalities watched</span></div><div class="ap-num rv"><b data-count="1">1</b><span>email a month, free</span></div></section>
 
-<section class="band"><div class="wrap">
-  <div class="statement">
-    <h2>Land decisions are made in public. Almost nobody reads the agendas.</h2>
-    <p>They're spread across 10 websites, posted a few days before each meeting, and written in legal language.
-      Zoning Radar reads all of them so you don't have to.</p>
-    <div class="bignums"><div><b>10</b><span>municipalities watched</span></div><div><b>11</b><span>kinds of land-use item sorted</span></div><div><b>1</b><span>email a month, free</span></div></div>
-  </div>
-  <div class="steps">
-    <article class="step"><span class="num">01</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><h3>Every agenda, collected</h3>
-      <p>Plan commission, council, village and county board agendas from every Fox Cities municipality, gathered each month.</p></article>
-    <article class="step"><span class="num">02</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg></div><h3>Only what changes the land</h3>
-      <p>Rezonings, plats, annexations, land sales, site plans and code changes are pulled out, merged across meetings and ranked.</p></article>
-    <article class="step"><span class="num">03</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div><h3>One clear email, with a map</h3>
-      <p>Plain-English summaries, addresses on a map, and a link to the official record for every item.</p></article>
-  </div>
-
-  <div class="split">
-    <div><h2>Built for the people who need to know first.</h2>
-      <p>A project is easiest to act on when it's still on an agenda, before it becomes a fence, a for-sale sign or a done deal.</p></div>
-    <div class="whos">
-      <article class="who"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4l14 3M4 7h16M8 7v4M18 7v5"/><path d="M16 12h4v3h-4zM2 21h8"/></svg></div><h3>Builders and developers</h3>
-        <p>See which parcels are being rezoned, platted or sold, and which competitors are applying, weeks before shovels move.</p></article>
-      <article class="who"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg></div><h3>Realtors and brokers</h3>
-        <p>Know what's coming to a neighborhood before your clients ask.</p></article>
-      <article class="who"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4.2 4 1.9 4.5 4.8"/></svg></div><h3>Neighbors and associations</h3>
-        <p>Find out about a hearing in time to show up and be heard.</p></article>
+<section class="ap-grid">
+  
+  <article class="ap-tile ap-full rv">
+    <div class="ap-copy"><p class="ap-k">How it works</p><h2 class="ap-full-h">Every agenda. <span class="hl">One email.</span></h2>
+      <p>We read the plan commission, council, village and county board agendas, pull out what changes the land, and send it in plain English.</p>
+      <div class="ap-ctas"><a class="btn primary" href="#subscribe">Subscribe, free</a><a class="ap-link" href="about/#how-it-works">How it works</a></div></div>
+    <div class="ap-art ap-flow" data-m>
+      <div><div class="ap-docs"><div class="ap-doc" style="--r:-14deg;--x:-46px"><b>Appleton</b><small>PLAN COMMISSION · AGENDA</small><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ap-doc" style="--r:-5deg;--x:-16px"><b>Grand Chute</b><small>PLAN COMMISSION · AGENDA</small><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ap-doc" style="--r:5deg;--x:16px"><b>Menasha</b><small>PLAN COMMISSION · AGENDA</small><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ap-doc" style="--r:14deg;--x:46px"><b>Kaukauna</b><small>PLAN COMMISSION · AGENDA</small><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Every agenda, collected<small>10 municipalities, every month</small></h3></div>
+      <div><div class="ap-sort"><span style="--c:#B42318;--x:-120"><i></i>Moratorium</span><span style="--c:#E0A82E;--x:140"><i></i>Rezoning</span><span style="--c:#6E56CF;--x:-90"><i></i>Annexation</span><span style="--c:#1F6FB2;--x:110"><i></i>Land deal</span><span style="--c:#1D8A7A;--x:-60"><i></i>Permit &amp; site plan</span></div><h3>Only what changes the land<small>Sorted, merged and ranked</small></h3></div>
+      <div><div class="ap-mail"><div class="hd"><svg class="mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="zrg" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="42" y2="0"><stop offset="0" stop-color="var(--brand-a)"/><stop offset="1" stop-color="var(--brand-b)"/></linearGradient></defs><rect x="6" y="7" width="36" height="9" rx="2.5" fill="url(#zrg)"/><rect x="6" y="32" width="36" height="9" rx="2.5" fill="url(#zrg)"/><path d="M36 16 12 32" stroke="url(#zrg)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="19" width="10" height="10" rx="2" fill="var(--brand-lot)"/><rect x="26" y="19" width="10" height="10" rx="2" fill="var(--brand-b)"/></svg>Zoning Radar</div><p style="--c:#475467"><i></i><span>Repeal and recreate Chapter 17 Subdivisions of the Municip<small>Appleton · Code change</small></span></p><p style="--c:#1F6FB2"><i></i><span>Memorandum of Understanding: Lot 4<small>Harrison · Land deal</small></span></p><p style="--c:#1F6FB2"><i></i><span>Crossroads Business Park: Offer to Purchase Lot 4<small>Harrison · Land deal</small></span></p></div><h3>One clear email<small>With a map and the official record</small></h3></div>
     </div>
-  </div>
-  <div class="inner"><section class="sec cols">
-  <div><div class="sec-h"><h2>By municipality</h2></div><ul class="tally"><li><a href="items/?town=Appleton">Appleton<span class="n">92</span></a></li><li><a href="items/?town=Grand Chute">Grand Chute<span class="n">65</span></a></li><li><a href="items/?town=Menasha">Menasha<span class="n">50</span></a></li><li><a class=zero href="items/?town=Kaukauna">Kaukauna<span class="n">0</span></a></li><li><a href="items/?town=Fox Crossing">Fox Crossing<span class="n">16</span></a></li><li><a href="items/?town=Little Chute">Little Chute<span class="n">58</span></a></li><li><a href="items/?town=Kimberly">Kimberly<span class="n">48</span></a></li><li><a href="items/?town=Harrison">Harrison<span class="n">67</span></a></li><li><a href="items/?town=Combined Locks">Combined Locks<span class="n">14</span></a></li><li><a href="items/?town=Calumet County">Calumet County<span class="n">25</span></a></li></ul></div>
-  <div><div class="sec-h"><h2>By topic</h2></div><ul class="tally"><li><a href="items/?topic=moratorium"><span class="sw" style="--sw:#B42318"></span>Moratorium<span class="n">2</span></a></li><li><a href="items/?topic=rezoning"><span class="sw" style="--sw:#E0A82E"></span>Rezoning<span class="n">13</span></a></li><li><a href="items/?topic=annexation"><span class="sw" style="--sw:#6E56CF"></span>Annexation<span class="n">7</span></a></li><li><a href="items/?topic=land-deals-development-agreements"><span class="sw" style="--sw:#1F6FB2"></span>Land deal<span class="n">65</span></a></li><li><a href="items/?topic=permits-site-plans"><span class="sw" style="--sw:#1D8A7A"></span>Permit &amp; site plan<span class="n">61</span></a></li><li><a href="items/?topic=special-district-overlay"><span class="sw" style="--sw:#A0527D"></span>Special district<span class="n">10</span></a></li><li><a href="items/?topic=zoning-code-change"><span class="sw" style="--sw:#475467"></span>Code change<span class="n">38</span></a></li><li><a href="items/?topic=housing-funding-policy"><span class="sw" style="--sw:#E07A5F"></span>Housing<span class="n">7</span></a></li><li><a href="items/?topic=subdivision"><span class="sw" style="--sw:#6E8B3D"></span>Subdivision<span class="n">87</span></a></li><li><a href="items/?topic=right-of-way-easement"><span class="sw" style="--sw:#8D8A84"></span>Right-of-way<span class="n">19</span></a></li><li><a href="items/?topic=other-development"><span class="sw" style="--sw:#A3A09A"></span>Other<span class="n">126</span></a></li></ul></div>
-</section></div>
-</div></section>
-
-<section class="band"><div class="wrap"><a class="pro-teaser" href="pro/"><span class="tag">Coming soon</span>
-  <b>Radar Pro:</b> alerts within a day, address watching and exports for builders, brokers and lenders.
-  <span class="go">Join the waitlist<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></section>
-
-<section class="band cta-band">
-  <svg class="contours" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-40 300 C 160 170.0, 360 339.0, 620 225.0 S 980 132.0, 1300 170"/><path d="M-40 294 C 156 153.0, 366 327.1, 625 216.5 S 974 138.8, 1300 161"/><path d="M-40 288 C 152 136.0, 372 315.2, 630 208.0 S 968 145.6, 1300 152"/><path d="M-40 282 C 148 119.0, 378 303.3, 635 199.5 S 962 152.4, 1300 143"/><path d="M-40 276 C 144 102.0, 384 291.4, 640 191.0 S 956 159.2, 1300 134"/><path d="M-40 270 C 140 85.0, 390 279.5, 645 182.5 S 950 166.0, 1300 125"/><path d="M-40 264 C 136 68.0, 396 267.6, 650 174.0 S 944 172.8, 1300 116"/><path d="M-40 258 C 132 51.0, 402 255.7, 655 165.5 S 938 179.6, 1300 107"/><path d="M-40 252 C 128 34.0, 408 243.8, 660 157.0 S 932 186.4, 1300 98"/><ellipse cx="1010" cy="120" rx="39" ry="26" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="72" ry="48" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="105" ry="70" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="138" ry="92" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="171" ry="114" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="204" ry="136" transform="rotate(-14 1010 120)"/></g></svg>
-  <div class="wrap">
-    <p class="eyebrow">Free · Fox Cities · monthly</p>
-    <h2>Get the first issue on December 1.</h2>
-    <p class="lede">Every land-use item on Fox Cities agendas, in one email.</p>
-    <form class="sf" action="https://buttondown.com/api/emails/embed-subscribe/zoningradar" method="post" onsubmit="this.querySelector('button').textContent='Sending…'"><div class="signup"><label class="sr" for="email2">Email address</label><input type="email" name="email" id="email2" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></div><details class="towns"><summary>Personalize <span>(optional)</span><svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="pk">Put your towns first</p><div class="chips"><label class="chip"><input type="checkbox" name="tag" value="Appleton"><span>Appleton</span></label><label class="chip"><input type="checkbox" name="tag" value="Grand Chute"><span>Grand Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Menasha"><span>Menasha</span></label><label class="chip"><input type="checkbox" name="tag" value="Kaukauna"><span>Kaukauna</span></label><label class="chip"><input type="checkbox" name="tag" value="Fox Crossing"><span>Fox Crossing</span></label><label class="chip"><input type="checkbox" name="tag" value="Little Chute"><span>Little Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Kimberly"><span>Kimberly</span></label><label class="chip"><input type="checkbox" name="tag" value="Harrison"><span>Harrison</span></label><label class="chip"><input type="checkbox" name="tag" value="Combined Locks"><span>Combined Locks</span></label><label class="chip"><input type="checkbox" name="tag" value="Calumet County"><span>Calumet County</span></label></div><p class="pk">I'm a…</p><div class="chips" role="radiogroup"><label class="chip"><input type="radio" name="tag" value="Role: Builder or developer"><span>Builder or developer</span></label><label class="chip"><input type="radio" name="tag" value="Role: Realtor or broker"><span>Realtor or broker</span></label><label class="chip"><input type="radio" name="tag" value="Role: Lender or title"><span>Lender or title</span></label><label class="chip"><input type="radio" name="tag" value="Role: Architect, engineer or surveyor"><span>Architect, engineer or surveyor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Neighbor"><span>Neighbor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Other"><span>Other</span></label></div><p class="fine">Your towns lead each email; you still get everything else.</p></details></form><p class="fine">Free. One email a month. Unsubscribe anytime.</p>
-  </div>
+  </article>
+  <article class="ap-tile rv">
+    <div class="ap-copy"><p class="ap-k">Who it's for</p><h2>For the people who need to know first.</h2>
+      <p>A project is easiest to act on while it's still on an agenda.</p>
+      <div class="ap-ctas"><a class="ap-link" href="about/">About Zoning Radar</a></div></div>
+    <div class="ap-art"><div class="ap-who">
+      <div><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4l14 3M4 7h16M8 7v4M18 7v5"/><path d="M16 12h4v3h-4zM2 21h8"/></svg></span><span><b>Builders and developers</b><span>See parcels rezoned, platted or sold, and who's applying.</span></span></div>
+      <div><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg></span><span><b>Realtors and brokers</b><span>Know what's coming to a neighborhood before clients ask.</span></span></div>
+      <div><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4.2 4 1.9 4.5 4.8"/></svg></span><span><b>Neighbors and associations</b><span>Hear about a hearing in time to show up.</span></span></div>
+    </div></div>
+  </article>
+  <article class="ap-tile ap-dark rv">
+    <div class="ap-copy"><p class="ap-k">Radar Pro · coming 2027</p><h2>Know first.<br>Not weeks later.</h2>
+      <p>Alerts within a day of an agenda posting, address watching and exports.</p>
+      <div class="ap-ctas"><a class="btn primary" href="pro/">Join the waitlist</a><a class="ap-link" href="pro/#compare">Compare plans</a></div></div>
+    <div class="ap-art"><div class="ap-alerts"><span class="ap-live">Live alerts</span><div class="ap-alert" style="--c:#475467"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Code change · Appleton</small><b>Repeal and recreate Chapter 17 Subdivisions of the Municipal Code</b></span></div><div class="ap-alert" style="--c:#1F6FB2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Land deal · Harrison</small><b>Memorandum of Understanding: Lot 4</b></span></div><div class="ap-alert" style="--c:#E0A82E"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Rezoning · Fox Crossing</small><b>Zoning change: Evergreen Communities Inc.</b></span></div></div></div>
+  </article>
+  <article class="ap-tile rv">
+    <div class="ap-copy"><p class="ap-k">By municipality</p><h2>Ten towns. <span class="hl">One page.</span></h2>
+      <p>Every item from every agenda we read, filed under the place it happens.</p></div>
+    <div class="ap-art"><div class="ap-cloud"><a href="items/?town=Appleton">Appleton<small>92</small></a><a href="items/?town=Grand Chute">Grand Chute<small>65</small></a><a href="items/?town=Menasha">Menasha<small>50</small></a><a class=zero href="items/?town=Kaukauna">Kaukauna<small>0</small></a><a href="items/?town=Fox Crossing">Fox Crossing<small>16</small></a><a href="items/?town=Little Chute">Little Chute<small>58</small></a><a href="items/?town=Kimberly">Kimberly<small>48</small></a><a href="items/?town=Harrison">Harrison<small>67</small></a><a href="items/?town=Combined Locks">Combined Locks<small>14</small></a><a href="items/?town=Calumet County">Calumet County<small>25</small></a></div></div>
+  </article>
+  <article class="ap-tile rv">
+    <div class="ap-copy"><p class="ap-k">By topic</p><h2>Rezonings to <span class="hl">land deals.</span></h2>
+      <p>11 kinds of land-use item, sorted so you can follow the ones you care about.</p></div>
+    <div class="ap-art"><div class="ap-cloud"><a href="items/?topic=subdivision" style="--c:#6E8B3D"><i></i>Subdivision<small>87</small></a><a href="items/?topic=land-deals-development-agreements" style="--c:#1F6FB2"><i></i>Land deal<small>65</small></a><a href="items/?topic=permits-site-plans" style="--c:#1D8A7A"><i></i>Permit &amp; site plan<small>61</small></a><a href="items/?topic=zoning-code-change" style="--c:#475467"><i></i>Code change<small>38</small></a><a href="items/?topic=right-of-way-easement" style="--c:#8D8A84"><i></i>Right-of-way<small>19</small></a><a href="items/?topic=rezoning" style="--c:#E0A82E"><i></i>Rezoning<small>13</small></a><a href="items/?topic=special-district-overlay" style="--c:#A0527D"><i></i>Special district<small>10</small></a><a href="items/?topic=annexation" style="--c:#6E56CF"><i></i>Annexation<small>7</small></a><a href="items/?topic=housing-funding-policy" style="--c:#E07A5F"><i></i>Housing<small>7</small></a><a href="items/?topic=moratorium" style="--c:#B42318"><i></i>Moratorium<small>2</small></a><a href="items/?topic=other-development" style="--c:#A3A09A"><i></i>Other<small>126</small></a></div></div>
+  </article>
 </section>
 
-<div class="wrap" style="padding-top:56px"><div class="slot"><span><b>Presented by your business.</b> Reach the people who follow local development.</span>
-  <a class="more" href="sponsor/">Sponsor an issue<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+<section class="ap-gal-sec" aria-label="Recent agenda items">
+  <div class="wrap ap-gal-head rv"><h2>Fresh off<br>the agendas.</h2>
+    <div class="ap-gal-nav"><button type="button" data-gal-prev aria-label="Previous items"><svg style="rotate:90deg" class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" data-gal-next aria-label="More items"><svg style="rotate:-90deg" class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  <div class="ap-gal" data-gal data-stagger><a class="ap-card" href="items/appleton-26-1328.html" style="--c:#475467"><span class="cat"><i></i>Code change</span>
+      <h3>Repeal and recreate Chapter 17 Subdivisions of the Municipal Code</h3>
+      <span class="ft"><span>Appleton · Oct 28</span><span class="pill done">Passed</span></span></a><a class="ap-card" href="items/harrison-har-393-32.html" style="--c:#1F6FB2"><span class="cat"><i></i>Land deal</span>
+      <h3>Memorandum of Understanding: Lot 4</h3><p>Crossroads Business Park</p>
+      <span class="ft"><span>Harrison · Oct 27</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/harrison-har-393-31.html" style="--c:#1F6FB2"><span class="cat"><i></i>Land deal</span>
+      <h3>Crossroads Business Park: Offer to Purchase Lot 4</h3>
+      <span class="ft"><span>Harrison · Oct 27</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/harrison-har-393-30.html" style="--c:#1F6FB2"><span class="cat"><i></i>Land deal</span>
+      <h3>Memorandum of Understanding for Lot 3 in the Crossroads Business Park</h3>
+      <span class="ft"><span>Harrison · Oct 27</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/harrison-har-393-29.html" style="--c:#1F6FB2"><span class="cat"><i></i>Land deal</span>
+      <h3>Crossroads Business Park: Offer to Purchase Lot 3</h3>
+      <span class="ft"><span>Harrison · Oct 27</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/fox-crossing-fox-261021-5.html" style="--c:#E0A82E"><span class="cat"><i></i>Rezoning</span>
+      <h3>Zoning change: Evergreen Communities Inc.</h3><p>from I-2 Heavy Industrial District and R-3 Suburban Medium Density District…</p>
+      <span class="ft"><span>Fox Crossing · Oct 21</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/fox-crossing-fox-261021-3.html" style="--c:#6E8B3D"><span class="cat"><i></i>Subdivision</span>
+      <h3>Preliminary Plat Chester Fields: 985 Irish Road</h3><p>Parcel 1210518</p>
+      <span class="ft"><span>Fox Crossing · Oct 21</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/appleton-26-1276.html" style="--c:#6E8B3D"><span class="cat"><i></i>Subdivision</span>
+      <h3>Ordinance changes related to the Comet Ridge Subdivision (Phase 1)</h3>
+      <span class="ft"><span>Appleton · Oct 21</span><span class="pill done">Passed</span></span></a><a class="ap-card" href="items/appleton-26-1263.html" style="--c:#E0A82E"><span class="cat"><i></i>Rezoning</span>
+      <h3>2320 South Memorial Drive</h3>
+      <span class="ft"><span>Appleton · Oct 21</span><span class="pill done">Passed</span></span></a><a class="ap-card" href="items/menasha-men-5605.html" style="--c:#6E8B3D"><span class="cat"><i></i>Subdivision</span>
+      <h3>Bluejay Way Final Plat</h3>
+      <span class="ft"><span>Menasha · Oct 19</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/little-chute-lit-261019pc-8.html" style="--c:#475467"><span class="cat"><i></i>Code change</span>
+      <h3>Discussion/Action: Zoning Code Update, Section 44-395 Swimming Pools</h3>
+      <span class="ft"><span>Little Chute · Oct 19</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/little-chute-lit-261019pc-6.html" style="--c:#1D8A7A"><span class="cat"><i></i>Permit &amp; site plan</span>
+      <h3>Discussion/Action: Conditional Use Permit, Sterile Solutions by Smith (2001 American Drive)</h3>
+      <span class="ft"><span>Little Chute · Oct 19</span><span class="pill open">On agenda</span></span></a><a class="ap-card more" href="items/"><span class="go">→</span><b>Browse all 435 items</b>
+    <span class="ap-link">Search and filter</span></a></div>
+</section>
+
+<section class="ap-cta" data-m>
+  <svg class="contours" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-40 300 C 160 170.0, 360 339.0, 620 225.0 S 980 132.0, 1300 170"/><path d="M-40 294 C 156 153.0, 366 327.1, 625 216.5 S 974 138.8, 1300 161"/><path d="M-40 288 C 152 136.0, 372 315.2, 630 208.0 S 968 145.6, 1300 152"/><path d="M-40 282 C 148 119.0, 378 303.3, 635 199.5 S 962 152.4, 1300 143"/><path d="M-40 276 C 144 102.0, 384 291.4, 640 191.0 S 956 159.2, 1300 134"/><path d="M-40 270 C 140 85.0, 390 279.5, 645 182.5 S 950 166.0, 1300 125"/><path d="M-40 264 C 136 68.0, 396 267.6, 650 174.0 S 944 172.8, 1300 116"/><path d="M-40 258 C 132 51.0, 402 255.7, 655 165.5 S 938 179.6, 1300 107"/><path d="M-40 252 C 128 34.0, 408 243.8, 660 157.0 S 932 186.4, 1300 98"/><ellipse cx="1010" cy="120" rx="39" ry="26" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="72" ry="48" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="105" ry="70" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="138" ry="92" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="171" ry="114" transform="rotate(-14 1010 120)"/><ellipse cx="1010" cy="120" rx="204" ry="136" transform="rotate(-14 1010 120)"/></g></svg>
+  <p class="eyebrow">Free · Fox Cities · monthly</p>
+  <h2>Get the first issue on December 1.</h2>
+  <p class="lede">Every land-use item on Fox Cities agendas, in one email.</p>
+  <form class="sf" action="https://buttondown.com/api/emails/embed-subscribe/zoningradar" method="post" onsubmit="this.querySelector('button').textContent='Sending…'"><div class="signup"><label class="sr" for="email2">Email address</label><input type="email" name="email" id="email2" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></div><details class="towns"><summary>Personalize <span>(optional)</span><svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="pk">Put your towns first</p><div class="chips"><label class="chip"><input type="checkbox" name="tag" value="Appleton"><span>Appleton</span></label><label class="chip"><input type="checkbox" name="tag" value="Grand Chute"><span>Grand Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Menasha"><span>Menasha</span></label><label class="chip"><input type="checkbox" name="tag" value="Kaukauna"><span>Kaukauna</span></label><label class="chip"><input type="checkbox" name="tag" value="Fox Crossing"><span>Fox Crossing</span></label><label class="chip"><input type="checkbox" name="tag" value="Little Chute"><span>Little Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Kimberly"><span>Kimberly</span></label><label class="chip"><input type="checkbox" name="tag" value="Harrison"><span>Harrison</span></label><label class="chip"><input type="checkbox" name="tag" value="Combined Locks"><span>Combined Locks</span></label><label class="chip"><input type="checkbox" name="tag" value="Calumet County"><span>Calumet County</span></label></div><p class="pk">I'm a…</p><div class="chips" role="radiogroup"><label class="chip"><input type="radio" name="tag" value="Role: Builder or developer"><span>Builder or developer</span></label><label class="chip"><input type="radio" name="tag" value="Role: Realtor or broker"><span>Realtor or broker</span></label><label class="chip"><input type="radio" name="tag" value="Role: Lender or title"><span>Lender or title</span></label><label class="chip"><input type="radio" name="tag" value="Role: Architect, engineer or surveyor"><span>Architect, engineer or surveyor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Neighbor"><span>Neighbor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Other"><span>Other</span></label></div><p class="fine">Your towns lead each email; you still get everything else.</p></details></form><p class="fine">Free. One email a month. Unsubscribe anytime.</p>
+  <p class="sponsor">Reach the people who follow local development. <a class="ap-link" href="sponsor/">Sponsor an issue</a></p>
+</section>
 </div></main>
 <footer class="foot">
   <svg class="wm-bg" viewBox="0 0 860 300" aria-hidden="true"><svg x="0" y="60" width="190" height="190" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="zrw" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="42" y2="0"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs><rect x="6" y="7" width="36" height="9" rx="2.5" fill="url(#zrw)"/><rect x="6" y="32" width="36" height="9" rx="2.5" fill="url(#zrw)"/><path d="M36 16 12 32" stroke="url(#zrw)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="19" width="10" height="10" rx="2" fill="currentColor"/><rect x="26" y="19" width="10" height="10" rx="2" fill="currentColor"/></svg><text x="210" y="205" fill="currentColor">Zoning Radar</text></svg>
@@ -723,16 +1127,6 @@ main:has(.home) + .foot { margin-top:0 }
   </div>
 </footer>
 <script>
-(() => {  // sections fade in as they scroll into view
-  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.rv').forEach(e => e.classList.add('in'));
-    document.querySelector('.itl')?.classList.add('drawn'); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }),
-    { threshold: .12 });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-  const tl = document.querySelector('.itl');
-  if (tl) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { tl.classList.add('drawn'); o.disconnect() } }),
-    { threshold: .05 }).observe(tl);
-})();
 (() => {
   const root = document.documentElement;
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -745,4 +1139,77 @@ main:has(.home) + .foot { margin-top:0 }
 })();
 </script>
 
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = x => Math.min(1, Math.max(0, x));
+  // 1. headlines rise in word by word
+  if (!reduce) document.querySelectorAll('main h1, [data-split]').forEach(h => {
+    if (h.closest('.zs') || h.classList.contains('zr-split')) return;
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return }
+          const o = document.createElement('span'), w = document.createElement('span');
+          o.className = 'wd'; w.className = 'wi'; w.style.setProperty('--i', i++); w.textContent = p; o.appendChild(w); frag.appendChild(o);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && !n.matches('svg, .wd, .tag, .new')) walk(n);
+    });
+    walk(h); h.classList.add('zr-split');
+  });
+  // 2. content eases up as it scrolls into view; siblings follow one another
+  const AUTO = '.sec-h, .shead, .tile, .step, .who, .plan, .box, .facts-t, .timeline, .legal, .links, .minimap, .prose > *, .it-entry, ' +
+    '.tally li, .done-steps, .compare, .cta-card, .issue-card, .related, .gh, .item, .inline-sub, .mapcard, .side-block, .stats, .statrow, ' +
+    '.next-mtg, .actions, .alerts .alert, .confirm > *';
+  document.querySelectorAll(AUTO).forEach(el => { if (!el.closest('.phero, .hero2, .pro-hero, .ap-hero, .zs, #results, [data-norv]')) el.classList.add('rv') });
+  document.querySelectorAll('[data-stagger]').forEach(p => [...p.children].forEach(c => c.classList.add('rv')));
+  const rv = [...document.querySelectorAll('.rv')];
+  rv.forEach(el => { let n = 0, s = el.previousElementSibling; while (s && n < 6) { if (s.classList.contains('rv')) n++; s = s.previousElementSibling }
+    if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (n * .075).toFixed(3) + 's') });
+  const tl = document.querySelector('.itl');
+  if (reduce || !('IntersectionObserver' in window)) { rv.forEach(e => e.classList.add('in')); tl?.classList.add('drawn') }
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }),
+      { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+    rv.forEach(el => io.observe(el));
+    if (tl) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { tl.classList.add('drawn'); o.disconnect() } }), { threshold: .05 }).observe(tl);
+  }
+  // 3. numbers count up when they arrive
+  const counts = [...document.querySelectorAll('[data-count]')];
+  if (!reduce && 'IntersectionObserver' in window) {
+    const fmt = n => n.toLocaleString('en-US');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1500 + Math.min(to, 500);
+      const step = t => { const k = clamp((t - t0) / dur), v = Math.round(to * (1 - Math.pow(2, -10 * k))); el.textContent = fmt(k >= 1 ? to : v);
+        if (k < 1) requestAnimationFrame(step) };
+      requestAnimationFrame(step) }), { threshold: .4 });
+    counts.forEach(el => { el.textContent = '0'; io.observe(el) });
+  }
+  // 4. scroll-linked variables for [data-m]
+  const ms = [...document.querySelectorAll('[data-m]')];
+  if (reduce) ms.forEach(el => { el.style.setProperty('--p', .5); el.style.setProperty('--o', 0); el.style.setProperty('--s', 1) });
+  else if (ms.length) {
+    let raf = 0;
+    const upd = () => { raf = 0; const vh = innerHeight;
+      ms.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return;
+        el.style.setProperty('--p', clamp((vh - r.top) / (vh + r.height)).toFixed(4));
+        el.style.setProperty('--o', clamp(-r.top / Math.max(r.height, 1)).toFixed(4));
+        el.style.setProperty('--s', (r.height > vh ? clamp(-r.top / (r.height - vh)) : clamp((vh - r.top) / vh)).toFixed(4)) }) };
+    const req = () => { if (!raf) raf = requestAnimationFrame(upd) };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd();
+  }
+  // 5. horizontal galleries with arrow buttons
+  document.querySelectorAll('[data-gal]').forEach(g => {
+    const box = g.closest('section') || document, prev = box.querySelector('[data-gal-prev]'), next = box.querySelector('[data-gal-next]');
+    const sync = () => { if (prev) prev.disabled = g.scrollLeft < 8; if (next) next.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 8 };
+    const go = d => g.scrollBy({ left: d * Math.max(g.clientWidth * .75, 300), behavior: reduce ? 'auto' : 'smooth' });
+    prev?.addEventListener('click', () => go(-1)); next?.addEventListener('click', () => go(1));
+    g.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  });
+})();
+</script>
 </body></html>
