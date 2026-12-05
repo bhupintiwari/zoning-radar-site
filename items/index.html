@@ -375,9 +375,7 @@ a.it-card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)
 .phero { overflow:hidden; border-bottom:1px solid var(--hair);
   background:linear-gradient(180deg, color-mix(in srgb, var(--brand-a) 6%, var(--bg)), var(--bg) 75%) }
 .phero::after { content:""; position:absolute; z-index:-1; width:620px; height:620px; right:-160px; top:-360px; border-radius:50%;
-  background:radial-gradient(closest-side, color-mix(in srgb, var(--brand-b) 16%, transparent), transparent); pointer-events:none;
-  animation:drift 14s ease-in-out infinite alternate }
-@keyframes drift { to { translate:-80px 40px } }
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--brand-b) 16%, transparent), transparent); pointer-events:none }
 .phero .eyebrow, .phero h1, .phero .lede, .phero .ctas, .phero .crumbs-h, .phero form { animation:rise-in .8s cubic-bezier(.16,1,.3,1) both }
 .phero h1 { animation-delay:.06s } .phero .lede { animation-delay:.14s } .phero .ctas, .phero form { animation-delay:.22s }
 @keyframes rise-in { from { opacity:0; translate:0 14px } }
@@ -502,14 +500,14 @@ a.it-card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)
 .scope .lead { fill:none; stroke:var(--accent); stroke-opacity:.7; stroke-width:1.25; stroke-dasharray:4 5 }
 .scope .parcel { stroke:none; opacity:.22 }
 .scope .pin { stroke:var(--surface); stroke-width:3 }
-.scope .pulse { fill:none; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:pulse 2.8s ease-out infinite }
+.scope .pulse { fill:none; stroke-width:2; transform-box:fill-box; transform-origin:center; opacity:0; animation:pulse 2.4s ease-out 1 }  /* one ping per pin as the page opens */
 .scope .pulse.d2 { animation-delay:.7s } .scope .pulse.d3 { animation-delay:1.4s } .scope .pulse.d4 { animation-delay:2.1s }
 @keyframes pulse { from { transform:scale(.6); opacity:.9 } to { transform:scale(3.2); opacity:0 } }
 .sweep { position:absolute; left:17.3%; top:12.8%; width:65.4%; height:72.3%; border-radius:50%; pointer-events:none;
   background:conic-gradient(from 0deg, transparent 0deg 290deg, color-mix(in srgb, var(--accent) 30%, transparent) 359deg, var(--accent) 360deg);
   -webkit-mask-image:radial-gradient(closest-side, #000 98%, transparent 100%); mask-image:radial-gradient(closest-side, #000 98%, transparent 100%);
-  opacity:.55; animation:spin 6s linear infinite }
-@keyframes spin { to { transform:rotate(1turn) } }
+  opacity:0; animation:spin 2.6s cubic-bezier(.3,0,.2,1) .4s 1 both }  /* one scan when the page opens */
+@keyframes spin { from { opacity:.55 } 80% { opacity:.4 } to { transform:rotate(1turn); opacity:0 } }
 .callout { position:absolute; display:flex; flex-direction:column; gap:2px; max-width:42%; padding:10px 14px; border-radius:12px;
   background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid color-mix(in srgb, var(--accent) 45%, var(--hair));
   backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
@@ -532,8 +530,7 @@ a.callout:hover { border-color:var(--accent) }
   backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:var(--shadow) }
 .lm-head { left:14px; top:14px } .lm-open { left:14px; bottom:14px; color:var(--accent-ink); text-decoration:none }
 .lm-open:hover { border-color:var(--accent) }
-.live { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent); animation:beat 2s infinite }
-@keyframes beat { 70% { box-shadow:0 0 0 8px transparent } 100% { box-shadow:0 0 0 0 transparent } }
+.live { width:8px; height:8px; border-radius:50%; background:var(--accent) }
 .livemap .zr-pin { padding:0; cursor:pointer } .livemap .zr-pin.top { width:20px; height:20px; box-shadow:0 0 0 1px rgb(0 0 0/.25), 0 0 0 6px color-mix(in srgb, var(--c) 30%, transparent) }
 .livemap .maplibregl-popup-content { background:var(--surface); color:var(--ink); border:1px solid var(--hair); border-radius:14px; padding:12px 14px;
   box-shadow:var(--shadow); font:14px/1.4 var(--font); display:flex; flex-direction:column; gap:3px }
@@ -541,20 +538,22 @@ a.callout:hover { border-color:var(--accent) }
 .livemap .maplibregl-popup-content .k { display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted) }
 .livemap .maplibregl-popup-content b { font-weight:600 } .livemap .maplibregl-popup-content .t { color:var(--muted); font-size:13px }
 .livemap .maplibregl-popup-content a { color:var(--accent-ink); font-weight:600; margin-top:4px }
+.livemap .maplibregl-popup { z-index:3 }
+.livemap .maplibregl-popup-content { max-height:min(300px, 52vh); overflow:auto; overscroll-behavior:contain }
+.livemap .maplibregl-popup-content hr { width:100%; margin:8px 0; border:0; border-top:1px solid var(--hair) }
+.livemap .lm-dim button { font:650 11.5px/1 var(--font); letter-spacing:.02em; color:#1b1f20 }  /* the control group stays white in both themes */
+.livemap.nomap #homemap { display:grid; place-items:center; color:var(--muted); font-size:14px }
+.livemap.nomap #homemap::after { content:"The map needs WebGL, which this browser has turned off." }
 
 /* coverage band */
 .cover { background:var(--surface); border-bottom:1px solid var(--hair); padding:26px 0 }
 .cover .wrap { display:flex; align-items:center; gap:32px }
 .cover .lbl { flex:none; color:var(--muted); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; max-width:12ch; line-height:1.35 }
-.marquee { flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent) }
-.marquee .track { display:flex; width:max-content; animation:slide 38s linear infinite }
-.marquee:hover .track { animation-play-state:paused }
-.marquee ul { display:flex; list-style:none; margin:0; padding:0 }
-.marquee li { display:flex; align-items:center; gap:12px; padding:0 30px; white-space:nowrap; font-size:clamp(1.15rem, 1.8vw, 1.45rem); font-weight:600;
+.marquee { flex:1; min-width:0 }
+.marquee ul { display:flex; flex-wrap:wrap; gap:10px 0; list-style:none; margin:0; padding:0 }
+.marquee li { display:flex; align-items:center; gap:12px; padding:0 22px 0 0; white-space:nowrap; font-size:clamp(1.15rem, 1.8vw, 1.45rem); font-weight:600;
   letter-spacing:-.02em; color:var(--ink-2) }
 .marquee li::before { content:""; width:7px; height:7px; border-radius:2px; rotate:45deg; background:var(--accent); opacity:.8 }
-@keyframes slide { to { transform:translateX(-50%) } }
 
 /* statement + steps */
 .statement { padding:112px 0 40px; text-align:center }
@@ -613,7 +612,7 @@ main:has(.home) + .foot { margin-top:0 }
   .hero2 .wrap { padding-top:40px; padding-bottom:40px }
   .callout { padding:8px 10px; max-width:48% } .callout b { font-size:13px } .callout span.t { display:none } .callout .k { font-size:10.5px }
   .cover .wrap { flex-direction:column; align-items:flex-start; gap:14px } .cover .lbl { max-width:none }
-  .marquee { width:100% }
+  .marquee { width:100% } .marquee ul { gap:8px 0 } .marquee li { font-size:1.02rem; padding-right:16px; gap:9px }
   .statement { padding:72px 0 24px; text-align:left }
   .statement h2, .statement p { margin-left:0 }
   .bignums { grid-template-columns:minmax(0,1fr) } .bignums div { text-align:left; padding:22px 4px; display:flex; align-items:baseline; gap:14px }
@@ -623,8 +622,7 @@ main:has(.home) + .foot { margin-top:0 }
   .cta-band { margin-top:80px } .cta-band .wrap { padding-top:72px; padding-bottom:72px; text-align:left; align-items:stretch }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sweep, .scope .pulse { display:none } .marquee .track { animation:none } .callout { opacity:1; translate:0 0 }
-  .marquee { overflow-x:auto }
+  .sweep, .scope .pulse { display:none } .callout { opacity:1; translate:0 0 }
 }
 
 .zs { position:relative; z-index:5 }

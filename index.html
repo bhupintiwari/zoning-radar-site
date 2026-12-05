@@ -375,9 +375,7 @@ a.it-card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)
 .phero { overflow:hidden; border-bottom:1px solid var(--hair);
   background:linear-gradient(180deg, color-mix(in srgb, var(--brand-a) 6%, var(--bg)), var(--bg) 75%) }
 .phero::after { content:""; position:absolute; z-index:-1; width:620px; height:620px; right:-160px; top:-360px; border-radius:50%;
-  background:radial-gradient(closest-side, color-mix(in srgb, var(--brand-b) 16%, transparent), transparent); pointer-events:none;
-  animation:drift 14s ease-in-out infinite alternate }
-@keyframes drift { to { translate:-80px 40px } }
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--brand-b) 16%, transparent), transparent); pointer-events:none }
 .phero .eyebrow, .phero h1, .phero .lede, .phero .ctas, .phero .crumbs-h, .phero form { animation:rise-in .8s cubic-bezier(.16,1,.3,1) both }
 .phero h1 { animation-delay:.06s } .phero .lede { animation-delay:.14s } .phero .ctas, .phero form { animation-delay:.22s }
 @keyframes rise-in { from { opacity:0; translate:0 14px } }
@@ -502,14 +500,14 @@ a.it-card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)
 .scope .lead { fill:none; stroke:var(--accent); stroke-opacity:.7; stroke-width:1.25; stroke-dasharray:4 5 }
 .scope .parcel { stroke:none; opacity:.22 }
 .scope .pin { stroke:var(--surface); stroke-width:3 }
-.scope .pulse { fill:none; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:pulse 2.8s ease-out infinite }
+.scope .pulse { fill:none; stroke-width:2; transform-box:fill-box; transform-origin:center; opacity:0; animation:pulse 2.4s ease-out 1 }  /* one ping per pin as the page opens */
 .scope .pulse.d2 { animation-delay:.7s } .scope .pulse.d3 { animation-delay:1.4s } .scope .pulse.d4 { animation-delay:2.1s }
 @keyframes pulse { from { transform:scale(.6); opacity:.9 } to { transform:scale(3.2); opacity:0 } }
 .sweep { position:absolute; left:17.3%; top:12.8%; width:65.4%; height:72.3%; border-radius:50%; pointer-events:none;
   background:conic-gradient(from 0deg, transparent 0deg 290deg, color-mix(in srgb, var(--accent) 30%, transparent) 359deg, var(--accent) 360deg);
   -webkit-mask-image:radial-gradient(closest-side, #000 98%, transparent 100%); mask-image:radial-gradient(closest-side, #000 98%, transparent 100%);
-  opacity:.55; animation:spin 6s linear infinite }
-@keyframes spin { to { transform:rotate(1turn) } }
+  opacity:0; animation:spin 2.6s cubic-bezier(.3,0,.2,1) .4s 1 both }  /* one scan when the page opens */
+@keyframes spin { from { opacity:.55 } 80% { opacity:.4 } to { transform:rotate(1turn); opacity:0 } }
 .callout { position:absolute; display:flex; flex-direction:column; gap:2px; max-width:42%; padding:10px 14px; border-radius:12px;
   background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid color-mix(in srgb, var(--accent) 45%, var(--hair));
   backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
@@ -532,8 +530,7 @@ a.callout:hover { border-color:var(--accent) }
   backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:var(--shadow) }
 .lm-head { left:14px; top:14px } .lm-open { left:14px; bottom:14px; color:var(--accent-ink); text-decoration:none }
 .lm-open:hover { border-color:var(--accent) }
-.live { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent); animation:beat 2s infinite }
-@keyframes beat { 70% { box-shadow:0 0 0 8px transparent } 100% { box-shadow:0 0 0 0 transparent } }
+.live { width:8px; height:8px; border-radius:50%; background:var(--accent) }
 .livemap .zr-pin { padding:0; cursor:pointer } .livemap .zr-pin.top { width:20px; height:20px; box-shadow:0 0 0 1px rgb(0 0 0/.25), 0 0 0 6px color-mix(in srgb, var(--c) 30%, transparent) }
 .livemap .maplibregl-popup-content { background:var(--surface); color:var(--ink); border:1px solid var(--hair); border-radius:14px; padding:12px 14px;
   box-shadow:var(--shadow); font:14px/1.4 var(--font); display:flex; flex-direction:column; gap:3px }
@@ -541,20 +538,22 @@ a.callout:hover { border-color:var(--accent) }
 .livemap .maplibregl-popup-content .k { display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted) }
 .livemap .maplibregl-popup-content b { font-weight:600 } .livemap .maplibregl-popup-content .t { color:var(--muted); font-size:13px }
 .livemap .maplibregl-popup-content a { color:var(--accent-ink); font-weight:600; margin-top:4px }
+.livemap .maplibregl-popup { z-index:3 }
+.livemap .maplibregl-popup-content { max-height:min(300px, 52vh); overflow:auto; overscroll-behavior:contain }
+.livemap .maplibregl-popup-content hr { width:100%; margin:8px 0; border:0; border-top:1px solid var(--hair) }
+.livemap .lm-dim button { font:650 11.5px/1 var(--font); letter-spacing:.02em; color:#1b1f20 }  /* the control group stays white in both themes */
+.livemap.nomap #homemap { display:grid; place-items:center; color:var(--muted); font-size:14px }
+.livemap.nomap #homemap::after { content:"The map needs WebGL, which this browser has turned off." }
 
 /* coverage band */
 .cover { background:var(--surface); border-bottom:1px solid var(--hair); padding:26px 0 }
 .cover .wrap { display:flex; align-items:center; gap:32px }
 .cover .lbl { flex:none; color:var(--muted); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; max-width:12ch; line-height:1.35 }
-.marquee { flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent) }
-.marquee .track { display:flex; width:max-content; animation:slide 38s linear infinite }
-.marquee:hover .track { animation-play-state:paused }
-.marquee ul { display:flex; list-style:none; margin:0; padding:0 }
-.marquee li { display:flex; align-items:center; gap:12px; padding:0 30px; white-space:nowrap; font-size:clamp(1.15rem, 1.8vw, 1.45rem); font-weight:600;
+.marquee { flex:1; min-width:0 }
+.marquee ul { display:flex; flex-wrap:wrap; gap:10px 0; list-style:none; margin:0; padding:0 }
+.marquee li { display:flex; align-items:center; gap:12px; padding:0 22px 0 0; white-space:nowrap; font-size:clamp(1.15rem, 1.8vw, 1.45rem); font-weight:600;
   letter-spacing:-.02em; color:var(--ink-2) }
 .marquee li::before { content:""; width:7px; height:7px; border-radius:2px; rotate:45deg; background:var(--accent); opacity:.8 }
-@keyframes slide { to { transform:translateX(-50%) } }
 
 /* statement + steps */
 .statement { padding:112px 0 40px; text-align:center }
@@ -613,7 +612,7 @@ main:has(.home) + .foot { margin-top:0 }
   .hero2 .wrap { padding-top:40px; padding-bottom:40px }
   .callout { padding:8px 10px; max-width:48% } .callout b { font-size:13px } .callout span.t { display:none } .callout .k { font-size:10.5px }
   .cover .wrap { flex-direction:column; align-items:flex-start; gap:14px } .cover .lbl { max-width:none }
-  .marquee { width:100% }
+  .marquee { width:100% } .marquee ul { gap:8px 0 } .marquee li { font-size:1.02rem; padding-right:16px; gap:9px }
   .statement { padding:72px 0 24px; text-align:left }
   .statement h2, .statement p { margin-left:0 }
   .bignums { grid-template-columns:minmax(0,1fr) } .bignums div { text-align:left; padding:22px 4px; display:flex; align-items:baseline; gap:14px }
@@ -623,8 +622,7 @@ main:has(.home) + .foot { margin-top:0 }
   .cta-band { margin-top:80px } .cta-band .wrap { padding-top:72px; padding-bottom:72px; text-align:left; align-items:stretch }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sweep, .scope .pulse { display:none } .marquee .track { animation:none } .callout { opacity:1; translate:0 0 }
-  .marquee { overflow-x:auto }
+  .sweep, .scope .pulse { display:none } .callout { opacity:1; translate:0 0 }
 }
 
 /* ---------- home page: full-width sections in the manner of apple.com ---------- */
@@ -733,12 +731,9 @@ main:has(.home) + .foot { margin-top:0 }
 .ap-alert small { display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; color:#8E8E93 }
 .ap-alert b { display:block; margin-top:2px; font-size:14.5px; font-weight:560; line-height:1.3; color:#F5F5F7; overflow:hidden; display:-webkit-box;
   -webkit-line-clamp:2; -webkit-box-orient:vertical }
-@media (prefers-reduced-motion: no-preference) {
-  .ap-alert { animation:ap-bob 6s ease-in-out infinite } .ap-alert:nth-child(2) { animation-delay:-2s; margin-left:28px } .ap-alert:nth-child(3) { animation-delay:-4s; margin-left:56px }
-}
-@keyframes ap-bob { 50% { translate:0 -8px } }
+.ap-alert:nth-child(2) { margin-left:28px } .ap-alert:nth-child(3) { margin-left:56px }
 .ap-live { display:inline-flex; align-items:center; gap:8px; margin-bottom:4px; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#8E8E93 }
-.ap-live::before { content:""; width:7px; height:7px; border-radius:50%; background:#4CB782; box-shadow:0 0 0 0 #4CB782; animation:beat 2s infinite }
+.ap-live::before { content:""; width:7px; height:7px; border-radius:50%; background:#4CB782 }
 
 /* browse by town and by topic */
 .ap-cloud { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:560px; align-self:center }
@@ -761,14 +756,49 @@ main:has(.home) + .foot { margin-top:0 }
 .ap-gal { --edge:max(20px, calc((100vw - 1240px) / 2 + 28px)); display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
   padding:6px var(--edge) 24px; scroll-padding-inline:var(--edge); scrollbar-width:none; overscroll-behavior-x:contain }
 .ap-gal::-webkit-scrollbar { display:none }
-.ap-card { flex:none; width:min(330px, 78vw); min-height:380px; scroll-snap-align:start; display:flex; flex-direction:column; gap:12px; padding:26px;
-  border-radius:24px; background:var(--tile); color:var(--ink); text-decoration:none; transition:scale .5s cubic-bezier(.16,1,.3,1), box-shadow .5s }
-.ap-card:hover { scale:1.02; box-shadow:0 30px 60px -30px rgb(0 0 0/.45) }
-.ap-card .cat { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:590; color:var(--c) }
-.ap-card .cat i { width:9px; height:9px; border-radius:50%; background:var(--c) }
-.ap-card h3 { margin:0; font-size:22px; line-height:1.2; letter-spacing:-.025em; font-weight:600; overflow:hidden; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical }
-.ap-card p { margin:0; color:var(--muted); font-size:14.5px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical }
+.ap-card { position:relative; flex:none; width:min(330px, 80vw); min-height:400px; scroll-snap-align:start; display:flex; flex-direction:column; gap:10px;
+  padding:12px 12px 22px; border-radius:22px; background:var(--tile); color:var(--ink); text-decoration:none;
+  box-shadow:inset 0 0 0 1px var(--hair); transition:translate .45s cubic-bezier(.16,1,.3,1), box-shadow .45s }
+.ap-card > :not(.vis) { margin-inline:14px }
+.ap-card:hover { translate:0 -4px; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, var(--hair)), 0 28px 50px -30px rgb(0 0 0/.5) }
+.ap-card .cat { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:12.5px; font-weight:590; color:var(--c) }
+.ap-card .cat i { width:8px; height:8px; border-radius:2px; rotate:45deg; background:var(--c) }
+.ap-card h3 { margin:0; font-size:19px; line-height:1.25; letter-spacing:-.02em; font-weight:600; overflow:hidden; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical }
 .ap-card .ft { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font-size:13px }
+.ap-card .go-r { position:absolute; right:14px; top:14px; display:grid; place-items:center; width:32px; height:32px; margin:0; border-radius:50%;
+  background:color-mix(in srgb, var(--surface) 88%, transparent); color:var(--ink); opacity:0; translate:-4px 4px;
+  transition:opacity .3s, translate .4s cubic-bezier(.16,1,.3,1) } .ap-card .go-r svg { width:14px; height:14px }
+.ap-card:hover .go-r, .ap-card:focus-visible .go-r { opacity:1; translate:0 0 }
+/* the drawing at the top of each card */
+.ap-card .vis { position:relative; height:168px; border-radius:14px; overflow:hidden; display:grid; place-items:center;
+  background:color-mix(in srgb, var(--ink) 3%, var(--bg));
+  background-image:radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.2px); background-size:14px 14px }
+.ap-card .plan { position:absolute; inset:0; width:100%; height:100% }
+.ap-card .plan .nb { fill:none; stroke:color-mix(in srgb, var(--ink) 22%, transparent); stroke-width:1; vector-effect:non-scaling-stroke }
+.ap-card .plan .lot { fill:color-mix(in srgb, var(--c) 22%, transparent); stroke:var(--c); stroke-width:1.8; stroke-linejoin:round; vector-effect:non-scaling-stroke }
+.ap-card .vtag { position:absolute; left:10px; bottom:10px; padding:4px 9px; border-radius:999px; font:500 11.5px/1 var(--mono); letter-spacing:.02em;
+  color:var(--muted); background:color-mix(in srgb, var(--surface) 90%, transparent); box-shadow:inset 0 0 0 1px var(--hair) }
+.ap-card .fact-vis { grid-auto-flow:column; align-items:baseline; justify-content:center; gap:12px; font-family:var(--mono); position:relative }
+.ap-card .fact-vis small { position:absolute; left:10px; bottom:10px; font-size:11.5px; letter-spacing:.02em; color:var(--muted) }
+.ap-card .fact-vis .zn { font-size:26px; font-weight:500; letter-spacing:-.02em; color:var(--muted) }
+.ap-card .fact-vis .zn.to { color:var(--c) } .ap-card .fact-vis .ar { font-size:20px; color:var(--muted) }
+.ap-card .fact-vis .big { font-size:44px; font-weight:500; letter-spacing:-.04em; color:var(--c); font-family:var(--font) }
+.ap-card .fact-vis .big + small { position:static; font-size:14px }
+.ap-card .date-vis { grid-template-rows:auto auto auto; align-content:center; justify-items:center; gap:2px; background-image:none;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, var(--bg)), color-mix(in srgb, var(--ink) 3%, var(--bg))) }
+.ap-card .date-vis .mo { font:600 12px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--c) }
+.ap-card .date-vis .dy { font-size:58px; line-height:1; font-weight:600; letter-spacing:-.05em; font-variant-numeric:tabular-nums }
+.ap-card .date-vis small { margin-top:6px; max-width:90%; font-size:12px; color:var(--muted); text-align:center }
+/* motion: the lot outline draws itself once as its card arrives, then the fill settles in */
+@media (prefers-reduced-motion: no-preference) {
+  .js .ap-card.rv .plan .lot { stroke-dasharray:1; stroke-dashoffset:1; fill-opacity:0;
+    transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1) calc(var(--d, 0s) + .35s), fill-opacity .7s ease calc(var(--d, 0s) + 1.2s) }
+  .js .ap-card.rv.in .plan .lot { stroke-dashoffset:0; fill-opacity:1 }
+  .js .ap-card.rv .fact-vis > :not(small), .js .ap-card.rv .date-vis > * { opacity:0; translate:0 8px;
+    transition:opacity .6s ease calc(var(--d, 0s) + .4s), translate .8s cubic-bezier(.16,1,.3,1) calc(var(--d, 0s) + .4s) }
+  .js .ap-card.rv.in .fact-vis > :not(small), .js .ap-card.rv.in .date-vis > * { opacity:1; translate:0 0 }
+  .ap-card:hover .plan .lot { fill:color-mix(in srgb, var(--c) 32%, transparent) }
+}
 .ap-card.more { justify-content:center; align-items:center; text-align:center; gap:16px }
 .ap-card.more b { font-size:24px; letter-spacing:-.03em; font-weight:600 } .ap-card.more .go { font-size:44px; line-height:1; color:var(--muted) }
 
@@ -1061,13 +1091,13 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
   <div id="homemap" data-root="" role="img" aria-label="Map of 12 items from the December 2026 issue"></div>
   <div class="lm-head"><span class="live"></span>December 2026 · 12 on the map</div>
   <a class="lm-open" href="fox-cities/2026-12.html">Open the full map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <script type="application/json" id="homemap-data">[{"id": "appleton-26-1441", "lat": 44.26157, "lon": -88.425842, "c": "#E0A82E", "k": "Rezoning", "t": "109 and 109 1/2 South Mason Street", "w": "Appleton", "top": false}, {"id": "appleton-26-1489", "lat": 44.236061, "lon": -88.350577, "c": "#1F6FB2", "k": "Land deal", "t": "Offer to Purchase from BLD Acquisitions, LLC, or assigns, for Lots 43, 44, 45, 46\u2026", "w": "Appleton", "top": false}, {"id": "grand-chute-se-08-2026", "lat": 44.295145, "lon": -88.459547, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special Exception Permit SE-08-2026 requested by Jason Lind, 3580 W Capitol Drive\u2026", "w": "Grand Chute", "top": false}, {"id": "grand-chute-se-09-2026", "lat": 44.316668, "lon": -88.425935, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special Exception Permit SE-09-2026 requested by Steve Zitzelsberger, dba ZScapes\u2026", "w": "Grand Chute", "top": false}, {"id": "grand-chute-se-10-2026", "lat": 44.293189, "lon": -88.353423, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special Exception Permit SE-10-2026 requested by Jones Sign Company, Inc., 3255 N.\u2026", "w": "Grand Chute", "top": false}, {"id": "little-chute-lit-261109pc-6", "lat": 44.293152, "lon": -88.312896, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Discussion/Action: Conditional Use Permit, Temporary Lab for Sterile Solutions by Smith (1914 Freedom Road & 1905 Kelly\u2026", "w": "Little Chute", "top": false}, {"id": "menasha-men-5654", "lat": 44.21886, "lon": -88.400998, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special Use Permit for the electronic message center as part of a monument sign", "w": "Menasha", "top": false}, {"id": "menasha-men-5865", "lat": 44.220721, "lon": -88.42877, "c": "#6E8B3D", "k": "Subdivision", "t": "Certified survey map: Lot Consolidation", "w": "Menasha", "top": false}, {"id": "menasha-men-5867", "lat": 44.204615, "lon": -88.435365, "c": "#E0A82E", "k": "Rezoning", "t": "Rezoning Ordinance: 829 Third Street R-1 Single Family Residence District to R-2 Two-Family Res\u2026", "w": "Menasha", "top": false}, {"id": "menasha-men-5876", "lat": 44.210855, "lon": -88.422458, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special use permit: Electronic Message Center on Monument Sign", "w": "Menasha", "top": false}, {"id": "menasha-men-5877", "lat": 44.203734, "lon": -88.439, "c": "#6E8B3D", "k": "Subdivision", "t": "Certified survey map: Lot Consolidation", "w": "Menasha", "top": false}, {"id": "menasha-men-5973", "lat": 44.201181, "lon": -88.448321, "c": "#A3A09A", "k": "Other", "t": "200 Main Street Historic District Renovation Application", "w": "Menasha", "top": false}]</script>
+  <script type="application/json" id="homemap-data">[{"id": "appleton-26-1441", "lat": 44.26157, "lon": -88.425842, "c": "#E0A82E", "k": "Rezoning", "t": "109 and 109 1/2 South Mason Street", "w": "Appleton", "top": false, "b": true}, {"id": "appleton-26-1489", "lat": 44.236061, "lon": -88.350577, "c": "#1F6FB2", "k": "Land deal", "t": "Offer to Purchase from BLD Acquisitions, LLC, or assigns, for Lots 43, 44, 45, 46\u2026", "w": "Appleton", "top": false, "b": false}, {"id": "grand-chute-se-08-2026", "lat": 44.295145, "lon": -88.459547, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special Exception Permit SE-08-2026 requested by Jason Lind, 3580 W Capitol Drive\u2026", "w": "Grand Chute", "top": false, "b": true, "lot": [[[-88.459683, 44.296187], [-88.459626, 44.295177], [-88.459988, 44.295167], [-88.460055, 44.296356], [-88.459683, 44.296187]]]}, {"id": "grand-chute-se-09-2026", "lat": 44.316668, "lon": -88.425935, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special Exception Permit SE-09-2026 requested by Steve Zitzelsberger, dba ZScapes\u2026", "w": "Grand Chute", "top": false, "b": true}, {"id": "grand-chute-se-10-2026", "lat": 44.293189, "lon": -88.353423, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special Exception Permit SE-10-2026 requested by Jones Sign Company, Inc., 3255 N.\u2026", "w": "Grand Chute", "top": false, "b": true, "lot": [[[-88.353472, 44.293531], [-88.35347, 44.291228], [-88.355253, 44.291228], [-88.355256, 44.293526], [-88.353472, 44.293531]]]}, {"id": "little-chute-lit-261109pc-6", "lat": 44.293152, "lon": -88.312896, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Discussion/Action: Conditional Use Permit, Temporary Lab for Sterile Solutions by Smith (1914 Freedom Road & 1905 Kelly\u2026", "w": "Little Chute", "top": false, "b": true}, {"id": "menasha-men-5654", "lat": 44.21886, "lon": -88.400998, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special Use Permit for the electronic message center as part of a monument sign", "w": "Menasha", "top": false, "b": true}, {"id": "menasha-men-5865", "lat": 44.220721, "lon": -88.42877, "c": "#6E8B3D", "k": "Subdivision", "t": "Certified survey map: Lot Consolidation", "w": "Menasha", "top": false, "b": false, "lot": [[[-88.428197, 44.220577], [-88.428323, 44.220423], [-88.428815, 44.220632], [-88.42869, 44.220786], [-88.428197, 44.220577]]]}, {"id": "menasha-men-5867", "lat": 44.204615, "lon": -88.435365, "c": "#E0A82E", "k": "Rezoning", "t": "Rezoning Ordinance: 829 Third Street R-1 Single Family Residence District to R-2 Two-Family Res\u2026", "w": "Menasha", "top": false, "b": true, "lot": [[[-88.435146, 44.204589], [-88.435151, 44.204227], [-88.43538, 44.204229], [-88.435375, 44.204591], [-88.435146, 44.204589]]]}, {"id": "menasha-men-5876", "lat": 44.210855, "lon": -88.422458, "c": "#1D8A7A", "k": "Permit & site plan", "t": "Special use permit: Electronic Message Center on Monument Sign", "w": "Menasha", "top": false, "b": true, "lot": [[[-88.422914, 44.211151], [-88.422638, 44.210873], [-88.423084, 44.210689], [-88.423538, 44.21086], [-88.423414, 44.21103], [-88.423106, 44.210914], [-88.422914, 44.211151]]]}, {"id": "menasha-men-5877", "lat": 44.203734, "lon": -88.439, "c": "#6E8B3D", "k": "Subdivision", "t": "Certified survey map: Lot Consolidation", "w": "Menasha", "top": false, "b": false}, {"id": "menasha-men-5973", "lat": 44.201181, "lon": -88.448321, "c": "#A3A09A", "k": "Other", "t": "200 Main Street Historic District Renovation Application", "w": "Menasha", "top": false, "b": false}]</script>
 </div></div>
 </section>
 
 <section class="band cover" aria-label="Municipalities covered">
   <div class="wrap"><span class="lbl">Reading the agendas of</span>
-    <div class="marquee"><div class="track"><ul><li>Appleton</li><li>Grand Chute</li><li>Menasha</li><li>Kaukauna</li><li>Fox Crossing</li><li>Little Chute</li><li>Kimberly</li><li>Harrison</li><li>Combined Locks</li><li>Calumet County</li></ul><ul aria-hidden="true"><li>Appleton</li><li>Grand Chute</li><li>Menasha</li><li>Kaukauna</li><li>Fox Crossing</li><li>Little Chute</li><li>Kimberly</li><li>Harrison</li><li>Combined Locks</li><li>Calumet County</li></ul></div></div></div>
+    <div class="marquee"><ul><li>Appleton</li><li>Grand Chute</li><li>Menasha</li><li>Kaukauna</li><li>Fox Crossing</li><li>Little Chute</li><li>Kimberly</li><li>Harrison</li><li>Combined Locks</li><li>Calumet County</li></ul></div></div>
 </section>
 
 <section class="ap-scene" data-m aria-label="Why Zoning Radar"><div class="ap-sticky"><p class="ap-words"><span class="rw" style="--k:0.000">Land</span> <span class="rw" style="--k:0.030">decisions</span> <span class="rw" style="--k:0.061">are</span> <span class="rw" style="--k:0.091">made</span> <span class="rw" style="--k:0.121">in</span> <span class="rw" style="--k:0.152">public.</span> <span class="rw" style="--k:0.182">Almost</span> <span class="rw" style="--k:0.212">nobody</span> <span class="rw" style="--k:0.242">reads</span> <span class="rw" style="--k:0.273">the</span> <span class="rw" style="--k:0.303">agendas.</span> <span class="rw" style="--k:0.333">They&#x27;re</span> <span class="rw" style="--k:0.364">spread</span> <span class="rw" style="--k:0.394">across</span> <span class="rw" style="--k:0.424">10</span> <span class="rw" style="--k:0.455">websites,</span> <span class="rw" style="--k:0.485">posted</span> <span class="rw" style="--k:0.515">days</span> <span class="rw" style="--k:0.545">before</span> <span class="rw" style="--k:0.576">each</span> <span class="rw" style="--k:0.606">meeting,</span> <span class="rw" style="--k:0.636">in</span> <span class="rw" style="--k:0.667">legal</span> <span class="rw" style="--k:0.697">language.</span> <span class="rw em" style="--k:0.727">Zoning</span> <span class="rw em" style="--k:0.758">Radar</span> <span class="rw em" style="--k:0.788">reads</span> <span class="rw em" style="--k:0.818">every</span> <span class="rw em" style="--k:0.848">one</span> <span class="rw em" style="--k:0.879">of</span> <span class="rw em" style="--k:0.909">them</span> <span class="rw em" style="--k:0.939">for</span> <span class="rw em" style="--k:0.970">you.</span></p></div></section>
@@ -1145,31 +1175,55 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
   <div class="wrap ap-gal-head rv"><h2>Fresh off<br>the agendas.</h2>
     <div class="ap-gal-nav"><button type="button" data-gal-prev aria-label="Previous items"><svg style="rotate:90deg" class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" data-gal-next aria-label="More items"><svg style="rotate:-90deg" class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-  <div class="ap-gal" data-gal data-stagger><a class="ap-card" href="items/appleton-26-1517.html" style="--c:#E07A5F"><span class="cat"><i></i>Housing</span>
-      <h3>Appleton Public Arts Committee &amp; Appleton Housing Authority Appointments</h3>
-      <span class="ft"><span>Appleton · Dec 2</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/appleton-26-1510.html" style="--c:#1F6FB2"><span class="cat"><i></i>Land deal</span>
-      <h3>Development Agreement with Canyon Ridge, LLC.</h3>
-      <span class="ft"><span>Appleton · Dec 2</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/grand-chute-se-10-2026.html" style="--c:#1D8A7A"><span class="cat"><i></i>Permit &amp; site plan</span>
+  <div class="ap-gal" data-gal data-stagger><a class="ap-card" href="items/grand-chute-se-10-2026.html" style="--c:#1D8A7A"><div class="vis plan-vis"><svg class="plan" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M179.4,28.5 L179.6,282.1 L47.9,280.5 L48.0,271.3 L138.5,275.4 L169.1,276.3 L174.3,271.2 L175.9,254.2 L175.9,204.4 L124.3,204.5 L124.3,197.8 L124.7,195.6 L126.7,192.7 L128.7,191.6 L130.9,191.2 L134.2,192.1 L136.0,193.5 L137.2,195.6 L137.6,197.8 L175.8,197.8 L175.8,28.5 L179.4,28.5Z M179.4,28.5 L179.6,282.1 L47.9,280.5 L47.9,281.8 L-38.0,279.5 L-37.7,273.4 L-28.1,272.5 L-18.4,272.7 L1.7,271.8 L1.7,270.0 L48.0,271.3 L138.5,275.4 L169.1,276.3 L174.3,271.2 L175.9,254.2 L175.9,204.4 L124.3,204.5 L124.3,197.8 L124.7,195.6 L126.7,192.7 L128.7,191.6 L130.9,191.2 L133.2,191.6 L135.2,192.7 L136.7,194.5 L137.6,197.8 L175.8,197.8 L175.8,28.5 L179.4,28.5Z M183.2,272.5 L183.2,282.1 L179.6,282.1 L179.4,28.5 L183.0,28.5 L183.2,272.5Z M324.6,-8.3 L324.6,64.7 L183.1,63.0 L183.0,-21.0 L324.5,-19.3 L324.6,-8.3Z M179.4,28.5 L179.6,282.1 L-111.9,278.6 L-107.3,271.5 L-67.8,272.6 L-44.7,272.4 L-44.2,278.9 L-37.7,278.9 L-35.4,273.5 L-28.1,272.5 L-18.4,272.7 L1.7,271.8 L1.7,270.0 L48.0,271.3 L138.5,275.4 L169.1,276.3 L174.3,271.2 L175.9,254.2 L175.9,204.4 L124.3,204.5 L124.3,197.8 L124.7,195.6 L126.7,192.7 L128.7,191.6 L130.9,191.2 L133.2,191.6 L135.2,192.7 L136.7,194.5 L137.6,197.8 L175.8,197.8 L175.8,28.5 L179.4,28.5Z"/><path class="lot" d="M175.8,28.5 L175.8,121.5 L124.3,121.5 L124.2,28.7 L175.8,28.5Z" pathLength="1"/></svg><span class="vtag">8.99 acres</span></div>
+      <span class="cat"><i></i>Permit &amp; site plan</span>
       <h3>Special Exception Permit SE-10-2026 requested by Jones Sign Company, Inc., 3255 N.…</h3>
-      <span class="ft"><span>Grand Chute · Dec 1</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/grand-chute-se-09-2026.html" style="--c:#1D8A7A"><span class="cat"><i></i>Permit &amp; site plan</span>
-      <h3>Special Exception Permit SE-09-2026 requested by Steve Zitzelsberger, dba ZScapes…</h3>
-      <span class="ft"><span>Grand Chute · Dec 1</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/grand-chute-gra-261201-25.html" style="--c:#6E8B3D"><span class="cat"><i></i>Subdivision</span>
-      <h3>Acceptance of the public improvements associated with the Clarity Ridge Subdivision.</h3>
-      <span class="ft"><span>Grand Chute · Dec 1</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/grand-chute-gra-261201-23.html" style="--c:#6E56CF"><span class="cat"><i></i>Annexation</span>
-      <h3>A Town-initiated annexation into the City of Appleton for a portion of Pioneer…</h3>
-      <span class="ft"><span>Grand Chute · Dec 1</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/fox-crossing-fox-261118-1.html" style="--c:#475467"><span class="cat"><i></i>Code change</span>
-      <h3>Zoning Ordinance Update</h3>
-      <span class="ft"><span>Fox Crossing · Nov 18</span><span class="pill open">On agenda</span></span></a><a class="ap-card" href="items/appleton-26-1489.html" style="--c:#1F6FB2"><span class="cat"><i></i>Land deal</span>
-      <h3>Offer to Purchase from BLD Acquisitions, LLC, or assigns, for Lots 43, 44, 45, 46…</h3>
-      <span class="ft"><span>Appleton · Nov 18</span><span class="pill done">Passed</span></span></a><a class="ap-card" href="items/appleton-26-1444.html" style="--c:#6E8B3D"><span class="cat"><i></i>Subdivision</span>
-      <h3>Canyon Ridge Final Plat</h3>
-      <span class="ft"><span>Appleton · Nov 18</span><span class="pill done">Passed</span></span></a><a class="ap-card" href="items/appleton-26-1443.html" style="--c:#B42318"><span class="cat"><i></i>Moratorium</span>
-      <h3>Data center moratorium</h3><p>Temporary, 12 months</p>
-      <span class="ft"><span>Appleton · Nov 18</span><span class="pill done">Passed</span></span></a><a class="ap-card" href="items/appleton-26-1441.html" style="--c:#E0A82E"><span class="cat"><i></i>Rezoning</span>
+      <span class="ft"><span>Grand Chute · Dec 1</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/appleton-26-1441.html" style="--c:#E0A82E"><div class="vis fact-vis"><span class="zn">PD/P-I</span><span class="ar">→</span><span class="zn to">R-2</span><small>Zoning change</small></div>
+      <span class="cat"><i></i>Rezoning</span>
       <h3>109 and 109 1/2 South Mason Street</h3>
-      <span class="ft"><span>Appleton · Nov 18</span><span class="pill done">Passed</span></span></a><a class="ap-card" href="items/appleton-26-1328.html" style="--c:#475467"><span class="cat"><i></i>Code change</span>
-      <h3>Repeal and recreate Chapter 17 Subdivisions of the Municipal Code</h3>
-      <span class="ft"><span>Appleton · Nov 18</span><span class="pill done">Passed</span></span></a><a class="ap-card more" href="items/"><span class="go">→</span><b>Browse all 464 items</b>
+      <span class="ft"><span>Appleton · Nov 18</span><span class="pill done">Passed</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/grand-chute-gra-261117-15.html" style="--c:#1F6FB2"><div class="vis fact-vis"><span class="big">3.2</span><small>acres</small></div>
+      <span class="cat"><i></i>Land deal</span>
+      <h3>An amendment to the Offer to Purchase from FORE Real Estate Holdings, LLC,…</h3>
+      <span class="ft"><span>Grand Chute · Nov 17</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/menasha-men-5865.html" style="--c:#6E8B3D"><div class="vis plan-vis"><svg class="plan" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M117.1,235.5 L91.6,279.1 L1.1,225.5 L93.3,68.0 L183.6,121.5 L117.1,235.5Z M-144.0,81.5 L-128.3,54.9 L-127.4,-40.9 L106.5,-39.6 L-11.4,160.4 L-144.0,81.5Z M214.1,69.5 L206.7,82.0 L116.2,28.5 L185.4,-89.9 L237.8,-136.2 L324.6,-282.3 L395.1,-240.5 L214.1,69.5Z"/><path class="lot" d="M206.7,82.0 L183.6,121.5 L93.3,68.0 L116.2,28.5 L206.7,82.0Z" pathLength="1"/></svg><span class="vtag">0.22 acres</span></div>
+      <span class="cat"><i></i>Subdivision</span>
+      <h3>Certified survey map: Lot Consolidation</h3>
+      <span class="ft"><span>Menasha · Nov 10</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/appleton-26-1517.html" style="--c:#E07A5F"><div class="vis date-vis"><span class="mo">Dec</span><span class="dy">2</span><small>Common Council</small></div>
+      <span class="cat"><i></i>Housing</span>
+      <h3>Appleton Public Arts Committee &amp; Appleton Housing Authority Appointments</h3>
+      <span class="ft"><span>Appleton · Dec 2</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/fox-crossing-fox-261118-1.html" style="--c:#475467"><div class="vis date-vis"><span class="mo">Nov</span><span class="dy">18</span><small>Planning Commission</small></div>
+      <span class="cat"><i></i>Code change</span>
+      <h3>Zoning Ordinance Update</h3>
+      <span class="ft"><span>Fox Crossing · Nov 18</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/combined-locks-com-261117vb-15.html" style="--c:#6E56CF"><div class="vis date-vis"><span class="mo">Nov</span><span class="dy">17</span><small>Village Board</small></div>
+      <span class="cat"><i></i>Annexation</span>
+      <h3>Review request for annexation of vacant land on Nottingham Road</h3>
+      <span class="ft"><span>Combined Locks · Nov 17</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/menasha-men-5876.html" style="--c:#1D8A7A"><div class="vis plan-vis"><svg class="plan" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M337.7,11.4 L271.6,49.4 L242.5,-41.6 L286.5,-41.8 L303.7,-47.8 L337.7,11.4Z M194.2,654.9 L-21.4,651.7 L-20.3,283.7 L417.9,27.9 L446.8,44.6 L418.5,70.2 L379.4,116.7 L357.9,154.3 L324.9,221.9 L307.3,267.8 L298.5,299.9 L289.5,369.9 L275.7,457.3 L270.0,519.5 L265.4,539.4 L254.2,565.2 L225.9,603.8 L194.2,654.9Z M271.6,49.4 L213.8,82.9 L175.1,28.5 L184.1,13.0 L242.5,-41.6 L271.6,49.4Z"/><path class="lot" d="M175.1,28.5 L214.9,84.5 L150.6,121.5 L85.1,87.1 L103.0,52.9 L147.4,76.2 L175.1,28.5Z" pathLength="1"/></svg><span class="vtag">0.43 acres</span></div>
+      <span class="cat"><i></i>Permit &amp; site plan</span>
+      <h3>Special use permit: Electronic Message Center on Monument Sign</h3>
+      <span class="ft"><span>Menasha · Nov 10</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/menasha-men-5867.html" style="--c:#E0A82E"><div class="vis plan-vis"><svg class="plan" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M87.5,28.2 L86.6,120.7 L44.9,120.2 L45.8,27.7 L87.5,28.2Z M223.8,29.5 L222.9,122.0 L170.5,121.5 L171.4,29.0 L223.8,29.5Z M203.1,-99.5 L202.9,-15.4 L154.0,-15.7 L155.5,-106.9 L203.1,-106.4 L203.1,-99.5Z M65.0,-16.5 L55.9,-91.6 L44.1,-118.9 L92.5,-147.0 L92.1,-16.2 L65.0,-16.5Z M129.5,28.5 L128.6,121.0 L86.6,120.7 L87.5,28.2 L129.5,28.5Z M155.3,-86.0 L154.0,-15.7 L92.1,-16.2 L93.2,-86.5 L155.3,-86.0Z"/><path class="lot" d="M171.4,29.0 L170.5,121.5 L128.6,121.0 L129.5,28.5 L171.4,29.0Z" pathLength="1"/></svg><span class="vtag">0.18 acres</span></div>
+      <span class="cat"><i></i>Rezoning</span>
+      <h3>Rezoning Ordinance: 829 Third Street R-1 Single Family Residence District to R-2 Two-Family Res…</h3>
+      <span class="ft"><span>Menasha · Nov 10</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/grand-chute-se-08-2026.html" style="--c:#1D8A7A"><div class="vis plan-vis"><svg class="plan" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M182.3,119.9 L179.7,55.0 L201.9,69.1 L203.9,119.0 L182.3,119.9Z M366.8,-71.6 L369.2,119.4 L126.7,129.2 L123.7,122.3 L362.1,112.6 L359.6,-128.3 L366.1,-130.4 L366.8,-71.6Z M179.7,55.0 L182.3,119.9 L162.0,120.7 L158.8,41.7 L179.7,55.0Z M166.7,183.9 L138.9,185.0 L138.6,135.8 L163.9,134.8 L166.7,183.9Z M368.7,126.9 L129.8,136.1 L126.7,129.2 L369.2,119.4 L368.7,126.9Z M188.3,175.2 L188.6,183.1 L166.7,183.9 L163.9,134.8 L186.6,133.9 L188.3,175.2Z"/><path class="lot" d="M158.8,41.7 L162.0,120.7 L141.7,121.5 L138.0,28.5 L158.8,41.7Z" pathLength="1"/></svg><span class="vtag">0.87 acres</span></div>
+      <span class="cat"><i></i>Permit &amp; site plan</span>
+      <h3>Special Exception Permit SE-08-2026 requested by Jason Lind, 3580 W Capitol Drive…</h3>
+      <span class="ft"><span>Grand Chute · Nov 5</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/appleton-26-1263.html" style="--c:#E0A82E"><div class="vis plan-vis"><svg class="plan" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M358.3,-111.6 L373.3,-111.5 L373.2,-77.3 L380.2,-70.6 L491.7,-69.2 L491.6,-55.8 L425.5,-56.6 L423.1,-55.1 L388.1,-55.4 L368.2,-42.6 L362.9,-30.3 L356.3,-18.8 L343.9,-3.1 L342.7,-4.2 L332.1,5.7 L284.9,37.1 L226.7,74.2 L226.4,128.0 L216.3,129.9 L216.6,80.6 L32.3,199.7 L24.3,206.9 L17.3,215.1 L11.8,224.3 L9.5,229.2 L6.3,239.4 L4.5,250.1 L4.3,273.2 L7.4,284.0 L9.4,284.0 L9.4,288.4 L7.9,288.4 L7.9,294.2 L7.2,294.2 L7.1,301.3 L10.7,304.6 L183.6,307.9 L183.6,319.0 L55.7,316.7 L56.1,386.8 L59.3,386.9 L59.4,397.3 L49.4,397.1 L49.4,393.7 L12.4,393.1 L16.4,427.8 L30.5,443.2 L140.8,467.4 L220.4,474.9 L220.5,484.3 L149.0,475.5 L99.0,465.7 L21.0,443.1 L6.0,420.8 L-3.1,420.9 L-3.1,357.7 L-14.3,357.6 L-14.8,322.2 L-43.8,321.9 L-46.0,315.3 L-64.7,315.2 L-64.6,301.3 L-16.7,301.5 L-9.7,294.6 L-8.8,192.5 L11.8,192.8 L92.3,140.9 L92.7,94.4 L91.4,85.9 L102.8,86.2 L102.5,128.3 L103.5,130.7 L105.5,131.6 L107.6,131.1 L169.2,91.2 L174.7,84.6 L177.5,76.4 L178.7,38.7 L178.2,35.8 L176.8,33.2 L174.6,31.1 L170.5,29.6 L192.6,30.2 L190.1,34.2 L188.8,38.7 L188.1,65.1 L189.0,67.8 L191.8,70.9 L195.7,72.3 L198.5,72.2 L201.1,71.1 L316.7,-4.0 L326.1,-12.2 L334.5,-21.5 L341.9,-31.7 L347.8,-42.4 L348.3,-47.0 L347.9,-49.4 L346.1,-53.7 L344.6,-55.6 L338.7,-59.4 L331.8,-59.8 L327.3,-58.1 L197.4,25.6 L194.6,21.3 L270.4,-27.4 L267.6,-31.7 L312.8,-60.7 L266.4,-61.9 L266.4,-66.8 L268.6,-66.8 L268.7,-72.0 L348.3,-70.2 L353.3,-71.8 L355.9,-74.8 L356.7,-77.3 L356.6,-111.6 L358.3,-111.6Z M184.5,129.4 L183.6,307.9 L12.0,304.7 L10.7,304.6 L7.1,301.3 L7.2,294.2 L7.9,294.2 L7.9,288.4 L9.4,288.4 L9.4,284.0 L7.4,284.0 L4.3,273.2 L4.3,255.5 L5.2,244.7 L7.7,234.2 L11.8,224.3 L17.3,215.1 L24.3,206.9 L36.7,196.6 L184.7,100.8 L184.5,129.4Z"/><path class="lot" d="M178.6,40.2 L177.5,76.4 L176.0,82.0 L173.2,87.0 L166.8,93.0 L122.6,121.5 L122.9,90.9 L121.4,90.9 L122.1,59.7 L126.8,59.8 L127.6,28.5 L172.0,29.9 L174.6,31.1 L176.8,33.2 L178.2,35.8 L178.6,40.2Z" pathLength="1"/></svg><span class="vtag">3.26 acres</span></div>
+      <span class="cat"><i></i>Rezoning</span>
+      <h3>2320 South Memorial Drive</h3>
+      <span class="ft"><span>Appleton · Oct 21</span><span class="pill done">Passed</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card" href="items/little-chute-lit-261019pc-6.html" style="--c:#1D8A7A"><div class="vis plan-vis"><svg class="plan" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M283.3,62.3 L285.1,123.8 L208.9,122.0 L209.3,93.9 L208.5,62.0 L283.3,62.3Z M286.9,140.8 L286.6,183.2 L214.9,182.7 L215.2,139.0 L286.9,140.8Z M8.3,133.9 L7.4,246.1 L8.1,247.9 L10.0,248.7 L77.9,250.3 L78.7,135.6 L94.1,136.0 L93.2,250.7 L162.5,251.9 L163.8,249.7 L164.6,137.7 L179.9,138.1 L179.1,250.9 L177.6,256.9 L174.8,261.5 L170.1,265.3 L161.0,267.7 L9.6,264.1 L0.6,261.5 L-5.3,255.5 L-7.8,248.2 L-7.1,133.5 L8.3,133.9Z M111.0,-91.8 L207.4,-56.4 L207.1,-1.8 L209.3,93.9 L208.9,122.0 L192.0,121.5 L192.4,94.3 L190.3,5.6 L190.4,-44.6 L94.5,-79.3 L69.7,-86.5 L44.6,-92.0 L43.6,117.8 L26.7,117.4 L27.7,-94.7 L-3.5,-97.5 L-40.4,-98.2 L-40.3,-115.1 L3.2,-114.1 L42.9,-109.6 L70.5,-104.0 L111.0,-91.8Z M215.2,139.0 L215.0,155.0 L179.8,154.7 L179.9,138.1 L215.2,139.0Z M-382.0,115.7 L297.6,132.7 L292.5,810.1 L-387.7,797.8 L-382.0,115.7Z M297.6,124.4 L297.6,132.7 L-382.0,115.7 L-381.9,107.2 L297.6,124.4Z"/><path class="lot" d="M190.9,30.6 L192.4,94.3 L192.0,121.5 L107.6,119.4 L108.1,28.5 L190.9,30.6Z" pathLength="1"/></svg><span class="vtag">2.66 acres</span></div>
+      <span class="cat"><i></i>Permit &amp; site plan</span>
+      <h3>Discussion/Action: Conditional Use Permit, Sterile Solutions by Smith (2001 American Drive)</h3>
+      <span class="ft"><span>Little Chute · Oct 19</span><span class="pill open">On agenda</span></span>
+      <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card more" href="items/"><span class="go">→</span><b>Browse all 464 items</b>
     <span class="ap-link">Search and filter</span></a></div>
 </section>
 
@@ -1220,22 +1274,176 @@ window.addEventListener('load', () => {
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   const style = () => 'https://tiles.openfreemap.org/styles/' + (dark() ? 'dark' : 'positron');
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const map = new maplibregl.Map({container: el, style: style(), center: [pts[0].lon, pts[0].lat], zoom: 11,
-    cooperativeGestures: true, attributionControl: {compact: true}});
+  // 3D: the map tilts, each item stands up as a column in its topic colour, and real buildings rise once you zoom in.
+  // Phones that ask for less motion or have little memory get the tilt without the animation or the buildings.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lite = reduce || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency || 8) <= 2;
+  const TILT = {pitch: 45, bearing: -12};
+  let map;
+  try {
+    map = new maplibregl.Map({container: el, style: style(), center: [pts[0].lon, pts[0].lat], zoom: 11, maxPitch: 70,
+      cooperativeGestures: true, attributionControl: {compact: true}, fadeDuration: lite ? 0 : 300});
+  } catch (e) { el.closest('.livemap')?.classList.add('nomap'); return; }   // no WebGL: leave the panel's fallback showing
   map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
-  const b = new maplibregl.LngLatBounds();
-  pts.forEach(p => {
-    b.extend([p.lon, p.lat]);
-    const pin = document.createElement('button');
-    pin.type = 'button'; pin.className = 'zr-pin' + (p.top ? ' top' : ''); pin.style.setProperty('--c', p.c);
-    pin.setAttribute('aria-label', p.k + ': ' + p.t + ', ' + p.w);
-    const pop = new maplibregl.Popup({offset: 14, closeButton: false, maxWidth: '280px'}).setHTML(
-      '<span class="k"><span class="sw" style="--sw:' + p.c + '"></span>' + esc(p.k) + '</span><b>' + esc(p.t) + '</b><span class="t">' +
-      esc(p.w) + '</span><a href="' + ROOT + 'items/' + p.id + '.html">Details</a>');
-    new maplibregl.Marker({element: pin}).setLngLat([p.lon, p.lat]).setPopup(pop).addTo(map);
-  });
+
+  // a toggle between the tilted view and the flat one
+  const ctl = document.createElement('div'); ctl.className = 'maplibregl-ctrl maplibregl-ctrl-group lm-dim';
+  const flip = document.createElement('button'); flip.type = 'button'; flip.textContent = '2D';
+  flip.setAttribute('aria-label', 'Switch to a flat map');
+  flip.onclick = () => {
+    const flat = map.getPitch() > 5, to = flat ? {pitch: 0, bearing: 0} : TILT;
+    reduce ? map.jumpTo(to) : map.easeTo({...to, duration: 900});
+    flip.textContent = flat ? '3D' : '2D'; flip.setAttribute('aria-label', flat ? 'Switch to a 3D map' : 'Switch to a flat map');
+  };
+  ctl.appendChild(flip);
+  map.addControl({onAdd: () => ctl, onRemove: () => ctl.remove()}, 'top-right');
+
+  // Overview: only the issue's top stories stand up, as square columns; everything else is a small flat dot, so height
+  // means "this one matters". A shape on a map has a fixed size on the ground and doubles on screen with each zoom
+  // step, so each half-step of zoom gets its own set of columns, half as big per full step, settling lower as you
+  // near street level. Street level: the item's real lot is drawn as a tinted outline (from the state's parcel map,
+  // where the lot could be confirmed), and for a permit or rezoning the buildings on that lot take its colour. An item
+  // with no confirmed lot gets the nearest building, or failing that a house-sized block.
+  const square = (p, r) => {
+    const k = 1 / 111320, kx = k / Math.cos(p.lat * Math.PI / 180), out = [];
+    for (let n = 0; n <= 4; n++) { const a = (n % 4) * Math.PI / 2 + Math.PI / 4; out.push([p.lon + Math.cos(a) * r * kx, p.lat + Math.sin(a) * r * k]); }
+    return [out];
+  };
+  const dots = {type: 'FeatureCollection', features: pts.map((p, n) => ({type: 'Feature', id: n,
+    properties: {n, c: p.c, top: p.top ? 1 : 0}, geometry: {type: 'Point', coordinates: [p.lon, p.lat]}}))};
+  const STREET = 13.5, TIERS = [];
+  const TOP_H = {10: 1800, 10.5: 1270, 11: 900, 11.5: 640, 12: 400, 12.5: 200, 13: 90};   // metres, by zoom
+  for (let z = 10; z < STREET; z += .5) TIERS.push({id: 'zr-col-' + z * 10, min: z === 10 ? 0 : z, max: z + .5,
+    data: {type: 'FeatureCollection', features: pts.flatMap((p, n) => p.top ? [{type: 'Feature', id: n,
+      properties: {n, c: p.c, h: TOP_H[z]}, geometry: {type: 'Polygon', coordinates: square(p, 150 * 2 ** (11 - z))}}] : [])}});
+  const blocks = {type: 'FeatureCollection', features: pts.flatMap((p, n) => p.lot ? [] : [{type: 'Feature', id: n,
+    properties: {n, c: p.c, h: p.top ? 11 : 7}, geometry: {type: 'Polygon', coordinates: square(p, p.top ? 11 : 8)}}])};
+  const lots = {type: 'FeatureCollection', features: pts.flatMap((p, n) => p.lot ? [{type: 'Feature', id: n,
+    properties: {n, c: p.c}, geometry: {type: 'Polygon', coordinates: p.lot}}] : [])};
+  const HIT = ['zr-hit', 'zr-lot'];
+  const COLS = [...TIERS.map(t => t.id), 'zr-block', 'zr-match'], HEIGHT = ['get', 'h'];
+  let grown = lite;
+
+  // find the buildings each item is about, from the map's own building outlines, only for items about a building (a
+  // permit, a rezoning); land items (subdivisions, annexations, land deals) never claim a house. With a confirmed lot:
+  // every building standing on it. Without one: addresses sit on the street in front of the lot, so the closest
+  // building within 20 m.
+  const NEAR = 20;
+  const gap = (p, ring) => {   // metres from the point to the outline, 0 when inside
+    const k = 111320, kx = k * Math.cos(p.lat * Math.PI / 180);
+    if (inside(p.lon, p.lat, ring)) return 0;
+    let best = Infinity;
+    for (let i = 0; i < ring.length - 1; i++) {
+      const ax = (ring[i][0] - p.lon) * kx, ay = (ring[i][1] - p.lat) * k, bx = (ring[i + 1][0] - p.lon) * kx, by = (ring[i + 1][1] - p.lat) * k;
+      const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+      best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+    }
+    return best;
+  };
+  const inside = (x, y, ring) => { let o = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) o = !o;
+    }
+    return o; };
+  const grow1 = (ring, f) => { const cx = ring.reduce((a, q) => a + q[0], 0) / ring.length, cy = ring.reduce((a, q) => a + q[1], 0) / ring.length;
+    return ring.map(([x, y]) => [cx + (x - cx) * f, cy + (y - cy) * f]); };   // a hair larger, so it sits cleanly over the grey one
+  let matchedKey = '';
+  const match = () => {
+    if (lite || map.getZoom() < STREET || !map.getSource('zr-match')) return;
+    const view = map.getBounds(), here = pts.map((p, n) => [p, n]).filter(([p]) => p.b && view.contains([p.lon, p.lat]));
+    if (!here.length) return;
+    const best = new Map(), onLot = [];   // nearest: item -> [gap, ring, building properties]
+    const piece = (n, ring, bp) => ({type: 'Feature', properties: {n, c: pts[n].c, h: (bp.render_height || 6) + .4,
+      b: bp.render_min_height || 0}, geometry: {type: 'Polygon', coordinates: [grow1(ring, 1.03)]}});
+    for (const f of map.querySourceFeatures('openmaptiles', {sourceLayer: 'building'})) {
+      const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+      for (const poly of polys) {
+        const ring = poly[0], cx = ring.reduce((a, q) => a + q[0], 0) / ring.length, cy = ring.reduce((a, q) => a + q[1], 0) / ring.length;
+        for (const [p, n] of here) {
+          if (p.lot) { if (p.lot.some(r => inside(cx, cy, r))) onLot.push(piece(n, ring, f.properties)); continue; }
+          const d = gap(p, ring);
+          if (d <= NEAR && d < (best.get(n)?.[0] ?? Infinity)) best.set(n, [d, ring, f.properties]);
+        }
+      }
+    }
+    const found = [...onLot, ...[...best].map(([n, [, ring, bp]]) => piece(n, ring, bp))];
+    const ids = [...new Set(found.map(f => f.properties.n))];
+    const key = ids.sort((a, b) => a - b).join() + ':' + found.length;
+    if (key === matchedKey) return; matchedKey = key;
+    map.getSource('zr-match').setData({type: 'FeatureCollection', features: found});
+    map.setFilter('zr-block', ['!', ['in', ['get', 'n'], ['literal', ids]]]);   // a matched item needs no block of its own
+  };
+
+  const addLayers = () => {
+    if (map.getSource('zr-dots')) return;
+    matchedKey = '';
+    const below = map.getStyle().layers.find(l => l.type === 'symbol')?.id;   // keep place names on top
+    const ink = dark() ? '#232a2c' : '#dde2df';
+    if (!lite && map.getSource('openmaptiles')) map.addLayer({id: 'zr-bldg', type: 'fill-extrusion', source: 'openmaptiles',
+      'source-layer': 'building', minzoom: STREET, paint: {'fill-extrusion-color': ink, 'fill-extrusion-opacity': .75,
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], STREET, 0, 15, ['coalesce', ['get', 'render_height'], 6]],
+        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0]}}, below);
+    map.addSource('zr-dots', {type: 'geojson', data: dots});
+    map.addLayer({id: 'zr-glow', type: 'circle', source: 'zr-dots', filter: ['==', ['get', 'top'], 1], maxzoom: STREET, paint: {
+      'circle-color': ['get', 'c'], 'circle-blur': .9, 'circle-pitch-alignment': 'map', 'circle-opacity': .28,
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 6, 13, 12]}}, below);
+    // the real lots: a thin tinted slab with a crisp outline in the topic colour, fading in as you approach street level
+    map.addSource('zr-lot', {type: 'geojson', data: lots});
+    map.addLayer({id: 'zr-lot', type: 'fill-extrusion', source: 'zr-lot', minzoom: 12, paint: {'fill-extrusion-color': ['get', 'c'],
+      'fill-extrusion-height': 1.2, 'fill-extrusion-vertical-gradient': false,
+      'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 12.8, dark() ? .3 : .26]}}, below);
+    map.addLayer({id: 'zr-lot-line', type: 'line', source: 'zr-lot', minzoom: 12, layout: {'line-join': 'round'}, paint: {
+      'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 12, .8, 16, 2.4],
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 12.8, .95]}}, below);
+    // every other item: a small flat dot with a thin outline, gone once street level takes over
+    map.addLayer({id: 'zr-dot', type: 'circle', source: 'zr-dots', filter: ['==', ['get', 'top'], 0], maxzoom: STREET, paint: {
+      'circle-color': ['get', 'c'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2.6, 13, 4.5],
+      'circle-stroke-width': 1.25, 'circle-stroke-color': dark() ? '#121516' : '#ffffff', 'circle-opacity': .9}});
+    const solid = (id, min, max, extra = {}) => map.addLayer({id, type: 'fill-extrusion', source: id, minzoom: min, maxzoom: max, paint: {
+      'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-opacity': .95, 'fill-extrusion-vertical-gradient': false,
+      'fill-extrusion-height': grown ? HEIGHT : 0, 'fill-extrusion-height-transition': {duration: 1400, delay: 150}, ...extra}}, below);
+    for (const t of TIERS) { map.addSource(t.id, {type: 'geojson', data: t.data}); solid(t.id, t.min, t.max); }
+    map.addSource('zr-block', {type: 'geojson', data: blocks}); solid('zr-block', STREET, 24);
+    map.addSource('zr-match', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
+    solid('zr-match', STREET, 24, {'fill-extrusion-base': ['get', 'b'],
+      'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], STREET, 0, 15, HEIGHT]});   // rises with the grey buildings
+    // an invisible, finger-sized target on each item so small shapes are still easy to tap
+    map.addLayer({id: 'zr-hit', type: 'circle', source: 'zr-dots', paint: {'circle-radius': 18, 'circle-opacity': .01}});
+  };
+  const grow = () => { if (grown) return; grown = true; COLS.filter(id => id !== 'zr-match').forEach(id => map.setPaintProperty(id, 'fill-extrusion-height', HEIGHT)); };
+  map.on('idle', match);
+
+  const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend([p.lon, p.lat]));
   map.fitBounds(b, {padding: {top: 70, bottom: 60, left: 40, right: 40}, maxZoom: 14, duration: 0});
-  map.on('load', () => el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
+
+  const pop = new maplibregl.Popup({offset: 14, anchor: 'top', closeButton: false, maxWidth: '280px'})   // below the column, never over it;
+  const open = e => {
+    const f = map.queryRenderedFeatures(e.point, {layers: [...HIT, ...COLS]})[0]; if (!f) return;
+    const p = pts[f.properties.n], key = q => q.lat.toFixed(4) + ',' + q.lon.toFixed(4);
+    const here = pts.filter(q => key(q) === key(p)).slice(0, 4);   // items on the same parcel share one shape
+    pop.setLngLat([p.lon, p.lat]).setHTML(here.map(q =>
+      '<span class="k"><span class="sw" style="--sw:' + q.c + '"></span>' + esc(q.k) + '</span><b>' + esc(q.t) + '</b><span class="t">' +
+      esc(q.w) + '</span><a href="' + ROOT + 'items/' + q.id + '.html">Details</a>').join('<hr>')).addTo(map);
+    if (map.getZoom() < 13.5) {   // from the overview, glide down to street level beside the item
+      const to = {center: [p.lon, p.lat], zoom: 15.4, pitch: 60, bearing: map.getBearing() - 12, offset: [0, -el.clientHeight * .12]};  // column high in the frame, card below
+      reduce ? map.jumpTo(to) : map.flyTo({...to, duration: 1800, essential: false});
+      flip.textContent = '2D';
+    }
+  };
+  map.on('click', open);
+  map.on('mousemove', e => { map.getCanvas().style.cursor =
+    map.queryRenderedFeatures(e.point, {layers: [...HIT, ...COLS]}).length ? 'pointer' : ''; });
+
+  map.on('style.load', addLayers);   // runs again after the light/dark switch replaces the style
+  map.once('load', () => {
+    el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+    const to = {...TILT, zoom: map.getZoom() + .2};
+    if (lite) { map.jumpTo(to); return; }
+    // the one entrance: tilt once the map is on screen, and let the columns rise with it
+    new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect();
+      map.easeTo({...to, duration: 2200}); setTimeout(grow, 500); }, {threshold: .35}).observe(el);
+  });
   document.addEventListener('zr-theme', () => map.setStyle(style()));
 });
 </script>
