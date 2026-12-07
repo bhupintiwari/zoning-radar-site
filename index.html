@@ -906,7 +906,52 @@ main:has(.home) + .foot { margin-top:0 }
   .cc-in { grid-template-columns:minmax(0,1fr) }
   .cc-copy { max-width:640px }
 }
+/* section heads, the running totals, and the paired cards further down */
+.cc-h { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:28px }
+.cc-feat .cc-cards { margin-top:0 }
+.cc-stats { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); margin-top:16px; border:1px solid var(--hair); border-radius:16px; background:var(--surface) }
+.cc-stats div { display:flex; flex-direction:column; gap:8px; padding:24px 26px }
+.cc-stats div + div { border-left:1px solid var(--hair) }
+.cc-stats b { font-size:clamp(1.9rem, 3vw, 2.5rem); line-height:1; font-weight:620; letter-spacing:-.045em; font-variant-numeric:tabular-nums }
+.cc-stats span { color:var(--muted); font-size:14px }
+.cc-sec { max-width:1240px; margin:0 auto; padding:clamp(56px, 8vw, 96px) clamp(20px, 4vw, 32px) 0 }
+.cc-two { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px }
+.cc-card { display:flex; flex-direction:column; gap:10px; min-width:0; padding:28px; border:1px solid var(--hair); border-radius:16px; background:var(--surface) }
+.cc-card .n { font:500 12px/1 var(--mono); letter-spacing:.06em; color:var(--accent-ink) }
+.cc-card h3 { margin:2px 0 0; font-size:20px; line-height:1.25; letter-spacing:-.02em; font-weight:600; text-wrap:balance }
+.cc-card > p { margin:0; color:var(--muted); font-size:15px; line-height:1.55 }
+.cc-list { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:28px; margin-top:12px }
+.cc-list a { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 0; border-top:1px solid var(--hair);
+  color:var(--ink); text-decoration:none; font-size:14.5px; transition:color .15s }
+.cc-list a:hover { color:var(--accent-ink) }
+.cc-list a.zero { color:var(--muted) }
+.cc-list small { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+.cc-list i { display:inline-block; width:7px; height:7px; margin-right:10px; border-radius:2px; rotate:45deg; background:var(--c); vertical-align:1px }
+.cc-who { list-style:none; margin:12px 0 0; padding:0 }
+.cc-who li { display:flex; gap:14px; padding:16px 0; border-top:1px solid var(--hair); color:var(--muted); font-size:14.5px; line-height:1.5 }
+.cc-who li:last-child { padding-bottom:0 }
+.cc-who b { display:block; margin-bottom:2px; color:var(--ink); font-size:15px; font-weight:600 }
+.cc-who .ic2 { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--raise); color:var(--ink-2) }
+.cc-who .ic2 svg { width:18px; height:18px }
+.cc-pro { border-color:color-mix(in srgb, var(--accent) 30%, var(--hair)); background:color-mix(in srgb, var(--accent) 5%, var(--surface)) }
+.cc-alerts { list-style:none; display:grid; gap:8px; margin:8px 0 4px; padding:0 }
+.cc-alerts li { display:flex; align-items:center; gap:12px; min-width:0; padding:11px 14px; border:1px solid var(--hair); border-radius:12px; background:var(--surface) }
+.cc-alerts .ico { flex:none; display:grid; place-items:center; width:28px; height:28px; border-radius:8px; color:var(--c);
+  background:color-mix(in srgb, var(--c) 15%, transparent) } .cc-alerts .ico svg { width:14px; height:14px }
+.cc-alerts li > span:last-child { min-width:0 }
+.cc-alerts small { display:block; margin-bottom:3px; font:500 10.5px/1.2 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted) }
+.cc-alerts b { display:block; font-size:14px; font-weight:550; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.cc-pro .ap-ctas { margin-top:auto; padding-top:12px }
+.ap-gal-head h2.cc-h2 { font-size:clamp(1.9rem, 3.4vw, 2.7rem); line-height:1.08; letter-spacing:-.035em }
+.home .ap-gal-sec { padding-top:clamp(56px, 8vw, 96px) }
+.home .ap-cta { min-height:0; padding-top:clamp(96px, 13vw, 160px); padding-bottom:clamp(96px, 13vw, 160px); margin-top:clamp(56px, 8vw, 96px) }
+.home .ap-cta h2 { font-size:clamp(2.4rem, 5.2vw, 4.2rem) }
 @media (max-width: 960px) { .cc-cards { grid-template-columns:minmax(0,1fr) } }
+@media (max-width: 860px) {
+  .cc-two { grid-template-columns:minmax(0,1fr) }
+  .cc-stats div { padding:16px 14px; gap:6px } .cc-stats b { font-size:1.6rem } .cc-stats span { font-size:12.5px; line-height:1.35 }
+  .cc-card { padding:22px }
+}
 @media (max-width: 640px) {
   .cc-body { grid-template-columns:minmax(0,1fr) }
   .cc-side { flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid var(--hair); scrollbar-width:none }
@@ -1237,8 +1282,9 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
 </div>
 </section>
 
-<section class="cc-feat" aria-label="What Zoning Radar does">
-  <h2 class="cc-h2 rv">Built for the people who need to know first.</h2>
+<section class="cc-feat" aria-label="How Zoning Radar works">
+  <div class="cc-h rv"><h2 class="cc-h2">Every agenda, read for you.</h2>
+    <a class="ap-link" href="about/#how-it-works">How it works</a></div>
   <div class="cc-cards" data-stagger>
     <article><span class="n">01 / READ</span><h3>Every agenda, every month</h3>
       <p>10 municipalities post agendas on 10 different websites, many as PDFs. We read all of them for you.</p></article>
@@ -1247,79 +1293,11 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
     <article><span class="n">03 / MAPPED</span><h3>On the real lot</h3>
       <p>Each item is pinned to its parcel, so you can see exactly which land is changing and what's next to it.</p></article>
   </div>
-</section>
-
-<section class="ap-nums" aria-label="Zoning Radar in numbers"><div class="ap-num rv"><b data-count="464">464</b><span>land-use items tracked</span></div><div class="ap-num rv"><b data-count="10">10</b><span>municipalities watched</span></div><div class="ap-num rv"><b data-count="1">1</b><span>issue published</span></div></section>
-
-<section class="ap-grid">
-  <article class="ap-tile ap-full rv">
-    <div class="ap-copy"><p class="ap-k">The latest issue</p><h2 class="ap-full-h">December 2026</h2>
-      <div class="ap-ctas"><a class="btn primary" href="fox-cities/2026-12.html">Read the issue</a><a class="ap-link" href="issues/">All issues</a></div></div>
-    <div class="ap-latest"><ul class="rows"><li class="row"><div>
-  <h3><span class="sw" style="--sw:#475467" title="Code change"></span><a href="items/calumet-county-cal-261102-2344-17.html">Ordinance 2026-06 ordinance to amend Chapter 82</a></h3>
-  <p class="sub">zoning code</p>
-  <p class="meta">Code change · Calumet County · Nov 2, 2026 · County Board</p></div>
-  <span class="pill open">On agenda</span></li><li class="row"><div>
-  <h3><span class="sw" style="--sw:#475467" title="Code change"></span><a href="items/little-chute-lit-261109pc-7.html">Discussion/Action: Zoning Code Update, Section 44-395 Swimming Pools</a></h3>
-  
-  <p class="meta">Code change · Little Chute · Nov 9, 2026 · Plan Commission</p></div>
-  <span class="pill open">On agenda</span></li><li class="row"><div>
-  <h3><span class="sw" style="--sw:#475467" title="Code change"></span><a href="items/fox-crossing-fox-261118-1.html">Zoning Ordinance Update</a></h3>
-  
-  <p class="meta">Code change · Fox Crossing · Nov 18, 2026 · Planning Commission</p></div>
-  <span class="pill open">On agenda</span></li><li class="row"><div>
-  <h3><span class="sw" style="--sw:#B42318" title="Moratorium"></span><a href="items/appleton-26-1443.html">Data center moratorium</a></h3>
-  <p class="sub">Temporary, 12 months</p>
-  <p class="meta">Moratorium · Appleton · Nov 18, 2026 · Common Council</p></div>
-  <span class="pill done">Passed</span></li><li class="row"><div>
-  <h3><span class="sw" style="--sw:#475467" title="Code change"></span><a href="items/appleton-26-1328.html">Repeal and recreate Chapter 17 Subdivisions of the Municipal Code</a></h3>
-  
-  <p class="meta">Code change · Appleton · Nov 18, 2026 · Common Council</p></div>
-  <span class="pill done">Passed</span></li><li class="row"><div>
-  <h3><span class="sw" style="--sw:#1F6FB2" title="Land deal"></span><a href="items/grand-chute-gra-261117-15.html">An amendment to the Offer to Purchase from FORE Real Estate Holdings, LLC,…</a></h3>
-  
-  <p class="meta">Land deal · Grand Chute · Nov 17, 2026 · Town Board</p></div>
-  <span class="pill open">On agenda</span></li></ul></div></article>
-  <article class="ap-tile ap-full rv">
-    <div class="ap-copy"><p class="ap-k">How it works</p><h2 class="ap-full-h">Every agenda. <span class="hl">One email.</span></h2>
-      <p>We read the plan commission, council, village and county board agendas, pull out what changes the land, and send it in plain English.</p>
-      <div class="ap-ctas"><a class="btn primary" href="#subscribe">Subscribe, free</a><a class="ap-link" href="about/#how-it-works">How it works</a></div></div>
-    <div class="ap-art ap-flow" data-m>
-      <div><div class="ap-docs"><div class="ap-doc" style="--r:-14deg;--x:-46px"><b>Appleton</b><small>PLAN COMMISSION · AGENDA</small><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ap-doc" style="--r:-5deg;--x:-16px"><b>Grand Chute</b><small>PLAN COMMISSION · AGENDA</small><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ap-doc" style="--r:5deg;--x:16px"><b>Menasha</b><small>PLAN COMMISSION · AGENDA</small><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ap-doc" style="--r:14deg;--x:46px"><b>Kaukauna</b><small>PLAN COMMISSION · AGENDA</small><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Every agenda, collected<small>10 municipalities, every month</small></h3></div>
-      <div><div class="ap-sort"><span style="--c:#B42318;--x:-120"><i></i>Moratorium</span><span style="--c:#E0A82E;--x:140"><i></i>Rezoning</span><span style="--c:#6E56CF;--x:-90"><i></i>Annexation</span><span style="--c:#1F6FB2;--x:110"><i></i>Land deal</span><span style="--c:#1D8A7A;--x:-60"><i></i>Permit &amp; site plan</span></div><h3>Only what changes the land<small>Sorted, merged and ranked</small></h3></div>
-      <div><div class="ap-mail"><div class="hd"><svg class="mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="zrg" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="42" y2="0"><stop offset="0" stop-color="var(--brand-a)"/><stop offset="1" stop-color="var(--brand-b)"/></linearGradient></defs><rect x="6" y="7" width="36" height="9" rx="2.5" fill="url(#zrg)"/><rect x="6" y="32" width="36" height="9" rx="2.5" fill="url(#zrg)"/><path d="M36 16 12 32" stroke="url(#zrg)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="19" width="10" height="10" rx="2" fill="var(--brand-lot)"/><rect x="26" y="19" width="10" height="10" rx="2" fill="var(--brand-b)"/></svg>Zoning Radar</div><p style="--c:#E07A5F"><i></i><span>Appleton Public Arts Committee &amp; Appleton Housing Authorit<small>Appleton · Housing</small></span></p><p style="--c:#1F6FB2"><i></i><span>Development Agreement with Canyon Ridge, LLC.<small>Appleton · Land deal</small></span></p><p style="--c:#1D8A7A"><i></i><span>Special Exception Permit SE-10-2026 requested by Jones Sig<small>Grand Chute · Permit &amp; site plan</small></span></p></div><h3>One clear email<small>With a map and the official record</small></h3></div>
-    </div>
-  </article>
-  <article class="ap-tile rv">
-    <div class="ap-copy"><p class="ap-k">Who it's for</p><h2>For the people who need to know first.</h2>
-      <p>A project is easiest to act on while it's still on an agenda.</p>
-      <div class="ap-ctas"><a class="ap-link" href="about/">About Zoning Radar</a></div></div>
-    <div class="ap-art"><div class="ap-who">
-      <div><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4l14 3M4 7h16M8 7v4M18 7v5"/><path d="M16 12h4v3h-4zM2 21h8"/></svg></span><span><b>Builders and developers</b><span>See parcels rezoned, platted or sold, and who's applying.</span></span></div>
-      <div><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg></span><span><b>Realtors and brokers</b><span>Know what's coming to a neighborhood before clients ask.</span></span></div>
-      <div><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4.2 4 1.9 4.5 4.8"/></svg></span><span><b>Neighbors and associations</b><span>Hear about a hearing in time to show up.</span></span></div>
-    </div></div>
-  </article>
-  <article class="ap-tile ap-dark rv">
-    <div class="ap-copy"><p class="ap-k">Radar Pro · coming 2027</p><h2>Know first.<br>Not weeks later.</h2>
-      <p>Alerts within a day of an agenda posting, address watching and exports.</p>
-      <div class="ap-ctas"><a class="btn primary" href="pro/">Join the waitlist</a><a class="ap-link" href="pro/#compare">Compare plans</a></div></div>
-    <div class="ap-art"><div class="ap-alerts"><span class="ap-live">Live alerts</span><div class="ap-alert" style="--c:#E07A5F"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Housing · Appleton</small><b>Appleton Public Arts Committee &amp; Appleton Housing Authority Appointments</b></span></div><div class="ap-alert" style="--c:#1F6FB2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Land deal · Appleton</small><b>Development Agreement with Canyon Ridge, LLC.</b></span></div><div class="ap-alert" style="--c:#1D8A7A"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Permit &amp; site plan · Grand Chute</small><b>Special Exception Permit SE-10-2026 requested by Jones Sign Company, Inc., 3255 N.…</b></span></div></div></div>
-  </article>
-  <article class="ap-tile rv">
-    <div class="ap-copy"><p class="ap-k">By municipality</p><h2>Ten towns. <span class="hl">One page.</span></h2>
-      <p>Every item from every agenda we read, filed under the place it happens.</p></div>
-    <div class="ap-art"><div class="ap-cloud"><a href="items/?town=Appleton">Appleton<small>98</small></a><a href="items/?town=Grand Chute">Grand Chute<small>72</small></a><a href="items/?town=Menasha">Menasha<small>55</small></a><a class=zero href="items/?town=Kaukauna">Kaukauna<small>0</small></a><a href="items/?town=Fox Crossing">Fox Crossing<small>17</small></a><a href="items/?town=Little Chute">Little Chute<small>60</small></a><a href="items/?town=Kimberly">Kimberly<small>48</small></a><a href="items/?town=Harrison">Harrison<small>69</small></a><a href="items/?town=Combined Locks">Combined Locks<small>15</small></a><a href="items/?town=Calumet County">Calumet County<small>30</small></a></div></div>
-  </article>
-  <article class="ap-tile rv">
-    <div class="ap-copy"><p class="ap-k">By topic</p><h2>Rezonings to <span class="hl">land deals.</span></h2>
-      <p>11 kinds of land-use item, sorted so you can follow the ones you care about.</p></div>
-    <div class="ap-art"><div class="ap-cloud"><a href="items/?topic=subdivision" style="--c:#6E8B3D"><i></i>Subdivision<small>90</small></a><a href="items/?topic=land-deals-development-agreements" style="--c:#1F6FB2"><i></i>Land deal<small>71</small></a><a href="items/?topic=permits-site-plans" style="--c:#1D8A7A"><i></i>Permit &amp; site plan<small>66</small></a><a href="items/?topic=zoning-code-change" style="--c:#475467"><i></i>Code change<small>40</small></a><a href="items/?topic=right-of-way-easement" style="--c:#8D8A84"><i></i>Right-of-way<small>19</small></a><a href="items/?topic=rezoning" style="--c:#E0A82E"><i></i>Rezoning<small>15</small></a><a href="items/?topic=special-district-overlay" style="--c:#A0527D"><i></i>Special district<small>10</small></a><a href="items/?topic=annexation" style="--c:#6E56CF"><i></i>Annexation<small>9</small></a><a href="items/?topic=housing-funding-policy" style="--c:#E07A5F"><i></i>Housing<small>8</small></a><a href="items/?topic=moratorium" style="--c:#B42318"><i></i>Moratorium<small>2</small></a><a href="items/?topic=other-development" style="--c:#A3A09A"><i></i>Other<small>134</small></a></div></div>
-  </article>
+  <div class="cc-stats rv"><div><b data-count="464">464</b><span>land-use items tracked</span></div><div><b data-count="10">10</b><span>municipalities watched</span></div><div><b data-count="1">1</b><span>issue published</span></div></div>
 </section>
 
 <section class="ap-gal-sec" aria-label="Recent agenda items">
-  <div class="wrap ap-gal-head rv"><h2>Fresh off<br>the agendas.</h2>
+  <div class="wrap ap-gal-head rv"><h2 class="cc-h2">Fresh off the agendas.</h2>
     <div class="ap-gal-nav"><button type="button" data-gal-prev aria-label="Previous items"><svg style="rotate:90deg" class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" data-gal-next aria-label="More items"><svg style="rotate:-90deg" class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   <div class="ap-gal" data-gal data-stagger><a class="ap-card" href="items/grand-chute-se-10-2026.html" style="--c:#1D8A7A"><div class="vis plan-vis"><svg class="plan" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M179.4,28.5 L179.6,282.1 L47.9,280.5 L48.0,271.3 L138.5,275.4 L169.1,276.3 L174.3,271.2 L175.9,254.2 L175.9,204.4 L124.3,204.5 L124.3,197.8 L124.7,195.6 L126.7,192.7 L128.7,191.6 L130.9,191.2 L134.2,192.1 L136.0,193.5 L137.2,195.6 L137.6,197.8 L175.8,197.8 L175.8,28.5 L179.4,28.5Z M179.4,28.5 L179.6,282.1 L47.9,280.5 L47.9,281.8 L-38.0,279.5 L-37.7,273.4 L-28.1,272.5 L-18.4,272.7 L1.7,271.8 L1.7,270.0 L48.0,271.3 L138.5,275.4 L169.1,276.3 L174.3,271.2 L175.9,254.2 L175.9,204.4 L124.3,204.5 L124.3,197.8 L124.7,195.6 L126.7,192.7 L128.7,191.6 L130.9,191.2 L133.2,191.6 L135.2,192.7 L136.7,194.5 L137.6,197.8 L175.8,197.8 L175.8,28.5 L179.4,28.5Z M183.2,272.5 L183.2,282.1 L179.6,282.1 L179.4,28.5 L183.0,28.5 L183.2,272.5Z M324.6,-8.3 L324.6,64.7 L183.1,63.0 L183.0,-21.0 L324.5,-19.3 L324.6,-8.3Z M179.4,28.5 L179.6,282.1 L-111.9,278.6 L-107.3,271.5 L-67.8,272.6 L-44.7,272.4 L-44.2,278.9 L-37.7,278.9 L-35.4,273.5 L-28.1,272.5 L-18.4,272.7 L1.7,271.8 L1.7,270.0 L48.0,271.3 L138.5,275.4 L169.1,276.3 L174.3,271.2 L175.9,254.2 L175.9,204.4 L124.3,204.5 L124.3,197.8 L124.7,195.6 L126.7,192.7 L128.7,191.6 L130.9,191.2 L133.2,191.6 L135.2,192.7 L136.7,194.5 L137.6,197.8 L175.8,197.8 L175.8,28.5 L179.4,28.5Z"/><path class="lot" d="M175.8,28.5 L175.8,121.5 L124.3,121.5 L124.2,28.7 L175.8,28.5Z" pathLength="1"/></svg><span class="vtag">8.99 acres</span></div>
@@ -1372,6 +1350,32 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
       <span class="ft"><span>Little Chute · Oct 19</span><span class="pill open">On agenda</span></span>
       <span class="go-r" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ap-card more" href="items/"><span class="go">→</span><b>Browse all 464 items</b>
     <span class="ap-link">Search and filter</span></a></div>
+</section>
+
+<section class="cc-sec" aria-label="Browse the archive">
+  <div class="cc-h rv"><h2 class="cc-h2">Find what's happening near you.</h2><a class="ap-link" href="items/">Browse all 464 items</a></div>
+  <div class="cc-two" data-stagger>
+    <article class="cc-card"><span class="n">BY MUNICIPALITY</span><h3>10 towns, one archive</h3>
+      <p>Every item we've read, filed under the place it happens.</p><nav class="cc-list" aria-label="Towns"><a href="items/?town=Appleton"><span>Appleton</span><small>98</small></a><a href="items/?town=Grand Chute"><span>Grand Chute</span><small>72</small></a><a href="items/?town=Menasha"><span>Menasha</span><small>55</small></a><a class=zero href="items/?town=Kaukauna"><span>Kaukauna</span><small>0</small></a><a href="items/?town=Fox Crossing"><span>Fox Crossing</span><small>17</small></a><a href="items/?town=Little Chute"><span>Little Chute</span><small>60</small></a><a href="items/?town=Kimberly"><span>Kimberly</span><small>48</small></a><a href="items/?town=Harrison"><span>Harrison</span><small>69</small></a><a href="items/?town=Combined Locks"><span>Combined Locks</span><small>15</small></a><a href="items/?town=Calumet County"><span>Calumet County</span><small>30</small></a></nav></article>
+    <article class="cc-card"><span class="n">BY TOPIC</span><h3>Rezonings to land deals</h3>
+      <p>11 kinds of land-use item, so you can follow the ones you care about.</p><nav class="cc-list cc-topics" aria-label="Topics"><a href="items/?topic=subdivision" style="--c:#6E8B3D"><span><i></i>Subdivision</span><small>90</small></a><a href="items/?topic=land-deals-development-agreements" style="--c:#1F6FB2"><span><i></i>Land deal</span><small>71</small></a><a href="items/?topic=permits-site-plans" style="--c:#1D8A7A"><span><i></i>Permit &amp; site plan</span><small>66</small></a><a href="items/?topic=zoning-code-change" style="--c:#475467"><span><i></i>Code change</span><small>40</small></a><a href="items/?topic=right-of-way-easement" style="--c:#8D8A84"><span><i></i>Right-of-way</span><small>19</small></a><a href="items/?topic=rezoning" style="--c:#E0A82E"><span><i></i>Rezoning</span><small>15</small></a><a href="items/?topic=special-district-overlay" style="--c:#A0527D"><span><i></i>Special district</span><small>10</small></a><a href="items/?topic=annexation" style="--c:#6E56CF"><span><i></i>Annexation</span><small>9</small></a><a href="items/?topic=housing-funding-policy" style="--c:#E07A5F"><span><i></i>Housing</span><small>8</small></a><a href="items/?topic=moratorium" style="--c:#B42318"><span><i></i>Moratorium</span><small>2</small></a><a href="items/?topic=other-development" style="--c:#A3A09A"><span><i></i>Other</span><small>134</small></a></nav></article>
+  </div>
+</section>
+
+<section class="cc-sec" aria-label="Who it's for">
+  <div class="cc-h rv"><h2 class="cc-h2">For anyone who acts on land.</h2><a class="ap-link" href="about/">About Zoning Radar</a></div>
+  <div class="cc-two" data-stagger>
+    <article class="cc-card"><span class="n">WHO IT'S FOR</span><h3>A project is easiest to act on while it's still on an agenda.</h3>
+      <ul class="cc-who">
+        <li><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4l14 3M4 7h16M8 7v4M18 7v5"/><path d="M16 12h4v3h-4zM2 21h8"/></svg></span><span><b>Builders and developers</b>See parcels rezoned, platted or sold, and who's applying.</span></li>
+        <li><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg></span><span><b>Realtors and brokers</b>Know what's coming to a neighborhood before clients ask.</span></li>
+        <li><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4.2 4 1.9 4.5 4.8"/></svg></span><span><b>Neighbors and associations</b>Hear about a hearing in time to show up.</span></li>
+      </ul></article>
+    <article class="cc-card cc-pro"><span class="n">RADAR PRO · COMING 2027</span><h3>Know first. Not weeks later.</h3>
+      <p>Alerts within a day of an agenda posting, address watching and exports.</p>
+      <ul class="cc-alerts"><li style="--c:#E07A5F"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Housing · Appleton</small><b>Appleton Public Arts Committee &amp; Appleton Housing Authority Appointments</b></span></li><li style="--c:#1F6FB2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Land deal · Appleton</small><b>Development Agreement with Canyon Ridge, LLC.</b></span></li><li style="--c:#1D8A7A"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><small>Permit &amp; site plan · Grand Chute</small><b>Special Exception Permit SE-10-2026 requested by Jones Sign Company, Inc., 3255 N.…</b></span></li></ul>
+      <div class="ap-ctas"><a class="btn primary" href="pro/">Join the waitlist</a><a class="ap-link" href="pro/#compare">Compare plans</a></div></article>
+  </div>
 </section>
 
 <section class="ap-cta" data-m>
