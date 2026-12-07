@@ -399,7 +399,7 @@ a.it-card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)
 .btn.ghost { border-color:var(--hair); color:var(--ink); background:var(--surface) } .btn.ghost:hover { border-color:var(--rule) }
 .ctas { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px } .center .ctas { justify-content:center }
 .tiles { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px }
-.tiles.four { grid-template-columns:repeat(4, minmax(0,1fr)) } .tiles.two { grid-template-columns:repeat(2, minmax(0,1fr)) }
+.tiles.four { grid-template-columns:repeat(4, minmax(0,1fr)) } .tiles.five { grid-template-columns:repeat(5, minmax(0,1fr)) } .tiles.two { grid-template-columns:repeat(2, minmax(0,1fr)) }
 .tile { position:relative; overflow:hidden; padding:26px; border-radius:20px; border:1px solid var(--hair); background:var(--surface);
   box-shadow:var(--shadow); transition:border-color .25s, translate .25s; color:inherit; text-decoration:none; display:block }
 .tile:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)); translate:0 -3px }
@@ -430,11 +430,11 @@ a.it-card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)
 .tiles > .rv:nth-child(2) { transition-delay:.06s } .tiles > .rv:nth-child(3) { transition-delay:.12s } .tiles > .rv:nth-child(4) { transition-delay:.18s }
 @media (max-width: 960px) {
   .phero.two-col .wrap { grid-template-columns:minmax(0,1fr); gap:36px }
-  .tiles, .tiles.four { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+  .tiles, .tiles.four, .tiles.five { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
 }
 @media (max-width: 640px) {
   .phero .wrap { padding-top:44px; padding-bottom:44px }
-  .tiles, .tiles.four, .tiles.two { grid-template-columns:minmax(0,1fr) }
+  .tiles, .tiles.four, .tiles.five, .tiles.two { grid-template-columns:minmax(0,1fr) }
   .psec { padding-top:68px }
   .statrow { grid-template-columns:minmax(0,1fr) } .statrow div + div { border-left:0; border-top:1px solid var(--hair) }
   .browse { padding-top:20px } .browse .find { margin-top:0 }
@@ -636,7 +636,7 @@ h1 { letter-spacing:-.032em }
 .statement h2 { font-size:clamp(1.9rem, 3.6vw, 2.9rem); max-width:24ch }
 .lede, .shead p, .statement p, .split > div > p, .pro-sec .head p { color:var(--muted); letter-spacing:-.011em }
 /* the second half of a headline in grey, not a colour gradient */
-.hl, .grad, .pro-hero .grad { background:none; -webkit-background-clip:initial; background-clip:initial; color:var(--muted) }
+.hl, .grad, .pro-hero .grad { background:none; -webkit-background-clip:initial; background-clip:initial; color:var(--accent-ink) }
 /* small labels: mono, grey */
 .kicker, .it-when, .issue-k, .step .num, .tile .num, .pro-sec .head .kicker, .cover .lbl, .alerts .label, .next-mtg .k,
 .mock-sponsor .k, .callout .k, .alert .k, .compare thead th, .livemap .maplibregl-popup-content .k {
@@ -737,6 +737,17 @@ details { color:var(--ink-2) }
 .fine { font-size:13px }
 .chip span { font-size:13px; padding:5px 11px; background:var(--tint) }
 .chip input:checked + span { background:var(--raise); border-color:var(--rule); color:var(--ink) }
+/* issue pages: each item's source links sit in one quiet row under it, not stacked in a third column */
+.page .item { grid-template-columns:minmax(0,1fr) auto; row-gap:8px; align-items:start }
+.page .item .it-status { padding-top:2px }
+.page .item .it-links { grid-column:1 / -1; flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px 18px; margin:0; padding:0 0 0 20px;
+  border-left:0; font-size:13.5px }
+.page .item .it-links .lk, .page .item .it-links summary { color:var(--muted); text-decoration:none; font-weight:500 }
+.page .item .it-links .lk:hover, .page .item .it-links summary:hover { color:var(--ink) }
+.page .item .it-links .ic { width:13px; height:13px }
+.page .item.expanded { grid-template-areas:none }
+/* the footer's big faded wordmark sat behind the link columns */
+.foot .wm-bg { display:none }
 /* the signup's Personalize panel: a compact card with aligned choices */
 .towns { margin:10px 0 10px }
 .towns summary { gap:6px; padding:4px 0; font-size:13.5px; color:var(--muted); font-weight:500 } .towns summary:hover { color:var(--ink) }
@@ -928,7 +939,7 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
     <h2>Sources</h2><div class="links"><a href="https://menashawi.portal.civicclerk.com/event/247/overview" target="_blank" rel="noopener">Meeting agenda<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     
     <div class="box"><h2>Follow Fox Cities development</h2>
-      <p>Items like this one, every month, in your inbox.</p><form class="sf" action="https://buttondown.com/api/emails/embed-subscribe/zoningradar" method="post" onsubmit="this.querySelector('button').textContent='Sending…'"><div class="signup"><label class="sr" for="email">Email address</label><input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></div><details class="towns" open><summary>Personalize <span>(optional)</span><svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="pz"><div><p class="pk">Your towns<span>Pick any</span></p><div class="chips"><label class="chip"><input type="checkbox" name="tag" value="Appleton"><span>Appleton</span></label><label class="chip"><input type="checkbox" name="tag" value="Grand Chute"><span>Grand Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Menasha" checked><span>Menasha</span></label><label class="chip"><input type="checkbox" name="tag" value="Kaukauna"><span>Kaukauna</span></label><label class="chip"><input type="checkbox" name="tag" value="Fox Crossing"><span>Fox Crossing</span></label><label class="chip"><input type="checkbox" name="tag" value="Little Chute"><span>Little Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Kimberly"><span>Kimberly</span></label><label class="chip"><input type="checkbox" name="tag" value="Harrison"><span>Harrison</span></label><label class="chip"><input type="checkbox" name="tag" value="Combined Locks"><span>Combined Locks</span></label><label class="chip"><input type="checkbox" name="tag" value="Calumet County"><span>Calumet County</span></label></div></div><div><p class="pk">You are<span>Pick one</span></p><div class="chips roles" role="radiogroup"><label class="chip"><input type="radio" name="tag" value="Role: Builder or developer"><span>Builder or developer</span></label><label class="chip"><input type="radio" name="tag" value="Role: Realtor or broker"><span>Realtor or broker</span></label><label class="chip"><input type="radio" name="tag" value="Role: Lender or title"><span>Lender or title</span></label><label class="chip"><input type="radio" name="tag" value="Role: Architect, engineer or surveyor"><span>Architect, engineer or surveyor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Neighbor"><span>Neighbor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Other"><span>Other</span></label></div></div><p class="fine">Your towns lead each email. You still get everything else.</p></div></details></form><p class="fine">Free. Unsubscribe anytime.</p></div>
+      <p>Items like this one, every month, in your inbox.</p><form class="sf" action="https://buttondown.com/api/emails/embed-subscribe/zoningradar" method="post" onsubmit="this.querySelector('button').textContent='Sending…'"><div class="signup"><label class="sr" for="email">Email address</label><input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></div><details class="towns"><summary>Personalize <span>(Menasha selected)</span><svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="pz"><div><p class="pk">Your towns<span>Pick any</span></p><div class="chips"><label class="chip"><input type="checkbox" name="tag" value="Appleton"><span>Appleton</span></label><label class="chip"><input type="checkbox" name="tag" value="Grand Chute"><span>Grand Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Menasha" checked><span>Menasha</span></label><label class="chip"><input type="checkbox" name="tag" value="Kaukauna"><span>Kaukauna</span></label><label class="chip"><input type="checkbox" name="tag" value="Fox Crossing"><span>Fox Crossing</span></label><label class="chip"><input type="checkbox" name="tag" value="Little Chute"><span>Little Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Kimberly"><span>Kimberly</span></label><label class="chip"><input type="checkbox" name="tag" value="Harrison"><span>Harrison</span></label><label class="chip"><input type="checkbox" name="tag" value="Combined Locks"><span>Combined Locks</span></label><label class="chip"><input type="checkbox" name="tag" value="Calumet County"><span>Calumet County</span></label></div></div><div><p class="pk">You are<span>Pick one</span></p><div class="chips roles" role="radiogroup"><label class="chip"><input type="radio" name="tag" value="Role: Builder or developer"><span>Builder or developer</span></label><label class="chip"><input type="radio" name="tag" value="Role: Realtor or broker"><span>Realtor or broker</span></label><label class="chip"><input type="radio" name="tag" value="Role: Lender or title"><span>Lender or title</span></label><label class="chip"><input type="radio" name="tag" value="Role: Architect, engineer or surveyor"><span>Architect, engineer or surveyor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Neighbor"><span>Neighbor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Other"><span>Other</span></label></div></div><p class="fine">Your towns lead each email. You still get everything else.</p></div></details></form><p class="fine">Free. Unsubscribe anytime.</p></div>
   </aside>
 </div>
 <section class="sec related"><div class="sec-h"><h2>More from Menasha</h2><a class="more" href="./?town=Menasha">See all<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><ul class="rows"><li class="row"><div>
@@ -949,7 +960,6 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
   <p class="meta">Permit &amp; site plan · Menasha · Nov 10, 2026 · General</p></div>
   <span class="pill open">On agenda</span></li></ul></section></div></main>
 <footer class="foot">
-  <svg class="wm-bg" viewBox="0 0 860 300" aria-hidden="true"><svg x="0" y="60" width="190" height="190" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="zrw" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="42" y2="0"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs><rect x="6" y="7" width="36" height="9" rx="2.5" fill="url(#zrw)"/><rect x="6" y="32" width="36" height="9" rx="2.5" fill="url(#zrw)"/><path d="M36 16 12 32" stroke="url(#zrw)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="19" width="10" height="10" rx="2" fill="currentColor"/><rect x="26" y="19" width="10" height="10" rx="2" fill="currentColor"/></svg><text x="210" y="205" fill="currentColor">Zoning Radar</text></svg>
   <div class="wrap foot-top">
     <div class="foot-brand"><a class="brand" href="../" aria-label="Zoning Radar home"><svg class="mark" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="zrg" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="42" y2="0"><stop offset="0" stop-color="var(--brand-a)"/><stop offset="1" stop-color="var(--brand-b)"/></linearGradient></defs><rect x="6" y="7" width="36" height="9" rx="2.5" fill="url(#zrg)"/><rect x="6" y="32" width="36" height="9" rx="2.5" fill="url(#zrg)"/><path d="M36 16 12 32" stroke="url(#zrg)" stroke-width="3.5" stroke-linecap="round"/><rect x="13" y="19" width="10" height="10" rx="2" fill="var(--brand-lot)"/><rect x="26" y="19" width="10" height="10" rx="2" fill="var(--brand-b)"/></svg><span class="wm">Zoning <span class="wm-a">Radar</span></span></a>
       <p>Every rezoning, subdivision, annexation and land deal on Fox Cities agendas, in one free monthly email.</p>
