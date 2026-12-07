@@ -853,6 +853,12 @@ details { color:var(--ink-2) }
 .page .item .it-links .lk:hover, .page .item .it-links summary:hover { color:var(--ink) }
 .page .item .it-links .ic { width:13px; height:13px }
 .page .item.expanded { grid-template-areas:none }
+/* phones: give small text links a comfortable tap height without changing how they look */
+@media (max-width: 720px) {
+  .foot-bottom a, .more, .links a, .ap-link { display:inline-flex; align-items:center; min-height:40px }
+  .foot nav ul, .foot .foot-top > nav:nth-of-type(2) ul { gap:0 20px } .foot nav ul a { display:inline-flex; align-items:center; min-height:36px }
+  .foot-top { padding-bottom:48px } .foot .foot-legal { padding-top:24px }
+}
 /* the footer's big faded wordmark sat behind the link columns */
 .foot .wm-bg { display:none }
 /* the signup's Personalize panel: a compact card with aligned choices */

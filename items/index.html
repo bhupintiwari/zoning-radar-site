@@ -337,9 +337,9 @@ a.it-card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)
 .it-entry.upcoming .it-card { border-style:dashed; background:color-mix(in srgb, var(--accent) 4%, var(--surface)) }
 .it-entry.feature .it-card { padding:30px 32px; border-color:color-mix(in srgb, var(--accent) 35%, var(--hair)) }
 .it-when { font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink) }
-.it-card h3 { display:flex; align-items:center; gap:10px; margin:6px 0 10px; font-size:24px; letter-spacing:-.03em; font-weight:700 }
+.it-card h2, .it-card h3 { display:flex; align-items:center; gap:10px; margin:6px 0 10px; font-size:24px; letter-spacing:-.03em; font-weight:700 }
 .it-entry.feature h3 { font-size:clamp(1.8rem, 3.2vw, 2.4rem) }
-.it-card h3 .tag { margin:0 }
+.it-card h2 .tag, .it-card h3 .tag { margin:0 }
 .it-p { margin:0 0 14px; color:var(--muted) }
 .it-card .sf { max-width:520px } .it-card .signup { margin:0 0 8px; box-shadow:none }
 .it-stats { display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:15px }
@@ -907,6 +907,12 @@ details { color:var(--ink-2) }
 .page .item .it-links .lk:hover, .page .item .it-links summary:hover { color:var(--ink) }
 .page .item .it-links .ic { width:13px; height:13px }
 .page .item.expanded { grid-template-areas:none }
+/* phones: give small text links a comfortable tap height without changing how they look */
+@media (max-width: 720px) {
+  .foot-bottom a, .more, .links a, .ap-link { display:inline-flex; align-items:center; min-height:40px }
+  .foot nav ul, .foot .foot-top > nav:nth-of-type(2) ul { gap:0 20px } .foot nav ul a { display:inline-flex; align-items:center; min-height:36px }
+  .foot-top { padding-bottom:48px } .foot .foot-legal { padding-top:24px }
+}
 /* the footer's big faded wordmark sat behind the link columns */
 .foot .wm-bg { display:none }
 /* the signup's Personalize panel: a compact card with aligned choices */

@@ -337,9 +337,9 @@ a.it-card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--hair)
 .it-entry.upcoming .it-card { border-style:dashed; background:color-mix(in srgb, var(--accent) 4%, var(--surface)) }
 .it-entry.feature .it-card { padding:30px 32px; border-color:color-mix(in srgb, var(--accent) 35%, var(--hair)) }
 .it-when { font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink) }
-.it-card h3 { display:flex; align-items:center; gap:10px; margin:6px 0 10px; font-size:24px; letter-spacing:-.03em; font-weight:700 }
+.it-card h2, .it-card h3 { display:flex; align-items:center; gap:10px; margin:6px 0 10px; font-size:24px; letter-spacing:-.03em; font-weight:700 }
 .it-entry.feature h3 { font-size:clamp(1.8rem, 3.2vw, 2.4rem) }
-.it-card h3 .tag { margin:0 }
+.it-card h2 .tag, .it-card h3 .tag { margin:0 }
 .it-p { margin:0 0 14px; color:var(--muted) }
 .it-card .sf { max-width:520px } .it-card .signup { margin:0 0 8px; box-shadow:none }
 .it-stats { display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:15px }
@@ -746,6 +746,12 @@ details { color:var(--ink-2) }
 .page .item .it-links .lk:hover, .page .item .it-links summary:hover { color:var(--ink) }
 .page .item .it-links .ic { width:13px; height:13px }
 .page .item.expanded { grid-template-areas:none }
+/* phones: give small text links a comfortable tap height without changing how they look */
+@media (max-width: 720px) {
+  .foot-bottom a, .more, .links a, .ap-link { display:inline-flex; align-items:center; min-height:40px }
+  .foot nav ul, .foot .foot-top > nav:nth-of-type(2) ul { gap:0 20px } .foot nav ul a { display:inline-flex; align-items:center; min-height:36px }
+  .foot-top { padding-bottom:48px } .foot .foot-legal { padding-top:24px }
+}
 /* the footer's big faded wordmark sat behind the link columns */
 .foot .wm-bg { display:none }
 /* the signup's Personalize panel: a compact card with aligned choices */
@@ -920,11 +926,11 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
 <main><section class="band phero "><div class="wrap"><div><p class=eyebrow>Issues</p><h1>Every issue, <span class=grad>on the record.</span></h1><p class=lede>Each monthly issue as it was sent, with the map, filters and a link to the official record for every item.</p></div></div></section>
 <section class="band"><div class="wrap psec" style="padding-top:56px">
   <ol class="itl"><li class="it-entry upcoming rv"><span class="it-node"></span><div class="it-card">
-    <span class="it-when">Coming next</span><h3>January 1</h3>
+    <span class="it-when">Coming next</span><h2>January 1</h2>
     <p class="it-p">The next issue lands in your inbox on the 1st. Free.</p><form class="sf" action="https://buttondown.com/api/emails/embed-subscribe/zoningradar" method="post" onsubmit="this.querySelector('button').textContent='Sending…'"><div class="signup"><label class="sr" for="email-issues">Email address</label><input type="email" name="email" id="email-issues" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></div><details class="towns"><summary>Personalize <span>(optional)</span><svg class="ic chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="pz"><div><p class="pk">Your towns<span>Pick any</span></p><div class="chips"><label class="chip"><input type="checkbox" name="tag" value="Appleton"><span>Appleton</span></label><label class="chip"><input type="checkbox" name="tag" value="Grand Chute"><span>Grand Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Menasha"><span>Menasha</span></label><label class="chip"><input type="checkbox" name="tag" value="Kaukauna"><span>Kaukauna</span></label><label class="chip"><input type="checkbox" name="tag" value="Fox Crossing"><span>Fox Crossing</span></label><label class="chip"><input type="checkbox" name="tag" value="Little Chute"><span>Little Chute</span></label><label class="chip"><input type="checkbox" name="tag" value="Kimberly"><span>Kimberly</span></label><label class="chip"><input type="checkbox" name="tag" value="Harrison"><span>Harrison</span></label><label class="chip"><input type="checkbox" name="tag" value="Combined Locks"><span>Combined Locks</span></label><label class="chip"><input type="checkbox" name="tag" value="Calumet County"><span>Calumet County</span></label></div></div><div><p class="pk">You are<span>Pick one</span></p><div class="chips roles" role="radiogroup"><label class="chip"><input type="radio" name="tag" value="Role: Builder or developer"><span>Builder or developer</span></label><label class="chip"><input type="radio" name="tag" value="Role: Realtor or broker"><span>Realtor or broker</span></label><label class="chip"><input type="radio" name="tag" value="Role: Lender or title"><span>Lender or title</span></label><label class="chip"><input type="radio" name="tag" value="Role: Architect, engineer or surveyor"><span>Architect, engineer or surveyor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Neighbor"><span>Neighbor</span></label><label class="chip"><input type="radio" name="tag" value="Role: Other"><span>Other</span></label></div></div><p class="fine">Your towns lead each email. You still get everything else.</p></div></details></form><p class="fine"></p></div></li><li class="it-entry rv feature"><span class="it-node"></span>
   <a class="it-card" href="../fox-cities/2026-12.html">
     <span class="it-when">Meetings since Nov 1 · upcoming through Jan 2</span>
-    <h3>December 2026<span class="tag">Latest</span></h3>
+    <h2>December 2026<span class="tag">Latest</span></h2>
     <div class="it-stats"><span><b>36</b> items</span><span><b>13</b> major</span><span><b>2</b> rezonings</span></div>
     <ul class="heads"><li><span class="sw" style="--sw:#475467"></span>Ordinance 2026-06 ordinance to amend Chapter 82</li><li><span class="sw" style="--sw:#475467"></span>Discussion/Action: Zoning Code Update, Section 44-395 Swimming Pools</li><li><span class="sw" style="--sw:#475467"></span>Zoning Ordinance Update</li><li><span class="sw" style="--sw:#B42318"></span>Data center moratorium</li><li><span class="sw" style="--sw:#475467"></span>Repeal and recreate Chapter 17 Subdivisions of the Municipal Code</li></ul>
     <span class="go">Read the issue, with map<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ol>
