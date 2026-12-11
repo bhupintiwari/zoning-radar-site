@@ -758,9 +758,8 @@ details { color:var(--ink-2) }
 .towns { margin:10px 0 10px }
 .towns summary { gap:6px; padding:4px 0; font-size:13.5px; color:var(--muted); font-weight:500 } .towns summary:hover { color:var(--ink) }
 .towns summary span { color:inherit; opacity:.75 }
-.towns .pz { display:grid; gap:18px; margin-top:10px; padding:16px; border:1px solid var(--hair); border-radius:12px; background:var(--surface);
-  animation:pz-in .22s ease-out }
-@keyframes pz-in { from { opacity:0; translate:0 -4px } }
+.towns .pz { display:grid; gap:18px; margin-top:10px; padding:16px; border:1px solid var(--hair); border-radius:12px; background:var(--surface); box-sizing:border-box }
+.towns.pz-closing summary .ic { transform:none }
 .towns .pk { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 9px; font:500 11px/1 var(--mono); letter-spacing:.07em;
   text-transform:uppercase; color:var(--muted) }
 .towns .pk span { font:400 12px/1 inherit; font-family:inherit; letter-spacing:0; text-transform:none; opacity:.8 }
@@ -782,7 +781,6 @@ details { color:var(--ink-2) }
 .towns .chips.roles .chip input:checked + span::after { content:none }
 .towns .chips.roles .chip span { height:auto; min-height:32px; padding:7px 10px; white-space:normal; line-height:1.25 }
 .towns .pz .fine { padding-top:14px; border-top:1px solid var(--hair); font-size:12.5px }
-@media (prefers-reduced-motion: reduce) { .towns .pz { animation:none } }
 .find input, .find select, .select select { font-size:14.5px; border-radius:10px; background:var(--surface) }
 .find select { padding-right:36px; text-overflow:ellipsis }
 .find input:focus, .find select:focus, .select select:focus { border-color:var(--rule); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 7%, transparent) }
@@ -953,6 +951,26 @@ html:active-view-transition-type(zr-page)::view-transition-group(zr-bar) { anima
   </div>
 </footer>
 <script>
+(() => {   // the signup's Personalize panel slides open and shut instead of jumping
+  const ease = 'cubic-bezier(.2,.75,.25,1)';
+  document.addEventListener('click', e => {
+    const sum = e.target.closest('details.towns > summary'); if (!sum) return;
+    const d = sum.parentElement, pz = d.querySelector('.pz');
+    if (!pz || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    const closing = d.open && !d.classList.contains('pz-closing');
+    const from = d.open ? pz.getBoundingClientRect().height : 0;
+    if (d._a) d._a.cancel();
+    d.open = true; d.classList.toggle('pz-closing', closing);
+    pz.style.overflow = 'hidden';
+    const full = pz.scrollHeight + 2, cs = getComputedStyle(pz);
+    const shut = { height:'0px', marginTop:'0px', paddingTop:'0px', paddingBottom:'0px', opacity:0, borderColor:'transparent' };
+    const opn = { height:full + 'px', marginTop:'10px', paddingTop:cs.paddingTop, paddingBottom:cs.paddingBottom, opacity:1 };
+    const start = { ...(closing ? opn : shut), height:from + 'px' };
+    d._a = pz.animate([start, closing ? shut : opn], { duration:closing ? 220 : 320, easing:ease });
+    d._a.onfinish = () => { d._a = null; pz.style.overflow = ''; if (closing) { d.open = false; d.classList.remove('pz-closing') } };
+  });
+})();
 (() => {
   const root = document.documentElement;
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
